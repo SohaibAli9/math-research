@@ -8,6 +8,9 @@ No results promoted yet. Exploratory work lives on the research branch.
 
 ## Active research
 
+- [Shoal review package](contributions/shoal-99/README.md) · local draft · clean replay of PR 99 and independent overlap checks
+- [16-point search](results/heilbronn-15/deletions/RESULT.md) · partial-result · deletion, relocation and line crossing
+
 - [Beyleveld overlap bounds](results/heilbronn-15/extension/OVERLAP.md) · partial-result · uniqueness with nine retained points, improvement requires ten replacements
 - [15- and 16-point optima through class five](results/heilbronn-15/extension/RESULT.md) · partial-result · exact local certificates and modular scan
 

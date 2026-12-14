@@ -1,0 +1,6 @@
+minimum 42 ties 64
+1 {'empty': 16} {}
+2 {'empty': 120} {}
+3 {'empty': 516, 'capacity': 44} {}
+4 {'empty': 1229, 'capacity': 579, 'products': 12} {}
+5 {'empty': 1452, 'capacity': 2684, 'products': 232} {'boxes': 3566, 'local': 12}

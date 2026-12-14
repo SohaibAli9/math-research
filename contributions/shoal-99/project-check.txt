@@ -1,0 +1,2 @@
+n16.txt: 16 points in the unit square, smallest triangle 0.0205278592 (exactly 7/341), on lines 1, 3 and 7
+n = 16: 0.0205278592

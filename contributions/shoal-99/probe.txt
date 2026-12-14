@@ -1,0 +1,3 @@
+Closed clipping cases passed. Products checked: 512 triples, 64 pairs.
+Local certificate: 7/341 64 8 1023/26 1/158
+Confirmed all 12 local discharges with distinct matched boxes.
