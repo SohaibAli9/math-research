@@ -8,6 +8,9 @@ No results promoted yet. Exploratory work lives on the research branch.
 
 ## Active research
 
+- [Beyleveld overlap bounds](results/heilbronn-15/extension/OVERLAP.md) · partial-result · uniqueness with nine retained points, improvement requires ten replacements
+- [15- and 16-point optima through class five](results/heilbronn-15/extension/RESULT.md) · partial-result · exact local certificates and modular scan
+
 - [How much of the grid can an improvement keep?](results/heilbronn-15/relocation/RESULT.md) · computational-audited · exact packing counts for seven and eight anchors
 
 - [Modular grid search](results/heilbronn-15/modular/RESULT.md) · partial-result · restricted optimum for four area classes

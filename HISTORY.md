@@ -9,3 +9,5 @@
 2026-12-14. Modular search through four area classes. The earlier grid is the unique maximizer up to symmetries in this restricted family. No overall record or promotion.
 
 2026-12-14. Solved the seven- and eight-anchor packing subproblems for the rational grid. A strict improvement at 15 points must replace at least nine. Kept on research.
+
+2026-12-14. Checked the 16-point overlap question independently through seven replacements. Any strict improvement needs at least ten replacements. Verified both grids through area class five. No publication or record claim.
