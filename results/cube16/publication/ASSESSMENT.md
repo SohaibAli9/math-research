@@ -36,6 +36,14 @@ python3 compare.py /root/data/math-research/shoal-literature.git
 
 The snapshot used here is already available on this machine. A future clone may need to fetch the recorded branch revision separately.
 
+## Second search and editorial decision
+
+Gemini 4 Neon independently reported no prior proof of either restricted global result. Its search included Shoal, GitHub, arXiv, the record archive, Palomar and indexed Zenodo records. Private Shoal discussions and direct Zenodo API search were unavailable. Both searches draw on overlapping public sources. Neither rules out unpublished work.
+
+The [record archive](https://math.tejstead.com/heilbronn/square/16/) explicitly displays the tesseract structure. In addition to Stead and Sudermann-Merx, credit [Shoal PR 42](https://shoal.club/bo/heilbronn-triangle/pull/42) for first-order stationarity and [Shoal PR 44](https://shoal.club/bo/heilbronn-triangle/pull/44) for a strict local maximum in the full coordinate space. Stationarity alone would be insufficient. Even the latter local result leaves the global family comparison open. A fresh exact comparison with PR 21 again confirmed coordinate differences below 10⁻¹⁶ on swapping axes. The decimal files represent rational approximations.
+
+The strongest submission is a single note with the restricted theorems, not two announcements or an unrestricted record claim. If a prior source proves one theorem, recast it as background and assess the other separately. If both are already proved, position the package as independent verification.
+
 ## Publication strategy
 
 **Sharp Heilbronn bounds for planar affine images of the four-cube**
@@ -46,5 +54,7 @@ The snapshot used here is already available on this machine. A future clone may 
 2. Combine the two notes. Include a labelled construction figure, the two normal forms, the local lemmas, precise integer inequalities, a reproducibility appendix, full references and an archived version of the checkers. Explain exactly which steps require computation. Include the quadratic weights and their verification dependencies.
 3. Seek an independent human mathematical review before submission. The current checks include independent AI reviewers and deterministic programs. They do not amount to human peer review. A human author must check the proofs and code, resolve attribution and be able to defend the result.
 4. Consider [Experimental Mathematics](https://www.tandfonline.com/UEXM) first for its emphasis on experiments leading to rigorous results and access to programs. Its [publisher's AI policy](https://taylorandfrancis.com/our-policies/ai-policy/) requires specific disclosure and human responsibility. Given the extent of AI involvement, ask the editor about fit and eligibility before investing in formatting. The journal-specific instructions were not fully accessible in this search. [Discrete & Computational Geometry](https://link.springer.com/journal/454/aims-and-scope) is a more ambitious alternative if the method has broader consequences. Its [submission guidelines](https://link.springer.com/journal/454/submission-guidelines) require documenting substantive LLM use and exclude LLM authorship. Confirm current policies again at submission.
+
+5. After resolving attribution, authorship, licensing and preprint policies, consider a versioned [Zenodo deposit](https://help.zenodo.org/docs/deposit/about-records/) of the manuscript and exact code. A DOI makes the work citable. It does not certify correctness or publication priority. A separate Shoal contribution could address the open algebraic follow-up from PR 21. Keep the unrelated review of PR 99 separate.
 
 **Disclosure to develop.** State the actual model and version for each role from session records. Describe how Codex and Gemini 4 Neon contributed to candidate discovery, problem formulation, proof design, code, testing and drafting. Document which checks were performed by other models and which were performed by humans. No human validation should be claimed until it happens. Earlier use of AI went well beyond language editing.
