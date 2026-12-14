@@ -15,3 +15,5 @@
 2026-12-14. Reproduced Shoal PR 99 at c60c16c in a clean checkout and prepared a local review. Scored 4,107 candidates in a 16-point campaign. No new record or public submission.
 
 2026-12-14. Archived Neon’s bounded search and verified the exact √53 construction and its strict local radius. No record or priority claim.
+
+2026-12-15. Verified the four-cube optimum and equality cases with a standalone integer and rational certificate. No unrestricted record or priority claim.
