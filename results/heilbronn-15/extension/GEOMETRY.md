@@ -36,3 +36,7 @@ A doubled level outside the inner interval has separation t copies of the primit
     (n−2) Δ / 2 ≤ a+b−kab.
 
 The same lower bound holds for every nonzero vector in this coordinate box by dividing to a primitive vector and using monotonicity. Thus the open region with absolute coordinates below 1/k and |x|+|y|−k|xy| < s/k contains no nonzero lattice vector. It is centrally symmetric and convex. In scaled first-quadrant coordinates the upper boundary is the concave decreasing function (s−x)/(1−x) on [0,s] when s < 1. At s = 1 it is a square. Integrating gives area 4[s+(1−s)log(1−s)]/k². Apply Minkowski again to get the claimed inequality. This refinement need not improve the first bound for every n and k. It is not needed for either computational result.
+
+## Attribution
+
+[Sudermann-Merx, pages 25 to 26](https://arxiv.org/pdf/2603.11107v3#page=25), credits Tej Stead with the observation that Beyleveld's 16-point set is an affine image of the four-cube. Our coordinates above give another representation of that known structure.

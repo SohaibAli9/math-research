@@ -2,7 +2,7 @@
 
 **Computer-assisted proof · 15 December 2026**
 
-We restrict the [four-cube problem](PROOF.md) by requiring a corner. Neon suggested testing the positive chart against the [quadratic candidate](../heilbronn-15/neon-search/QUADRATIC.md) using a slightly smaller rational threshold. The earlier literature screening applies. No priority claim is made.
+[Shoal PR 21](https://shoal.club/bo/heilbronn-triangle/pull/21) reported this arrangement numerically in November 2026. After exchanging axes, its coordinates match our exact construction within 10⁻¹⁶. We prove optimality under the corner restriction.
 
 ## Theorem
 

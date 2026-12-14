@@ -19,3 +19,5 @@
 2026-12-15. Verified the four-cube optimum and equality cases with a standalone integer and rational certificate. No unrestricted record or priority claim.
 
 2026-12-15. Verified the corner-constrained affine four-cube optimum, (181 − 24√53)/308, and its equality set. No unrestricted or priority claim.
+
+2026-12-15. Literature screen identified Tej Stead’s prior cube observation and the earlier numerical corner configuration in Shoal PR 21. Updated both notes and added a publication assessment. No submission.

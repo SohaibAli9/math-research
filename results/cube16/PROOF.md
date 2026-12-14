@@ -6,7 +6,7 @@
 
 Map the sixteen vertices of the binary four-cube by any real affine map into the closed unit square. Among the 560 triangles on distinct vertex labels, the smallest area is at most **7/341**. Equality holds precisely when the image set is Mark Beyleveld's 16-point configuration up to a symmetry of the square. The claim is about the image set, not uniqueness of the affine map.
 
-The [square record table](https://math.tejstead.com/heilbronn/square/16/) credits the construction to Beyleveld in 2006. This result restricts the allowed configurations to translates of all subset sums of four planar vectors. The unrestricted 16-point question remains outside the proof.
+[Beyleveld found the set in 2006](https://math.tejstead.com/heilbronn/square/16/). [Sudermann-Merx, pp. 25 to 26](https://arxiv.org/pdf/2603.11107v3#page=25), credits Tej Stead with its four-cube representation. We prove optimality within that family. The unrestricted problem remains open.
 
 ## 1. Two normal forms suffice
 

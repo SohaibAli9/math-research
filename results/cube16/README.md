@@ -10,6 +10,10 @@ The [square table](https://math.tejstead.com/heilbronn/square/16/) credits Mark 
 
 [Second theorem](CORNER.md) · If a vertex must land on a square corner, the exact optimum drops to (181 − 24√53) / 308. Run `python3 corner_check.py` from this directory. The packaged directory layout includes the required quadratic certificate from the earlier work. `python3 corner_tree.py` regenerates corner.txt.
 
+## Prior work
+
+See the [publication assessment](publication/ASSESSMENT.md). Tej Stead identified the four-cube structure of Beyleveld’s configuration. An earlier Shoal search found the corner candidate numerically. These antecedents are distinct from the optimality and uniqueness claims.
+
 ## Replay
 
 From this directory use Python 3.11 or newer, with assertions enabled. The checker requires only [verify.py](verify.py), [tree.txt](tree.txt) and the standard library. The test file adds adversarial controls.

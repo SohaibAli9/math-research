@@ -20,3 +20,7 @@ Orient each tight triangle for positive area. The sum of the absolute gradient e
 For each of 64 signed coordinate directions, the [integer certificate](quadratic-weights.json) gives a nonnegative combination of these gradients and normals within 1/1000 in the sum of absolute errors. The largest sum of triangle weights is M = 124.38093405889. Weights have denominator 10¹¹. The checker verifies the inequalities in the quadratic field, including the factor 616 converting gradient numerators to unit-square area gradients.
 
 Choose the signed direction with product −r against the displacement. Its approximating combination has product at most −0.999r and at least −2Mr². This is impossible for positive r ≤ 1/250 because 2M/250 < 0.999. The radius is sufficient, not claimed sharp.
+
+## Prior numerical work
+
+[The November 2026 Shoal search](https://shoal.club/bo/heilbronn-triangle/pull/21) predates our work. After swapping axes, its coordinates agree with the exact set here to within 10⁻¹⁶ per coordinate. See the [publication assessment](../../cube16/publication/ASSESSMENT.md) for attribution and limits.
