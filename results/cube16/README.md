@@ -6,6 +6,10 @@ The [square table](https://math.tejstead.com/heilbronn/square/16/) credits Mark 
 
 **The answer is yes.** The proof gives equality only for the Beyleveld set, up to square symmetries. See [the proof](PROOF.md), [PDF](PROOF.pdf) and [audit](AUDIT.md).
 
+## Corner restriction
+
+[Second theorem](CORNER.md) · If a vertex must land on a square corner, the exact optimum drops to (181 − 24√53) / 308. Run `python3 corner_check.py` from this directory. The packaged directory layout includes the required quadratic certificate from the earlier work. `python3 corner_tree.py` regenerates corner.txt.
+
 ## Replay
 
 From this directory use Python 3.11 or newer, with assertions enabled. The checker requires only [verify.py](verify.py), [tree.txt](tree.txt) and the standard library. The test file adds adversarial controls.

@@ -17,3 +17,5 @@
 2026-12-14. Archived Neon’s bounded search and verified the exact √53 construction and its strict local radius. No record or priority claim.
 
 2026-12-15. Verified the four-cube optimum and equality cases with a standalone integer and rational certificate. No unrestricted record or priority claim.
+
+2026-12-15. Verified the corner-constrained affine four-cube optimum, (181 − 24√53)/308, and its equality set. No unrestricted or priority claim.

@@ -12,7 +12,7 @@ def delta(a, b):
     return tuple(i - j for i, j in zip(a, b))
 
 
-def bound(f, u, v, s, t, h):
+def bound(f, u, v, s, t, h, denominator=341, cutoff=S):
     a, b, c, d, e, g, l, m, n = f
     # Evaluate at the four x-corners; y extrema follow by signs.
     for i, j in CORNERS:
@@ -23,8 +23,8 @@ def bound(f, u, v, s, t, h):
         z = c * D + g * p + n * q
         val = w * D + r * s + z * t
         if (
-            341 * (val + h * (max(r, 0) + max(z, 0))) >= S
-            or 341 * (val + h * (min(r, 0) + min(z, 0))) <= -S
+            denominator * (val + h * (max(r, 0) + max(z, 0))) >= cutoff
+            or denominator * (val + h * (min(r, 0) + min(z, 0))) <= -cutoff
         ):
             return False
     return True
