@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="332" viewBox="0 0 332 332">
+<rect x="16" y="16" width="300" height="300" fill="#ffffff" stroke="#193644" stroke-width="1.5"/>
+<polygon points="16.0000000,297.8181818 93.4193548,316.0000000 296.6451613,316.0000000 316.0000000,225.0909091 316.0000000,34.1818182 238.5806452,16.0000000 35.3548387,16.0000000 16.0000000,106.9090909" fill="#eaf4f2" stroke="#48877e" stroke-width="1.6"/>
+<polygon points="16.0000000,297.8181818 93.4193548,316.0000000 219.2258065,297.8181818" fill="#f3bc75" stroke="#a65210" stroke-width="2.1"/>
+<circle cx="16.0" cy="297.8181818181818" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="93.41935483870968" cy="316.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="35.35483870967742" cy="206.9090909090909" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="112.77419354838709" cy="225.0909090909091" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="16.0" cy="106.9090909090909" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="93.41935483870968" cy="125.0909090909091" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="35.35483870967742" cy="16.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="112.77419354838709" cy="34.18181818181819" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="219.2258064516129" cy="297.8181818181818" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="296.64516129032256" cy="316.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="238.58064516129033" cy="206.9090909090909" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="316.0" cy="225.0909090909091" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="219.2258064516129" cy="106.9090909090909" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="296.64516129032256" cy="125.0909090909091" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="238.58064516129033" cy="16.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="316.0" cy="34.18181818181819" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+</svg>

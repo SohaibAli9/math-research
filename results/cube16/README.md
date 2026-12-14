@@ -1,5 +1,7 @@
 # The 16 vertices of a four-dimensional cube in a square
 
+[Combined paper draft](manuscript/paper.pdf) · [Source and replay instructions](manuscript/README.md)
+
 **Question (our restriction, 2026-12-15).** Among all affine maps sending the vertices of {0,1}⁴ into the closed unit square, is the largest possible minimum area of a triangle on three of their images 7/341?
 
 The [square table](https://math.tejstead.com/heilbronn/square/16/) credits Mark Beyleveld (2006) with this lower bound for unrestricted sets. The [four-generator representation](../heilbronn-15/extension/GEOMETRY.md) gives the same lower bound in our family. A bounded search for Heilbronn with hypercube, cube projection, zonotope, subset sums, Beyleveld and 7/341 on the web, arXiv and Shoal did not locate a global proof for this family. No novelty claim. The earlier finite lattice argument has an area-class restriction, and the earlier local certificate has a radius restriction. Neither settles all real projections.

@@ -8,6 +8,8 @@ No results promoted yet. Exploratory work lives on the research branch.
 
 ## Active research
 
+- [Combined four-cube manuscript](results/cube16/manuscript/paper.pdf) · research draft · both theorems with executable supplement
+
 - [The corner-constrained four-cube](results/cube16/CORNER.md) · computational-audited · unique quadratic optimum
 
 - [The four-cube optimum](results/cube16/PROOF.md) · computational-audited · 7/341 for every real affine image, with equality characterized
