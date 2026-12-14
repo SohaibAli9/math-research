@@ -1,0 +1,17 @@
+# Math research
+
+Reproducible experiments and checked results on open mathematical problems.
+
+## Reviewed results
+
+None yet. The [research branch](../../tree/research) holds exploratory work.
+
+## Workflow
+
+1. Screen the precise claim against primary sources and record what would count as progress.
+2. Write an exact verifier and adversarial tests before searching.
+3. Save the input provenance, locked environment, commands, seed and certificate for each run.
+4. Separate the argument in RESULT.md from the checks and open objections in AUDIT.md.
+5. Require a fresh independent review before promoting a scoped package to main. Log promotions, corrections and withdrawals in HISTORY.md.
+
+Use results/<slug>/ for each problem. Distinguish partial results, independently audited computational or written results, and formal proofs. A successful search only establishes what its certificate verifies. Credit the original construction when refining a published example.
