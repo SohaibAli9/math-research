@@ -8,6 +8,8 @@ No results promoted yet. Exploratory work lives on the research branch.
 
 ## Active research
 
+- [How much of the grid can an improvement keep?](results/heilbronn-15/relocation/RESULT.md) · computational-audited · exact packing counts for seven and eight anchors
+
 - [Modular grid search](results/heilbronn-15/modular/RESULT.md) · partial-result · restricted optimum for four area classes
 
 - [Heilbronn, 15 points](results/heilbronn-15/README.md) · partial-result · local upper bound and reproducible search

@@ -46,3 +46,5 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python "$D/evolve.py"
 ```
 
 [Modular follow-up](modular/README.md) examines whether the rational alternative can be improved by changing its underlying grid.
+
+[Free relocation](relocation/RESULT.md) strengthens the replacement lower bound to nine for the rational alternative.

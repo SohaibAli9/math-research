@@ -7,3 +7,5 @@
 2026-12-14. Replayed 1,001 alternative order types for Heilbronn n=15. Verified a rational 31/1485 configuration and a seven-point necessary condition for improving it. No promotion.
 
 2026-12-14. Modular search through four area classes. The earlier grid is the unique maximizer up to symmetries in this restricted family. No overall record or promotion.
+
+2026-12-14. Solved the seven- and eight-anchor packing subproblems for the rational grid. A strict improvement at 15 points must replace at least nine. Kept on research.
