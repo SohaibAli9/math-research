@@ -5,3 +5,5 @@
 2026-12-14. Research branch opened for Heilbronn n=15. Reproduced the known arrangement, checked a local bound and logged 96 starts. No new record.
 
 2026-12-14. Replayed 1,001 alternative order types for Heilbronn n=15. Verified a rational 31/1485 configuration and a seven-point necessary condition for improving it. No promotion.
+
+2026-12-14. Modular search through four area classes. The earlier grid is the unique maximizer up to symmetries in this restricted family. No overall record or promotion.
