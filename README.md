@@ -8,6 +8,8 @@ No results promoted yet. Exploratory work lives on the research branch.
 
 ## Active research
 
+- [Quadratic 16-point projection](results/heilbronn-15/neon-search/QUADRATIC.md) · computational-audited · strict local maximum within 1/250
+
 - [Shoal review package](contributions/shoal-99/README.md) · local draft · clean replay of PR 99 and independent overlap checks
 - [16-point search](results/heilbronn-15/deletions/RESULT.md) · partial-result · deletion, relocation and line crossing
 

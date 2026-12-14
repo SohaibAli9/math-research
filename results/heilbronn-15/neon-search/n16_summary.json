@@ -1,0 +1,37 @@
+{
+  "n": 16,
+  "seed": 2026121401,
+  "elapsed_sec": 140.05972029500001,
+  "target": 0.020527859237536656,
+  "best_overall": 0.020527859237536621,
+  "best_overall_origin": "cube4_C2",
+  "best_distinct": 0.020381047588531008,
+  "best_distinct_origin": "cube4_C2",
+  "stats": {
+    "cube4_evals": 3889838,
+    "smooth_runs": 5223,
+    "slp_runs": 29224,
+    "reloc1_runs": 2021,
+    "reloc2_runs": 1067,
+    "c2_reloc_runs": 708,
+    "crossover_runs": 32,
+    "grow_runs": 24,
+    "para_jumps": 349,
+    "rrt_steps": 4370,
+    "rrt_accepts": 2216
+  },
+  "top_elite": [
+    {"rank": 1, "area": 0.020527859237536632, "origin": "rrt_C2_pair"},
+    {"rank": 2, "area": 0.020381047588531015, "origin": "rrt_C2_pair"},
+    {"rank": 3, "area": 0.01961682382850127, "origin": "rrt_w2_para"},
+    {"rank": 4, "area": 0.019512411786190269, "origin": "rrt_w2_reloc2"},
+    {"rank": 5, "area": 0.019398839992324571, "origin": "rrt_C2_pair"},
+    {"rank": 6, "area": 0.019193972378473634, "origin": "cube4_C2"},
+    {"rank": 7, "area": 0.019089964824606051, "origin": "sym_C4"},
+    {"rank": 8, "area": 0.019029114148795642, "origin": "rrt_w3_reloc1"},
+    {"rank": 9, "area": 0.019013600342086705, "origin": "rrt_w1_reloc1"},
+    {"rank": 10, "area": 0.018929347605131278, "origin": "rrt_w0_reloc1"},
+    {"rank": 11, "area": 0.018883646214239946, "origin": "rrt_w0_reloc2"},
+    {"rank": 12, "area": 0.01878686485149518, "origin": "rrt_w3_reloc1"}
+  ]
+}

@@ -1,0 +1,47 @@
+=== CAMPAIGN N=16 (140s, seed=2026121401) ===
+[n=16 t=  0.50s] NEW BEST overall: 0.020527859238 (delta vs target -3.469e-17) via cube4_C2
+[n=16 t=  0.58s] NEW BEST distinct: 0.020381047589 (delta vs target -1.468e-04) via cube4_C2
+[n=16 t=  6.00s] 4-cube scan done: evals=3889838 hits=13 best=0.0205278592
+[n=16 t= 35.00s] Stage 1 complete: elite=32 c2_elite=16 best=0.0205278592 distinct=0.0203810476
+[n=16 t= 50.01s] progress: best=0.0205278592 distinct=0.0203810476 slp=9216 reloc1=356 reloc2=125 rrt=220/568
+[n=16 t= 65.02s] progress: best=0.0205278592 distinct=0.0203810476 slp=12502 reloc1=714 reloc2=251 rrt=475/1095
+[n=16 t= 80.03s] progress: best=0.0205278592 distinct=0.0203810476 slp=15663 reloc1=925 reloc2=415 rrt=847/1758
+[n=16 t= 95.00s] progress: best=0.0205278592 distinct=0.0203810476 slp=19092 reloc1=1162 reloc2=593 rrt=1182/2473
+[n=16 t=110.02s] progress: best=0.0205278592 distinct=0.0203810476 slp=22384 reloc1=1384 reloc2=763 rrt=1565/3158
+[n=16 t=125.01s] progress: best=0.0205278592 distinct=0.0203810476 slp=25818 reloc1=1706 reloc2=913 rrt=1900/3777
+[n=16 t=140.02s] progress: best=0.0205278592 distinct=0.0203810476 slp=29224 reloc1=2021 reloc2=1067 rrt=2216/4370
+DONE n=16 elapsed=140.06s best_overall=0.020527859238 (cube4_C2) best_distinct=0.020381047589 (cube4_C2)
+=== CAMPAIGN N=15 (70s, seed=2026121402) ===
+[n=15 t=  0.01s] NEW BEST overall: 0.015158279617 (delta vs target -6.052e-03) via free_smooth
+[n=15 t=  0.01s] NEW BEST distinct: 0.015158279617 (delta vs target -6.052e-03) via free_smooth
+[n=15 t=  0.09s] NEW BEST overall: 0.016773543202 (delta vs target -4.437e-03) via sym_RD
+[n=15 t=  0.09s] NEW BEST distinct: 0.016773543202 (delta vs target -4.437e-03) via sym_RD
+[n=15 t=  0.16s] NEW BEST overall: 0.016833182295 (delta vs target -4.377e-03) via sym_RX
+[n=15 t=  0.16s] NEW BEST distinct: 0.016833182295 (delta vs target -4.377e-03) via sym_RX
+[n=15 t=  1.55s] NEW BEST overall: 0.017089065324 (delta vs target -4.121e-03) via free_smooth
+[n=15 t=  1.55s] NEW BEST distinct: 0.017089065324 (delta vs target -4.121e-03) via free_smooth
+[n=15 t=  1.67s] NEW BEST overall: 0.017633319852 (delta vs target -3.577e-03) via sym_RX
+[n=15 t=  1.67s] NEW BEST distinct: 0.017633319852 (delta vs target -3.577e-03) via sym_RX
+[n=15 t=  2.09s] NEW BEST overall: 0.019745790611 (delta vs target -1.465e-03) via sym_RX
+[n=15 t=  2.09s] NEW BEST distinct: 0.019745790611 (delta vs target -1.465e-03) via sym_RX
+[n=15 t=  2.09s] NEW BEST overall: 0.019788563576 (delta vs target -1.422e-03) via sym_RX_break
+[n=15 t=  2.09s] NEW BEST distinct: 0.019788563576 (delta vs target -1.422e-03) via sym_RX_break
+[n=15 t= 17.50s] Stage 1 complete: elite=32 c2_elite=0 best=0.0197885636 distinct=0.0197885636
+[n=15 t= 21.64s] NEW BEST overall: 0.020058007870 (delta vs target -1.153e-03) via rrt_w1_reloc1
+[n=15 t= 21.64s] NEW BEST distinct: 0.020058007870 (delta vs target -1.153e-03) via rrt_w1_reloc1
+[n=15 t= 22.04s] NEW BEST overall: 0.020058007870 (delta vs target -1.153e-03) via rrt_w1_reloc1
+[n=15 t= 22.04s] NEW BEST distinct: 0.020058007870 (delta vs target -1.153e-03) via rrt_w1_reloc1
+[n=15 t= 23.86s] NEW BEST overall: 0.020058007870 (delta vs target -1.153e-03) via rrt_w1_para
+[n=15 t= 23.86s] NEW BEST distinct: 0.020058007870 (delta vs target -1.153e-03) via rrt_w1_para
+[n=15 t= 24.59s] NEW BEST overall: 0.020244678793 (delta vs target -9.659e-04) via rrt_w1_reloc2
+[n=15 t= 24.59s] NEW BEST distinct: 0.020244678793 (delta vs target -9.659e-04) via rrt_w1_reloc2
+[n=15 t= 32.51s] progress: best=0.0202446788 distinct=0.0202446788 slp=6168 reloc1=488 reloc2=129 rrt=191/412
+[n=15 t= 38.16s] NEW BEST overall: 0.020694159235 (delta vs target -5.164e-04) via rrt_w1_reloc1
+[n=15 t= 38.16s] NEW BEST distinct: 0.020694159235 (delta vs target -5.164e-04) via rrt_w1_reloc1
+[n=15 t= 47.52s] progress: best=0.0206941592 distinct=0.0206941592 slp=9581 reloc1=885 reloc2=293 rrt=488/991
+[n=15 t= 62.52s] progress: best=0.0206941592 distinct=0.0206941592 slp=13076 reloc1=1206 reloc2=500 rrt=840/1673
+[n=15 t= 66.52s] NEW BEST overall: 0.020841850437 (delta vs target -3.687e-04) via rrt_w1_reloc2
+[n=15 t= 66.52s] NEW BEST distinct: 0.020841850437 (delta vs target -3.687e-04) via rrt_w1_reloc2
+[n=15 t= 66.78s] NEW BEST overall: 0.021210541005 (delta vs target -3.816e-17) via rrt_w1_reloc2
+[n=15 t= 69.38s] NEW BEST distinct: 0.020841850437 (delta vs target -3.687e-04) via rrt_w1_reloc2
+DONE n=15 elapsed=70.05s best_overall=0.021210541005 (rrt_w1_reloc2) best_distinct=0.020841850437 (rrt_w1_reloc2)

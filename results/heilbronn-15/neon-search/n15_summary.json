@@ -1,0 +1,37 @@
+{
+  "n": 15,
+  "seed": 2026121402,
+  "elapsed_sec": 70.054316470000003,
+  "target": 0.021210541005490628,
+  "best_overall": 0.02121054100549059,
+  "best_overall_origin": "rrt_w1_reloc2",
+  "best_distinct": 0.020841850436905181,
+  "best_distinct_origin": "rrt_w1_reloc2",
+  "stats": {
+    "cube4_evals": 0,
+    "smooth_runs": 2671,
+    "slp_runs": 14659,
+    "reloc1_runs": 1430,
+    "reloc2_runs": 561,
+    "c2_reloc_runs": 0,
+    "crossover_runs": 14,
+    "grow_runs": 0,
+    "para_jumps": 182,
+    "rrt_steps": 1884,
+    "rrt_accepts": 939
+  },
+  "top_elite": [
+    {"rank": 1, "area": 0.021210541005490594, "origin": "rrt_w1_reloc1"},
+    {"rank": 2, "area": 0.020841850436905181, "origin": "rrt_w1_reloc2"},
+    {"rank": 3, "area": 0.020694159234688418, "origin": "rrt_w1_para"},
+    {"rank": 4, "area": 0.020590099880875193, "origin": "rrt_w1_reloc2"},
+    {"rank": 5, "area": 0.020542099511283628, "origin": "rrt_w1_reloc2"},
+    {"rank": 6, "area": 0.020412018216747835, "origin": "rrt_w5_reloc2"},
+    {"rank": 7, "area": 0.020381047588531011, "origin": "rrt_w1_reloc2"},
+    {"rank": 8, "area": 0.020355320819639616, "origin": "rrt_w1_reloc2"},
+    {"rank": 9, "area": 0.020244678793472352, "origin": "rrt_w1_reloc2"},
+    {"rank": 10, "area": 0.020223948217601446, "origin": "rrt_w1_reloc2"},
+    {"rank": 11, "area": 0.020169876556186999, "origin": "rrt_w1_reloc2"},
+    {"rank": 12, "area": 0.020160885744948967, "origin": "rrt_w5_reloc1"}
+  ]
+}
