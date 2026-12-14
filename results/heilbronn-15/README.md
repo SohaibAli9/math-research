@@ -30,3 +30,17 @@ OPENBLAS_NUM_THREADS=1 uv run --locked python "$D/search.py"
 ```
 
 Search uses floating-point optimization, so candidates can vary by platform. The saved decimal coordinates are the input to all exact claims. The search seed is 20261214.
+
+## Second campaign screening
+
+Keep the same 15-point target and reference. To leave the local neighborhood, evolve the signs of oriented triangles. Include 15-point subsets of M. Beyleveld's 16-point configuration from the same MIT-licensed source (inputs/config_n16.json). Removing a point cannot lower the smallest area, so this is a useful control. Compare order types up to permutations and reflection, then check every retained score with integer determinants and the final witness with the separate fraction checker. A gain over a deletion alone does not establish a record.
+
+[Campaign findings](evolution/RESULT.md) · [Verification notes](evolution/AUDIT.md) · [Grid witness](evolution/rational.json)
+
+Run these from the root to check the saved candidates or rerun the search. The second command overwrites the campaign files. The grid reconstruction uses denominators identified on the initial run.
+
+```bash
+D=results/heilbronn-15
+uv run --locked python "$D/check_evolution.py"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python "$D/evolve.py"
+```
