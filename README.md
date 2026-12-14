@@ -4,7 +4,11 @@ Reproducible experiments and checked results on open mathematical problems.
 
 ## Reviewed results
 
-None yet. The [research branch](../../tree/research) holds exploratory work.
+No results promoted yet. Exploratory work lives on the research branch.
+
+## Active research
+
+- [Heilbronn, 15 points](results/heilbronn-15/README.md) · partial-result · local upper bound and reproducible search
 
 ## Workflow
 
