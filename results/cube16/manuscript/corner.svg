@@ -3,19 +3,19 @@
 <polygon points="16.0000000,316.0000000 215.0834166,316.0000000 296.3666333,297.5726060 316.0000000,202.8547881 316.0000000,16.0000000 116.9165834,16.0000000 35.6333667,34.4273940 16.0000000,129.1452119" fill="#eaf4f2" stroke="#48877e" stroke-width="1.6"/>
 <polygon points="16.0000000,316.0000000 97.2832167,297.5726060 215.0834166,316.0000000" fill="#f3bc75" stroke="#a65210" stroke-width="2.1"/>
 <circle cx="16.0" cy="316.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
-<circle cx="97.2832167040494" cy="297.572605956577" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
-<circle cx="35.63336665598587" cy="221.28218213026906" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="97.2832167040495" cy="297.572605956577" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="35.63336665598587" cy="221.2821821302691" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
 <circle cx="116.91658336003533" cy="202.85478808684604" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
 <circle cx="16.0" cy="129.14521191315396" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
-<circle cx="97.2832167040494" cy="110.71781786973091" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="97.2832167040495" cy="110.71781786973094" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
 <circle cx="35.63336665598587" cy="34.42739404342302" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
 <circle cx="116.91658336003533" cy="16.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
-<circle cx="215.08341663996467" cy="316.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="215.08341663996475" cy="316.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
 <circle cx="296.36663334401413" cy="297.572605956577" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
-<circle cx="234.7167832959506" cy="221.28218213026906" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="234.7167832959505" cy="221.2821821302691" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
 <circle cx="316.0" cy="202.85478808684604" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
-<circle cx="215.08341663996467" cy="129.14521191315396" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
-<circle cx="296.36663334401413" cy="110.71781786973091" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
-<circle cx="234.7167832959506" cy="34.42739404342302" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="215.08341663996475" cy="129.14521191315396" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="296.36663334401413" cy="110.71781786973094" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
+<circle cx="234.7167832959505" cy="34.42739404342302" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
 <circle cx="316.0" cy="16.0" r="5.1" fill="#102f42" stroke="white" stroke-width="1.1"/>
 </svg>

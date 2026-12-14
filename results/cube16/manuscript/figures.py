@@ -1,14 +1,13 @@
 """Generate both vector figures from the same labelled points as the proof."""
 
 import sys
-from pathlib import Path
 from itertools import combinations
 from math import sqrt
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-from verify import BITS, CENTERS, image, area
-from corner_check import q
+sys.path.insert(0, str(HERE / "certificate"))
+from verify import BITS, CENTERS, ONE, TARGET, area, image
 
 
 def plot(name, points, indices):
@@ -17,7 +16,7 @@ def plot(name, points, indices):
         return 16 + 300 * float(x), 316 - 300 * float(y)
 
     def coords(ids):
-        return " ".join("%.7f,%.7f" % xy(i) for i in ids)
+        return " ".join("{:.7f},{:.7f}".format(*xy(i)) for i in ids)
 
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="332" height="332" viewBox="0 0 332 332">',
@@ -54,19 +53,15 @@ def plot(name, points, indices):
 
 
 if __name__ == "__main__":
-    p = [image(b, CENTERS[0], True) for b in BITS]
-    t = min(combinations(range(16), 3), key=lambda ids: abs(area(*(p[i] for i in ids))))
-    plot("beyleveld.svg", p, t)
-    pts = q.points()
-    for i, j, k in combinations(range(16), 3):
-        (x, y), (a, b), (c, d) = [pts[h] for h in (i, j, k)]
-        det = q.sub(q.mul(q.sub(a, x), q.sub(d, y)), q.mul(q.sub(b, y), q.sub(c, x)))
-        if q.absolute(det) == q.times(2 * q.D, q.AREA):
-            break
-    else:
-        raise ValueError("no contact")
-    plot(
-        "corner.svg",
-        [tuple((a + b * sqrt(53)) / q.D for a, b in pt) for pt in pts],
-        (i, j, k),
-    )
+    for neg, name in enumerate(("corner.svg", "beyleveld.svg")):
+        p = [image(bit, CENTERS[neg], neg, ONE) for bit in BITS]
+        tri = next(
+            t
+            for t in combinations(range(16), 3)
+            if area(*(p[i] for i in t)) in (TARGET[neg], -TARGET[neg])
+        )
+        plot(
+            name,
+            [tuple(float(a) + float(b) * sqrt(53) for a, b in pt) for pt in p],
+            tri,
+        )

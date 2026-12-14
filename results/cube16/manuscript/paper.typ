@@ -52,11 +52,15 @@ For a configuration containing a square corner one may always take $e=d$.
 
 *Proof.* Under a horizontal shear $x mapsto x+lambda y$, the horizontal span is
 $ W(lambda)=sum_(i=1)^4 abs(x_i+lambda y_i). $
-Each bit can be chosen independently when taking the maximum and minimum. The sum is convex, piecewise linear and tends to infinity at both ends. At an endpoint of its minimizing interval a column is vertical. A vertical shear chosen in the same way makes another column horizontal and preserves the vertical column. Both preserve areas. Neither span has increased.
+Each bit can be chosen independently when taking the maximum and minimum. The sum is convex and piecewise linear. It grows without bound in either direction since $sum abs(y_i)>0$. At an endpoint of its minimizing interval a column is vertical. A vertical shear chosen in the same way makes another column horizontal and preserves the vertical column. The second minimization is coercive too, since the other three columns have nonzero horizontal components. Neither shear changes areas or increases either span.
 
 Translate and rescale each coordinate to span $[0,1]$. The score increases by the reciprocal of the product of the two spans, which were at most one. Complement bits to make the nonzero horizontal components and the vertical column positive. By a vertical reflection and a further flip of the vertical bit if needed, the first mixed column has positive vertical component. The sign of the other gives the two displayed forms, with $1-d$ including the translation needed for a negative component.
 #pagebreak()
-*Proof of Lemma 1, continued.* In the corner case reflect the square and complement bits to place the corner at the origin with label $0000$. All columns are nonnegative. Subtract $lambda y$ from $x$, where $lambda$ is the least ratio $x_i/y_i$ over positive $y_i$. Then subtract $mu x$ from $y$, taking the least ratio of the updated $y_i/x_i$ over positive $x_i$. The columns remain nonnegative and we obtain the two axis directions. Each nonzero shear strictly reduces one span. Rescale as above to obtain $e=d$. #h(1fr) $square$
+*Proof of Lemma 1, continued.* In the corner case apply a square symmetry and complement bits to place the corner at the origin with label $0000$. All columns are nonnegative. Subtract $lambda y$ from $x$, where $lambda$ is the least ratio $x_i/y_i$ over positive $y_i$. Then subtract $mu x$ from $y$, taking the least ratio of the updated $y_i/x_i$ over positive $x_i$. The columns remain nonnegative and we obtain the two axis directions. Each nonzero shear strictly reduces one span since the transverse components have positive sum. Rescale as above to obtain $e=d$. #h(1fr) $square$
+
+#tag[Symmetry reduction.] Call $e=d$ the positive chart and $e=1-d$ the negative chart. We may impose
+$ u+v <= s+t, quad u <= v. $
+First exchange the parameter pairs if necessary. This swaps the planar axes after replacing the bits by $(b,a,c,d)$ in the positive chart or $(b,a,c,1-d)$ in the negative chart. Then interchange $u,v$ and simultaneously $s,t$ if needed. For the positive chart simply exchange $c,d$. For the negative chart use $(a,1-b,d,c)$, which reflects the vertical coordinate. This second step preserves both sums.
 
 = The equality configurations
 
@@ -65,9 +69,10 @@ $ (u,v,s,t)=(2/31,8/31,10/33,2/33), quad e=1-d. $
 Clearing the denominators 31 and 33 gives minimum absolute edge determinant 42. Hence the least area is $42/(2 dot 31 dot 33)=7/341$. Exactly 64 triples attain it.
 
 For Figure 1(b) let $z=sqrt(53)$. Use the four columns
-$ U &= ((714-70z)/308,0), quad V=(0,(352-22z)/308), \
-  W &= ((224-28z)/308,(-143+33z)/308), quad T=(1,1)-U-V-W. $
-Both corners $(0,0)$ and $(1,1)$ occur. Exact comparison of the 560 determinants gives 62 tight triples with area $(181-24z)/308$. The checker represents each coordinate by an integer pair for $(p+q z)/308$. Opposite signs of $p$ and $q$ are resolved by comparing $p^2$ with $53q^2$.
+$ U &= ((51-5z)/22,0), quad V=(0,(16-z)/14), \
+  W &= ((8-z)/11,(3z-13)/28), quad T=((7z-45)/22,(9-z)/28). $
+These sum to $(1,1)$. The positive-chart parameters are $(W_x,T_x,W_y,T_y)$.
+Both corners $(0,0)$ and $(1,1)$ occur. Exact comparison of the 560 determinants gives 62 tight triples with area $(181-24z)/308$. The checker represents each field element by rational coefficients $p,q$ for $p+q z$. Opposite signs of $p$ and $q$ are resolved by comparing $p^2$ with $53q^2$.
 
 #tag[Why the quadratic field occurs.] For columns in order $U,V,W,T$, divide the six signed minors by the smallest absolute triangle determinant. In the order $12,13,14,23,24,34$ the resulting vector for the corner candidate is
 $ (C+6,C+1,1,-1,-C,-2), quad C=(1+sqrt(53))/2. $
@@ -81,23 +86,25 @@ This calculation explains the candidate. The upper bound below allows every mino
 
 A box containing an equality point can never pass a strict upper-bound test. To close boxes that contain equality, we use the following elementary estimate. Call a triangle *tight* when its area equals the minimum at the proposed center.
 
-#tag[Lemma 2. A local certificate.] Let $h$ denote a perturbation with $r=norm(h)_infinity$. Orient the tight determinants positively at the center. Suppose that a nondecreasing score implies
-$ g_i dot h >= -K r^2 $
-for each tight gradient $g_i$ in the chosen coordinates. Include inward normals of active coordinate bounds as extra rows, with lower bound zero. Suppose every signed coordinate unit vector is approximated in $ell^1$ to error at most $epsilon < 1$ by a nonnegative combination of these rows, with the sum of weights on triangle rows at most $M$. Then any nonzero perturbation preserving or increasing the score satisfies
-$ 1-epsilon <= K M r. $
+#tag[Lemma 2. Local isolation.] In each chart let $x_*$ be the parameter tuple in Section 3. If $0 < norm(h)_infinity <= 1/256$, the minimum triangle area at $x_*+h$ is strictly less than at $x_*$.
 
-*Proof.* Choose the signed unit vector whose product with $h$ is $-r$. The approximating combination has product at most $-r+epsilon r$ and at least $-K M r^2$. Divide by $r>0$. #h(1fr) $square$
+*Proof.* Write $r=norm(h)_infinity$ and orient each tight triangle so that its signed double area $F$ is positive at the center. A parameter displacement of size $r$ moves each point coordinate by at most $2r$. For example, the change in $X$ is $(c-a) h_1+(d-a) h_2$.
 
-#tag[Area estimates.] If each vertex coordinate moves by at most $delta$, the magnitude of the linear change in a signed area is at most $2delta$. Indeed the sum of absolute gradient components is the sum of the horizontal and vertical ranges. The remainder is the signed area of the triangle of displacements. Its magnitude is at most $2delta^2$, since the displacements lie in a square of side $2delta$ and extrema occur at corners by separate affinity. If the total bound is smaller than the tight area, its sign cannot change. Nondecrease then implies the gradient inequality in Lemma 2.
+For a signed double area as a function of three planar points, the absolute horizontal partial derivatives sum to
+$ abs(y_2-y_3)+abs(y_3-y_1)+abs(y_1-y_2)=2(max_i y_i-min_i y_i) <= 2. $
+The vertical partial derivatives satisfy the same bound. The linear term in the change of $F$ therefore has magnitude at most $8r$.
 
-#tag[Beyleveld.] Use the four parameters of Section 2, the second sign, and signed *double* areas. The four centers are the tuple in Section 3, its simultaneous interchange $u arrow.l.r v$, $s arrow.l.r t$, and the two tuples obtained by exchanging the two pairs. All give the same set up to square symmetries, as checked by exact point comparison. A parameter displacement $r$ moves every coordinate by at most $2r$. For $r<=1/256$ the change in each tight double area is bounded by
-$ 8r+16r^2 <= 129/4096 < 14/341. $
-Here $K=16$. The checker obtains each partial derivative by a unit forward difference, exact because of separate affinity. It tries groups of four independent tight gradients and solves for the eight signed coordinate vectors by rational elimination. Multiplication verifies each identity with nonnegative weights of sum at most four. Thus Lemma 2 gives $1<=64r$ for any nonzero competing perturbation, impossible in this neighborhood.
+The quadratic remainder is the signed double area of the three displacement vectors. Each belongs to $[-2r,2r]^2$. The determinant is affine in each vector separately, so its absolute maximum occurs at corners of this square and is at most $16r^2$. The total change is bounded by
+$ 8r+16r^2 <= 129/4096 < (181-24sqrt(53))/154 < 14/341. $
+No tight triangle can change orientation. If the score does not decrease, each oriented parameter gradient $g_i$ of a tight double area must satisfy
+$ g_i dot h >= -16r^2. $
+
+#tag[Finite calculation.] In each chart the checker finds nine distinct tight gradients. Every one of the eight signed coordinate unit vectors is a nonnegative linear combination of these gradients with coefficient sum at most five. To check this, compute partial derivatives by unit forward differences, which are exact by separate affinity. For each of the 126 choices of four gradients, use exact elimination if they are independent. Multiply each proposed combination back into the original coordinates and test its signs and coefficient sum. All calculations take place in $QQ(sqrt(53))$.
+
+Choose the signed coordinate vector with product $-r$ against $h$. Its combination gives $-r >= -80r^2$. For positive $r <= 1/256$ this is impossible. #h(1fr) $square$
+
+This argument concerns the four parameters. It does not need a local optimality result in the larger space of 32 independently varying coordinates.
 #pagebreak()
-#tag[Corner configuration.] Use ordinary signed areas and all 32 point coordinates. For $r<=1/250$, the change bound $2r+2r^2$ is smaller than the tight area. Use 62 triangle rows and eight inward wall normals. The supplied 64 weight vectors have denominator $10^11$. Exact verification in $QQ(sqrt(53))$ gives
-$ K=2, quad epsilon=1/1000, quad M=124.38093405889. $
-Since $2M/250 < 0.999$, Lemma 2 excludes every nonzero displacement in this closed box. This local conclusion permits motion outside the cube family. Related local certificates for the Beyleveld configuration appear in [4,5]. The numerical search that proposed these weights plays no role in checking them.
-
 = Global certification
 
 In each sign chart start with the entire parameter box $[0,1]^4$. Write $D$ for a signed double area of a fixed labelled triangle. The horizontal coordinates depend affinely on $(u,v)$ and the vertical ones on $(s,t)$. Since each term of $D$ is a product of one horizontal and one vertical difference, $D$ is affine in each parameter separately.
@@ -106,32 +113,34 @@ In each sign chart start with the entire parameter box $[0,1]^4$. Write $D$ for 
 
 *Proof.* Interpolating successively in the four parameters expresses $D$ as a convex combination of its sixteen corner values. Apply the triangle inequality. #h(1fr) $square$
 
-The proof files encode trees in preorder. Each node represents a closed box. The two trees for Theorem 1 cover both sign choices. Theorem 2 requires only $e=d$. For each tree the checker starts at the unit box and validates one of four instructions.
+One certificate encodes two trees in preorder, positive chart first. Each node represents a closed box. The positive chart gives the entire corner result and also supplies the sharper of the two bounds needed for Theorem 1. For each tree the checker starts at the unit box and validates one of four instructions.
 
 - *Split.* Bisect all four intervals. Require all sixteen child proofs in lexicographic bit order, keeping the shared faces.
-- *Outside.* The lower endpoints of either coordinate pair already sum to more than one.
+- *Outside.* The box violates the simplex or symmetry constraints throughout. For a common side length $l$ and lower endpoints $u,v,s,t$, the checker accepts this exclusion only if $u+v>1$, $s+t>1$, $u>v+l$ or $u+v>s+t+2l$.
 - *Triangle.* Three hexadecimal digits identify three distinct binary labels. Evaluate their signed double area directly at all sixteen corners. Require its absolute value to be strictly below the threshold at every corner. The same triple must work throughout this test.
-- *Local.* Apply one of the neighborhood tests in Section 4. In the first certificate the whole box must lie within $1/256$ of the indicated center, in the second sign chart. In the corner certificate, match each label to a distinct vertex of the quadratic set, allowing an exchange of axes. Test the same match at all sixteen corners to radius $1/250$ in point coordinates. Affinity gives the match throughout the box.
-#pagebreak()
-For Theorem 1 the double-area threshold is $14/341$. For Theorem 2 a rational cutoff suffices:
-$ 4076/100000 < (181-24sqrt(53))/154. $
-The latter inequality is checked in the quadratic field. A smaller cutoff only makes the triangle test harder to pass. If a box corner has parameter denominator $q$, multiplying a double area by $q^2$ gives an integer. All strict comparisons are made by cross multiplication.
+- *Local.* Both endpoints of each interval must lie within $1/256$ of the corresponding parameter at the center of that chart. Lemma 2 applies throughout the box.
 
+#tag[Integer comparisons.] At each corner write $q$ for the common parameter denominator and $D$ for the integer obtained by multiplying the signed double area by $q^2$. In the negative chart the test is $341 abs(D)<14q^2$. In the positive chart put $a=181q^2-154abs(D)$. The two tests
+$ a>0, quad a^2>53(24q^2)^2 $
+are equivalent to $abs(D)/q^2<(181-24sqrt(53))/154$. All comparisons are strict, including those on shared faces. An equality point cannot be discarded by this rule.
+#pagebreak()
 #align(center)[
 #table(columns:6,align:(left,right,right,right,right,right),stroke:none,inset:6pt,
 table.hline(stroke:0.7pt+teal),
-table.header([*Claim*],[*Splits*],[*Outside*],[*Triangle*],[*Local*],[*Total*]),
+table.header([*Chart*],[*Splits*],[*Outside*],[*Triangle*],[*Local*],[*Total*]),
 table.hline(stroke:0.4pt+teal),
-[Theorem 1],[4,978],[5,820],[68,828],[24],[79,650],
-[Theorem 2],[2,249],[2,910],[30,794],[32],[35,985],
+[Positive],[1,116],[5,740],[10,996],[5],[17,857],
+[Negative],[1,423],[6,796],[14,544],[6],[22,769],
 table.hline(stroke:0.7pt+teal))]
 #align(center)[#text(size:10pt)[Table 1. Verified nodes. The counts include internal splits and all leaves.]]
 
-Both checkers reject missing or extra tokens. Every admissible point therefore belongs to a verified box. By Lemma 3 the triangle leaves give strict inequalities. Section 4 shows that the local leaves allow equality only at the claimed sets.
+The checker rejects missing or extra tokens. Every admissible point therefore belongs to a verified box. By Lemma 3 the triangle leaves give strict inequalities. Section 4 shows that the local leaves allow equality only at the claimed sets.
 
-#tag[Recovering the original placement.] For equality, neither original span can be less than one and neither shear can have decreased a span. In the corner case, both shears must vanish by Lemma 1. For the other case, the Beyleveld set in Section 3 has horizontal numerators $8,29$ at the bottom and $2,23$ at the top, over 31. Its vertical numerators on the left are $2,23$ and on the right $10,31$, over 33. The transverse differences between opposite contacts have both signs. This property survives all square symmetries.
+= Equality in the original square
 
-Consequently any nonzero inverse vertical shear increases the span beyond one, using a top and bottom pair whose horizontal difference has the appropriate sign. The same argument then excludes a nonzero inverse horizontal shear. Both original spans equal one, so translation within the square leaves no further freedom. Together with the witnesses of Section 3 this proves both theorems. #h(1fr) $square$
+ For equality, neither original span can be less than one and neither shear can have decreased a span. In the corner case, both shears must vanish by Lemma 1. For the other case, the Beyleveld set in Section 3 has horizontal numerators $8,29$ at the bottom and $2,23$ at the top, over 31. Its vertical numerators on the left are $2,23$ and on the right $10,31$, over 33. The transverse differences between opposite contacts have both signs. This property survives all square symmetries.
+
+Undo the normalizing reflections and translation, which preserve the transverse difference condition. Consequently any nonzero inverse vertical shear increases the span beyond one, using a top and bottom pair whose horizontal difference has the appropriate sign. The same argument then excludes a nonzero inverse horizontal shear. Both original spans equal one, so translation within the square leaves no further freedom. Together with the witnesses of Section 3 this proves both theorems. #h(1fr) $square$
 
 = Scope
 
@@ -139,19 +148,18 @@ The second value is the maximum under a corner constraint. It cannot be the seco
 #pagebreak()
 = Reproducibility and attribution
 
-#tag[Verification.] The supplement contains the two proof trees, the quadratic certificate and the checker sources. In the directory `results/cube16`, using Python 3.11 or later with assertions enabled, run
+#tag[Verification.] In the supplement’s `certificate` directory use Python 3.11 or later with assertions enabled. Only two files are needed for the proof, `verify.py` and `certificate.txt`. Run
 
 #block(fill:rgb("#eef6f4"),inset:9pt,width:100%)[
 ```text
 python3 verify.py
-python3 corner_check.py
-python3 test_certificate.py
+python3 test_proof.py
 ```]
-The first two commands should reproduce Table 1. The last checks malformed inputs and the equality configuration. The corner checker also reads the sibling directory `../heilbronn-15/neon-search`. The numerical point file there serves as a comparison only. The exact quadratic coordinates determine the candidate. The checker uses rational arithmetic and compares elements of $QQ(sqrt(53))$ by signs and squared magnitudes. No numerical solver is required for verification.
+The first command reproduces Table 1. The second runs optional controls on both charts. The certificate uses `+` for a split, `X` for outside, `L` for local, and a triple of hexadecimal labels otherwise. The bits of each label are $a,b,c,d$ from most to least significant. The checker uses rational arithmetic and compares elements of $QQ(sqrt(53))$ by signs and squared magnitudes. No numerical solver is required.
 
-#tag[Computer assistance.] Random search over projected cubes and numerical refinement helped identify the quadratic candidate. A linear program proposed its gradient weights. Search heuristics also select triangles for the certificates. All accepted exclusions are checked independently of those heuristics. The mathematical argument depends on the checker and its arithmetic, and has not been formalized in a proof assistant.
+#tag[Computer assistance.] Random search and numerical refinement helped identify the quadratic candidate. A separate program chooses triangles for the certificate. The checker verifies each exclusion directly and reconstructs the local combinations from the exact centers. The proof has not been formalized in a proof assistant.
 
-#tag[AI disclosure for this draft.] OpenAI Codex and Google Gemini 4 Neon contributed to problem selection, numerical experiments, proof development, programming, literature searches, drafting and review. Codex produced the manuscript and executable checkers. Neon proposed the rational cutoff for the corner proof. The internal reviews were AI-assisted. Human authorship, verification and the final disclosure remain to be completed before submission.
+#tag[AI disclosure for this draft.] OpenAI Codex and Google Gemini 4 Neon contributed to problem selection, numerical experiments, proof development, programming, literature searches, drafting and review. Codex produced the manuscript and executable checkers. Gemini 4 Neon proposed the symmetry reduction and a common four-parameter local proof. The internal reviews were AI-assisted. Human authorship, verification and the final disclosure remain to be completed before submission.
 
 #v(6pt)
 #tag[References]

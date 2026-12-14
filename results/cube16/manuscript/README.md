@@ -1,22 +1,22 @@
 # Sharp Heilbronn bounds for planar affine images of the four-cube
 
-[Manuscript PDF](paper.pdf) · [Typst source](paper.typ) · [Publication assessment](../publication/ASSESSMENT.md)
+[Manuscript PDF](paper.pdf) · [Typst source](paper.typ)
 
 This is a research draft for human review, dated 15 December 2026. No byline, affiliation, endorsement or claim of publication priority is implied. Both theorems concern affine images of the binary four-cube. The unrestricted 16-point problem is outside the claims.
 
 ## Check the evidence
 
-From the extracted archive root, keep the directory structure intact and run the following with standard Python 3.11 or later. Do not disable assertions.
+Run from the extracted archive root with Python 3.11 or later and assertions enabled.
 
 ```bash
-cd results/cube16
+cd certificate
 python3 verify.py
-python3 corner_check.py
-python3 test_certificate.py
-python3 manuscript/check_paper.py
+python3 test_proof.py
 ```
 
-The checkers should report 79,650 and 35,985 nodes. The first uses tree.txt. The second uses corner.txt and the quadratic data in the sibling neon-search folder. The manuscript test also verifies the six signed minor ratios with integer arithmetic. See the [audit](../AUDIT.md) and [quadratic argument](../../heilbronn-15/neon-search/QUADRATIC.md).
+Only verify.py and certificate.txt are required for the proof. The checker verifies 17,857 positive-chart nodes and 22,769 negative-chart nodes. It derives both local certificates by exact arithmetic. The tests exercise invalid tokens in both charts, symmetry boundaries, bit relabelings, the two equality configurations and their minor ratios. Optional regeneration with `python3 generate.py` overwrites certificate.txt. The generator uses a slightly stronger rational exclusion for positive-chart triangles. The checker tests the exact quadratic threshold directly.
+
+See [the review notes](AUDIT.md) for what changed from the earlier version.
 
 ## Rebuild the paper
 

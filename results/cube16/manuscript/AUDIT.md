@@ -1,0 +1,7 @@
+# Second draft review
+
+The earlier two-tree approach to the unconstrained chart choice repeated work already done in the corner theorem. The earlier corner checker used auxiliary files from our experimental search. Those files were included in the first archive, but copying out the proof directory alone would have broken that checker. The second draft now uses a single standalone checker for both theorems.
+
+Gemini 4 Neon proposed ordering the two pairs of parameters by sum, ordering the first pair internally and using four-dimensional exact gradient identities for both centers. We implemented and replayed those changes. The resulting two charts have 40,626 nodes in total, down from 115,635. Each center has nine distinct oriented tight gradients. The checker verifies combinations for all eight signed coordinate directions with total weight at most five, checks orientation preservation and checks both radius inequalities directly. It does not import the numerical candidates, linear-program weights or any third-party package.
+
+An independent AI reviewer inspected the checker and replayed both charts including all 11 local boxes. Separate tests check the coordinate relabelings on all 16 bit vectors, signed minor ratios, printed coordinates, invalid leaves and boundary conditions. Full-space claims about 32 independent coordinates are outside this paper. Human mathematical review, bibliographic review, authorship and the final AI-use disclosure remain pending.

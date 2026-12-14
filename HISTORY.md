@@ -23,3 +23,5 @@
 2026-12-15. Literature screen identified Tej Stead’s prior cube observation and the earlier numerical corner configuration in Shoal PR 21. Updated both notes and added a publication assessment. No submission.
 
 2026-12-15. Prepared the combined four-cube manuscript, vector figures and exact minor checks for human review. No external submission.
+
+2026-12-15. Second manuscript draft uses one self-contained exact checker for the positive and negative charts. Reviewed all 40,626 nodes. No submission.
