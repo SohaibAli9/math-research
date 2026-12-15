@@ -43,7 +43,7 @@ lemma commPairs_eq_card_mul_classNum (G : Type*) [Group G] [Finite G] :
   rw [mul_comm, ← card_comm_eq_card_conjClasses_mul_card]
   rfl
 
-lemma classNum_pos (G : Type*) [Group G] [Finite G] : 0 < classNum G := by
+lemma cf_classNum_pos (G : Type*) [Group G] [Finite G] : 0 < classNum G := by
   unfold classNum
   exact Nat.card_pos
 
@@ -53,7 +53,7 @@ lemma one_lt_card_iff_ne_bot {G : Type*} [Group G] [Finite G] {K : Subgroup G} :
   have hpos : 0 < Nat.card K := Nat.card_pos
   omega
 
-lemma classNum_eq_card_of_comm (G : Type*) [Group G] [Finite G] [IsMulCommutative G] :
+lemma cf_classNum_eq_card_of_comm (G : Type*) [Group G] [Finite G] [IsMulCommutative G] :
     classNum G = Nat.card G := by
   have h1 := commPairs_eq_card_mul_classNum G
   have h2 : commPairs G = Nat.card G * Nat.card G := by
@@ -830,7 +830,7 @@ lemma jordanTotient2_prime {p : ℕ} (hp : p.Prime) : jordanTotient2 p = p ^ 2 -
     Finset.mem_range.mpr hp.pos⟩), Finset.card_product, Finset.card_range, sq]
 
 /-- Conjugation by `x : X` as an automorphism of a normal subgroup `Y ◁ X`. -/
-def conjAutNormal {X : Type*} [Group X] (Y : Subgroup X) [hY : Y.Normal] (x : X) : MulAut Y where
+def cf_conjAutNormal {X : Type*} [Group X] (Y : Subgroup X) [hY : Y.Normal] (x : X) : MulAut Y where
   toFun y := ⟨x * y.1 * x⁻¹, hY.conj_mem y.1 y.2 x⟩
   invFun y := ⟨x⁻¹ * y.1 * x, by simpa using hY.conj_mem y.1 y.2 x⁻¹⟩
   left_inv y := by ext; change x⁻¹ * (x * y.1 * x⁻¹) * x = y.1; group
@@ -838,26 +838,26 @@ def conjAutNormal {X : Type*} [Group X] (Y : Subgroup X) [hY : Y.Normal] (x : X)
   map_mul' a b := by ext; change x * (a.1 * b.1) * x⁻¹ = (x * a.1 * x⁻¹) * (x * b.1 * x⁻¹); group
 
 lemma conjAutNormal_one {X : Type*} [Group X] (Y : Subgroup X) [Y.Normal] :
-    conjAutNormal Y 1 = 1 := by
+    cf_conjAutNormal Y 1 = 1 := by
   ext y; change 1 * y.1 * 1⁻¹ = y.1; group
 
 lemma conjAutNormal_mul {X : Type*} [Group X] (Y : Subgroup X) [Y.Normal] (x₁ x₂ : X) :
-    conjAutNormal Y (x₁ * x₂) = conjAutNormal Y x₁ * conjAutNormal Y x₂ := by
+    cf_conjAutNormal Y (x₁ * x₂) = cf_conjAutNormal Y x₁ * cf_conjAutNormal Y x₂ := by
   ext y; change (x₁ * x₂) * y.1 * (x₁ * x₂)⁻¹ = x₁ * (x₂ * y.1 * x₂⁻¹) * x₁⁻¹; group
 
 /-- Action of `X ⧸ Y` on `ConjClasses Y` induced by conjugation in `X`. -/
 def conjClassAct {X : Type*} [Group X] (Y : Subgroup X) [Y.Normal] :
     (X ⧸ Y) → ConjClasses Y → ConjClasses Y :=
-  Quotient.lift (fun x c => ConjClasses.map (conjAutNormal Y x).toMonoidHom c) (by
+  Quotient.lift (fun x c => ConjClasses.map (cf_conjAutNormal Y x).toMonoidHom c) (by
     intro x₁ x₂ hrel
     funext c
     refine Quotient.inductionOn c (fun y => ?_)
-    change ConjClasses.map (conjAutNormal Y x₁).toMonoidHom (ConjClasses.mk y) =
-      ConjClasses.map (conjAutNormal Y x₂).toMonoidHom (ConjClasses.mk y)
+    change ConjClasses.map (cf_conjAutNormal Y x₁).toMonoidHom (ConjClasses.mk y) =
+      ConjClasses.map (cf_conjAutNormal Y x₂).toMonoidHom (ConjClasses.mk y)
     rw [conjClasses_map_mk, conjClasses_map_mk, ConjClasses.mk_eq_mk_iff_isConj, isConj_iff]
     have hmem : x₁⁻¹ * x₂ ∈ Y := QuotientGroup.leftRel_apply.mp hrel
     let y₀ : Y := ⟨x₁⁻¹ * x₂, hmem⟩
-    let u : Y := conjAutNormal Y x₁ y₀
+    let u : Y := cf_conjAutNormal Y x₁ y₀
     refine ⟨u, ?_⟩
     ext
     change (x₁ * (x₁⁻¹ * x₂) * x₁⁻¹) * (x₁ * y.1 * x₁⁻¹) * (x₁ * (x₁⁻¹ * x₂) * x₁⁻¹)⁻¹ =
@@ -866,7 +866,7 @@ def conjClassAct {X : Type*} [Group X] (Y : Subgroup X) [Y.Normal] :
 
 lemma conjClassAct_mk {X : Type*} [Group X] (Y : Subgroup X) [Y.Normal] (x : X) (y : Y) :
     conjClassAct Y (QuotientGroup.mk x) (ConjClasses.mk y) =
-      ConjClasses.mk (conjAutNormal Y x y) := rfl
+      ConjClasses.mk (cf_conjAutNormal Y x y) := rfl
 
 lemma conjClassAct_one {X : Type*} [Group X] (Y : Subgroup X) [Y.Normal] (c : ConjClasses Y) :
     conjClassAct Y 1 c = c := by
@@ -1132,7 +1132,7 @@ lemma fiberCommCount_one_right {X : Type*} [Group X] [Finite X] (Y : Subgroup X)
   -- Every lift of `mk x₀` is uniquely `z * x₀` (`z ∈ Y`), and every lift of `1` is `y ∈ Y`.
   have heq : { p : X × X // QuotientGroup.mk p.1 = (QuotientGroup.mk x₀ : X ⧸ Y) ∧
       QuotientGroup.mk p.2 = (1 : X ⧸ Y) ∧ p.1 * p.2 = p.2 * p.1 } ≃
-      Σ y : Y, { z : Y // conjAutNormal Y x₀ y = z⁻¹ * y * z } :=
+      Σ y : Y, { z : Y // cf_conjAutNormal Y x₀ y = z⁻¹ * y * z } :=
     { toFun := fun ⟨⟨a, b⟩, ha, hb, hcomm⟩ =>
         let hy : b ∈ Y := (QuotientGroup.eq_one_iff b).mp hb
         let hz : a * x₀⁻¹ ∈ Y := by
@@ -1159,24 +1159,24 @@ lemma fiberCommCount_one_right {X : Type*} [Group X] [Finite X] (Y : Subgroup X)
   unfold fiberCommCount
   rw [Nat.card_congr heq, Nat.card_eq_fintype_card, Fintype.card_sigma]
   -- Group the sum over `y : Y` by conjugacy class `c : ConjClasses Y`.
-  have hgroup : ∑ y : Y, Fintype.card { z : Y // conjAutNormal Y x₀ y = z⁻¹ * y * z } =
+  have hgroup : ∑ y : Y, Fintype.card { z : Y // cf_conjAutNormal Y x₀ y = z⁻¹ * y * z } =
       ∑ c : ConjClasses Y, ∑ y ∈ Finset.univ.filter (fun y : Y => ConjClasses.mk y = c),
-        Fintype.card { z : Y // conjAutNormal Y x₀ y = z⁻¹ * y * z } := by
+        Fintype.card { z : Y // cf_conjAutNormal Y x₀ y = z⁻¹ * y * z } := by
     rw [Finset.sum_fiberwise_of_maps_to (fun _ _ => Finset.mem_univ _)]
   rw [hgroup]
   have hclass_sum : ∀ c : ConjClasses Y,
       ∑ y ∈ Finset.univ.filter (fun y : Y => ConjClasses.mk y = c),
-        Fintype.card { z : Y // conjAutNormal Y x₀ y = z⁻¹ * y * z } =
+        Fintype.card { z : Y // cf_conjAutNormal Y x₀ y = z⁻¹ * y * z } =
       if conjClassAct Y (QuotientGroup.mk x₀) c = c then Nat.card Y else 0 := by
     intro c
     split_ifs with hfix
     · have hterm : ∀ y ∈ Finset.univ.filter (fun y : Y => ConjClasses.mk y = c),
-          Fintype.card { z : Y // conjAutNormal Y x₀ y = z⁻¹ * y * z } =
+          Fintype.card { z : Y // cf_conjAutNormal Y x₀ y = z⁻¹ * y * z } =
           Fintype.card { z : Y // z * y = y * z } := by
         intro y hy
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hy
-        have hconj_y : IsConj y (conjAutNormal Y x₀ y) := by
-          have h1 : ConjClasses.mk (conjAutNormal Y x₀ y) = ConjClasses.mk y := by
+        have hconj_y : IsConj y (cf_conjAutNormal Y x₀ y) := by
+          have h1 : ConjClasses.mk (cf_conjAutNormal Y x₀ y) = ConjClasses.mk y := by
             rw [← conjClassAct_mk, hy, hfix]
           exact (ConjClasses.mk_eq_mk_iff_isConj.mp h1).symm
         obtain ⟨z₀, hz₀⟩ := isConj_iff.mp hconj_y
@@ -1765,7 +1765,7 @@ theorem prime_index_classNum {X : Type*} [Group X] [Finite X]
       rw [← hcomp.symm.index_eq_card, Subgroup.index_eq_card, hidx]
     have : IsCyclic C := isCyclic_of_prime_card hCcard
     let φ : C →* MulAut Y :=
-      { toFun := fun c => conjAutNormal Y c.1
+      { toFun := fun c => cf_conjAutNormal Y c.1
         map_one' := conjAutNormal_one Y
         map_mul' := fun a b => conjAutNormal_mul Y a.1 b.1 }
     have hcopC : Nat.Coprime (Nat.card C) (Nat.card Y) := by
@@ -2458,7 +2458,7 @@ lemma card_commPairFinset {H : Type*} [Group H] [Finite H] :
 /-- Conjugation action of `H ≤ X` on a normal subgroup `P ◁ X`. -/
 def conjAction {X : Type*} [Group X] (P : Subgroup X) [P.Normal] (H : Subgroup X) :
     H →* MulAut P where
-  toFun h := conjAutNormal P h.1
+  toFun h := cf_conjAutNormal P h.1
   map_one' := conjAutNormal_one P
   map_mul' a b := conjAutNormal_mul P a.1 b.1
 
@@ -2884,7 +2884,7 @@ theorem coprime_semidirect_classNum {X : Type*} [Group X] [Finite X]
       have hcop_Cv : Nat.Coprime (Nat.card Cv) (Nat.card L_sub) :=
         (hcop.symm.coprime_dvd_left hCv_dvd_H).coprime_dvd_right hL_dvd_P
       let φv : Cv →* MulAut L_sub :=
-        { toFun := fun c => conjAutNormal L_sub c.1
+        { toFun := fun c => cf_conjAutNormal L_sub c.1
           map_one' := conjAutNormal_one L_sub
           map_mul' := fun x y => conjAutNormal_mul L_sub x.1 y.1 }
       have hfix_bij : Nat.card { c : ConjClasses L_sub // conjClassAct L_sub (QuotientGroup.mk v_LV) c = c } =
@@ -3342,7 +3342,7 @@ theorem coprime_semidirect_single_free {X : Type*} [Group X] [Finite X]
             congrArg (fun f : MulAut P => (f ⟨z, hz⟩).1) hA.2
           calc p.2.1 * z = (p.2.1 * z * p.2.1⁻¹) * p.2.1 := by group
             _ = z * p.2.1 := by rw [h1]
-      rw [classNum_congr (MulEquiv.subgroupCongr heq), classNum_eq_card_of_comm P]
+      rw [classNum_congr (MulEquiv.subgroupCongr heq), cf_classNum_eq_card_of_comm P]
       have hpos : 1 ≤ Nat.card P := Nat.card_pos
       omega
     · have heq : centralizerIn P p.1.1 p.2.1 = ⊥ := by
@@ -3356,7 +3356,7 @@ theorem coprime_semidirect_single_free {X : Type*} [Group X] [Finite X]
           · have hc : p.1.1 * z = z * p.1.1 := Subgroup.mem_centralizer_iff.mp hzC p.1.1 (Or.inl rfl)
             exact hfree p.1 h1 ⟨z, hzP⟩ (by rw [hc]; group)
         exact Subgroup.mem_bot.mpr (congrArg Subtype.val hz1)
-      rw [add_zero, classNum_congr (MulEquiv.subgroupCongr heq), classNum_eq_card_of_comm,
+      rw [add_zero, classNum_congr (MulEquiv.subgroupCongr heq), cf_classNum_eq_card_of_comm,
         Subgroup.card_bot]
   have hA_pairs : ((commPairFinset H).filter (fun p => p.1 ∈ A ∧ p.2 ∈ A)).card =
       Nat.card A * classNum A := by
@@ -3573,7 +3573,7 @@ theorem coprime_semidirect_double_free {X : Type*} [Group X] [Finite X]
     -- First, `centralizerIn P p.1.1 p.2.1` is abelian (subgroup of abelian `P`), so `classNum = Nat.card`.
     have hcomm_cent : IsMulCommutative (centralizerIn P p.1.1 p.2.1) :=
       ⟨⟨fun a b => Subtype.ext (congrArg (fun z : P => z.1) (mul_comm' (⟨a.1, a.2.1⟩ : P) ⟨b.1, b.2.1⟩))⟩⟩
-    rw [classNum_eq_card_of_comm]
+    rw [cf_classNum_eq_card_of_comm]
     -- Direct product decomposition `P₁ × P₂ ≃* P` restricts to centralizers!
     have hmul_bij : Function.Bijective (fun q : P₁ × P₂ => (⟨q.1.1 * q.2.1,
         P.mul_mem (hP1_le q.1.2) (hP2_le q.2.2)⟩ : P)) := by
@@ -4209,7 +4209,7 @@ lemma hasArrow_of_noncentral_action_on_elemAbelian {X : Type*} [Group X] [Finite
     letI : IsCyclic C' := isCyclic_of_prime_card hC'_card
     inferInstance
   have hclass_S_val : classNum S = p + (q ^ i - 1) / p := by
-    rw [hclass_S, classNum_eq_card_of_comm C', hC'_card, classNum_eq_card_of_comm,
+    rw [hclass_S, cf_classNum_eq_card_of_comm C', hC'_card, cf_classNum_eq_card_of_comm,
       Subgroup.card_bot, mul_one]
   have hS_card : Nat.card S = q ^ i * p := by
     rw [← hcomp_S.card_mul_card, hB'_card, hC'_card]
@@ -4306,7 +4306,7 @@ lemma exists_elemAbelian_normal_subgroup {X : Type*} [Group X] [Finite X] [Group
       constructor
       intro d hd g
       obtain ⟨a, ha, rfl⟩ := hd
-      let φ : MulAut A := conjAutNormal A g
+      let φ : MulAut A := cf_conjAutNormal A g
       have hmem : φ a ∈ _root_.commutator A := by
         have := (Subgroup.characteristic_iff_map_eq.mp hchar φ)
         rw [← this]
@@ -4359,7 +4359,7 @@ lemma exists_elemAbelian_normal_subgroup {X : Type*} [Group X] [Finite X] [Group
   have hAq_norm : Aq.Normal := by
     constructor
     rintro _ ⟨a, ha, rfl⟩ g
-    let φ : MulAut A := conjAutNormal A g
+    let φ : MulAut A := cf_conjAutNormal A g
     refine ⟨φ a, ?_, rfl⟩
     change (φ a) ^ q = 1
     rw [← map_pow, ha, map_one]
@@ -4603,7 +4603,7 @@ theorem arrow_of_noncentral_abelian_normal_sylow_of_bound {X : Type*} [Group X] 
   have hΦ_norm : Φ.Normal := by
     constructor
     rintro _ ⟨z, hzΦ, rfl⟩ x
-    let cQ : MulAut Q := conjAutNormal (Q : Subgroup X) x
+    let cQ : MulAut Q := cf_conjAutNormal (Q : Subgroup X) x
     have hmem : cQ z ∈ frattini Q := by
       have := Subgroup.characteristic_iff_map_eq.mp (inferInstance : (frattini Q).Characteristic) cQ
       rw [← this]

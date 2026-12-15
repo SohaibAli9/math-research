@@ -202,7 +202,7 @@ theorem exists_subnormal_nonabelian_simple_section
           hH'sn.trans' hKnorm.isSubnormal, hf'surj.comp e.surjective, hSsimp, hSnonab⟩
 
 /-- For any finite group `G`, `classNum G ≤ Nat.card G`. -/
-lemma classNum_le_card (G : Type*) [Group G] [Finite G] : classNum G ≤ Nat.card G :=
+lemma solv_classNum_le_card (G : Type*) [Group G] [Finite G] : classNum G ≤ Nat.card G :=
   Nat.card_le_card_of_surjective ConjClasses.mk ConjClasses.mk_surjective
 
 /-- A nontrivial central subgroup with a complement contradicts `Nat.Coprime (Nat.card G) (classNum G)`
@@ -931,11 +931,11 @@ lemma coprime_prodFac (p : ℕ) (hp : p.Prime) :
     exact ((Nat.coprime_primes hp (hpr y (by simp))).mpr hy_ne).pow_right y.2
       |>.mul_right (coprime_prodFac p hp ys (fun z hz => hpr z (by simp [hz])) hnmem')
 
-lemma nat_mod_eq (a b : ℕ) : Nat.mod a b = a % b := rfl
-lemma nat_div_eq (a b : ℕ) : Nat.div a b = a / b := rfl
-lemma nat_mul_eq (a b : ℕ) : Nat.mul a b = a * b := rfl
-lemma nat_add_eq (a b : ℕ) : Nat.add a b = a + b := rfl
-lemma nat_sub_eq (a b : ℕ) : Nat.sub a b = a - b := rfl
+lemma solv_nat_mod_eq (a b : ℕ) : Nat.mod a b = a % b := rfl
+lemma solv_nat_div_eq (a b : ℕ) : Nat.div a b = a / b := rfl
+lemma solv_nat_mul_eq (a b : ℕ) : Nat.mul a b = a * b := rfl
+lemma solv_nat_add_eq (a b : ℕ) : Nat.add a b = a + b := rfl
+lemma solv_nat_sub_eq (a b : ℕ) : Nat.sub a b = a - b := rfl
 
 lemma nat_beq_true {a b : ℕ} (h : a = b) : Nat.beq a b = true := by
   simpa using Nat.beq_eq.mpr h
@@ -983,7 +983,7 @@ lemma mem_oddPrimesLe217_of_prime {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hle 
     intro h2
     have hd : 2 ∣ p := Nat.dvd_of_mod_eq_zero h2
     exact hp2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp hd).symm
-  simp only [nat_mod_eq] at hmem
+  simp only [solv_nat_mod_eq] at hmem
   rw [nat_blt_false (by have := hp.two_le; omega : 3 ≤ p), nat_beq_false hp_odd] at hmem
   simp only [Bool.false_eq_true, ↓reduceIte] at hmem
   cases hc : oddPrimesLe217.contains p
@@ -1005,7 +1005,7 @@ lemma gcd_dvd_fastGcd : ∀ fuel a b, Nat.gcd a b ∣ fastGcd fuel a b
     simp only [fastGcd]
     by_cases hb : b = 0
     · simp [hb]
-    · rw [nat_beq_false hb]; simp only [Bool.false_eq_true, ↓reduceIte, nat_mod_eq]
+    · rw [nat_beq_false hb]; simp only [Bool.false_eq_true, ↓reduceIte, solv_nat_mod_eq]
       rw [Nat.gcd_comm a b, Nat.gcd_rec b a, Nat.gcd_comm]
       exact gcd_dvd_fastGcd fuel b (a % b)
 
@@ -1028,7 +1028,7 @@ lemma extractPow_spec (p : ℕ) (hp : 1 < p) :
       t = p ^ res.1 * res.2 ∧ ¬ (p ∣ res.2) ∧ 0 < res.2 ∧ res.2 ≤ t
   | 0, t, ht0, ht => by simp only [pow_zero] at ht; omega
   | fuel + 1, t, ht0, ht => by
-    simp only [extractPow, nat_mod_eq, nat_div_eq, nat_add_eq]
+    simp only [extractPow, solv_nat_mod_eq, solv_nat_div_eq, solv_nat_add_eq]
     by_cases hdiv : t % p = 0
     · rw [nat_beq_true hdiv]; simp only [↓reduceIte]
       have htp_pos : 0 < t / p := Nat.div_pos (Nat.le_of_dvd ht0 (Nat.dvd_of_mod_eq_zero hdiv)) (by omega)
@@ -1061,7 +1061,7 @@ lemma factorOver_spec :
     have hps' : ∀ q ∈ ps, q.Prime ∧ 3 ≤ q := fun q hq => hps q (by simp [hq])
     have ⟨hp_not_mem, hnd'⟩ := List.nodup_cons.mp hnd
     have htp12 : t < p ^ 12 := lt_of_lt_of_le ht (Nat.pow_le_pow_left hp3 12)
-    simp only [factorOver, nat_mod_eq]
+    simp only [factorOver, solv_nat_mod_eq]
     by_cases hdiv : t % p = 0
     · rw [nat_beq_true hdiv]; simp only [↓reduceIte]
       obtain ⟨h1, h2, h3pos, h3le⟩ := extractPow_spec p hp_prime.one_lt 12 t ht0 htp12
@@ -1159,7 +1159,7 @@ lemma anyDivSkip_of_dvd (skipP q p h aut : ℕ) :
     simp only [List.filter_nil, prodFac, Nat.dvd_one] at hd1
     subst hd1
     simp only [mul_one] at hq hmod hpos hgcd
-    simp only [anyDivSkip, Bool.and_eq_true, nat_mod_eq, nat_div_eq]
+    simp only [anyDivSkip, Bool.and_eq_true, solv_nat_mod_eq, solv_nat_div_eq]
     exact ⟨⟨nat_ble_true hq, nat_beq_true hmod⟩, nat_blt_true (lt_fastGcd_of_lt_gcd hpos hgcd)⟩
   | (p2, e2) :: rest, d0, d1, hpr, hnd, hd1, hq, hmod, hpos, hgcd => by
     have hp2_prime : p2.Prime := hpr (p2, e2) (by simp)
@@ -1251,7 +1251,7 @@ lemma checkAllQ_spec :
     rcases List.mem_cons.mp hq with rfl | hq'
     · refine ⟨[], rest, rfl, ?_⟩
       have hblt : Nat.blt q 7 = false := nat_blt_false hq7
-      simp only [hblt, Bool.false_eq_true, ↓reduceIte, nat_mul_eq] at hok
+      simp only [hblt, Bool.false_eq_true, ↓reduceIte, solv_nat_mul_eq] at hok
       exact hok.1
     · obtain ⟨pre, suf, hpre_eq, hstep⟩ := checkAllQ_spec rest (p :: psBelow) hok.2 q hq' hq7
       refine ⟨p :: pre, suf, by rw [hpre_eq]; rfl, ?_⟩
@@ -1418,7 +1418,7 @@ lemma startForQ_step_spec {n q : ℕ} (hq7 : 7 ≤ q) (hq217 : q ≤ 217)
   · unfold countForQ
     dsimp only
     rw [nat_ble_true (le_trans hstart_le hn_max)]
-    simp only [↓reduceIte, nat_add_eq, nat_div_eq, nat_sub_eq, nat_mul_eq]
+    simp only [↓reduceIte, solv_nat_add_eq, solv_nat_div_eq, solv_nat_sub_eq, solv_nat_mul_eq]
     have : (n - startForQ q) / (6 * q) ≤ (nMaxForQ q - startForQ q) / (6 * q) :=
       Nat.div_le_div_right (Nat.sub_le_sub_right hn_max _)
     omega
@@ -1825,7 +1825,7 @@ theorem finite_sieve_five_pairs
           · rw [hxfac] at h1; rw [h1]; simp
           · rw [hxfac] at h2; rw [h2]; simp [sq]
         rw [hpa_eq, haut_eq]
-        simp only [nat_div_eq]
+        simp only [solv_nat_div_eq]
         have hh_pos : 0 < r / x.1 ^ x.2 := by
           apply Nat.div_pos
           · exact Nat.le_of_dvd hr_pos (hxfac ▸ Nat.ordProj_dvd r x.1)
@@ -1994,8 +1994,8 @@ lemma elim_prime_index_pair
         rw [ht, hfix_card] at hmod
         exact hmod.symm
       have hform := hPrimeIndexCoprime G hH C p hp hHidx (ht.symm ▸ hcop_pr) hcomp
-      have hkH : classNum hH ≤ r := ht ▸ classNum_le_card hH
-      have hkU : classNum U ≤ u := classNum_le_card U
+      have hkH : classNum hH ≤ r := ht ▸ solv_classNum_le_card hH
+      have hkU : classNum U ≤ u := solv_classNum_le_card U
       have hbound : p * classNum G ≤ r + (p ^ 2 - 1) * u := by
         rw [hform]
         exact Nat.add_le_add hkH (Nat.mul_le_mul_left _ hkU)
