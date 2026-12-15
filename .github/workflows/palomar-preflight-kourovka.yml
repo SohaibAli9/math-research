@@ -13,4 +13,4 @@ jobs:
       request_id: kourovka2052
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"lean","comparator_config_path":"lean/comparator-kourovka-20-52.json","formalization_metadata_path":"lean/formalization-kourovka-20-52.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"lean","comparator_config_path":"lean/comparator-kourovka-20-52.json","formalization_metadata_path":"lean/palomar/kourovka-20-52/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
