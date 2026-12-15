@@ -1,7 +1,19 @@
 # Four-qubit generalized semi-Clifford conjecture at levels k ≥ 5: sprint report
 
-Target: Wang and Zhang, "When is the Clifford hierarchy generalized semi-Clifford?", arXiv:2610.06402, Conjecture 2,
-in its only open cell: C_k(4) ⊆ GSC(4) for every k ≥ 5.
+**Theorem.** C_5(4) ⊆ GSC(4). This proves [Wang and Zhang, Conjecture 2](https://arxiv.org/abs/2610.06402)
+at four qubits and level five. The general inclusion for k ≥ 6 remains open.
+
+*Proof.* [Case (i)](CASE1_REPORT.md) gives a nonidentity Pauli pair for every U ∈ C_5(4).
+Input and output Cliffords normalize the pair to Z with matching sign, so U becomes block diagonal.
+[Case (ii)](CASE2_REPORT.md) proves the one-control gate is GSC, invoking Theorem E (Section 3.5,
+level five) and [Theorem F](F31_REPORT.md) for pairs of dimensions two and three. Undo the Cliffords. ∎
+
+The [cross-provider audit](OPUS_ADVERSARIAL_AUDIT.md) checked this informal argument. It takes as inputs
+Wang and Zhang's Gaussian certificates (1,020 classes), their cited hand theorems, the CGK diagonal
+criterion and Theorem E's level-five enumeration (29,445,792 configurations, zero survivors).
+[Lean 4](FORMALIZATION_AUDIT.md) verifies five all-qubit cases of Lemma P, 32nd-root pattern realizability
+and three conceptual Lemma F theorems. Theorem E, the operator layer and induction of Theorem F,
+Cases (i) and (ii), and the combined inclusion remain informal.
 
 Sprint directory: `/root/.local/share/vps-scratch/maths-sprints/quantum-semiclifford-4q/`.
 All arithmetic is exact: integer coefficient vectors over Z[ζ_N][1/2] (N a power of two) and F_2 linear algebra.
@@ -15,7 +27,7 @@ F_2(n_c, n_t) ⊆ GSC iff n_c ≤ 1 or n_t ≤ 2).
 
 ## 0. Bottom line
 
-**Proved (new):**
+**Structural results**
 
 1. **Theorem E (the F(2,2) case, every level, every conductor).** Every U ∈ C(4) that is 2-generalized
    semi-Clifford (equivalently, Clifford-equivalent to Σ_{x∈F_2^2} |x⟩⟨x| ⊗ B_x with two-qubit blocks B_x) is
@@ -44,12 +56,8 @@ F_2(n_c, n_t) ⊆ GSC iff n_c ≤ 1 or n_t ≤ 2).
    This is an immediate generalization of the paper's three-qubit Lemma `tool-two-paulis`.
    - **Corollary E1.** F(3,1) gates with a Toffoli-type control permutation, or more generally any flag-type one,
      lie in F(2,2) and are therefore GSC.
-   - **Net effect at level 5.** A counterexample in C_5(4) must be one of the following:
-     - (i) a gate with no Pauli pair at all;
-     - (ii) a gate in F(1,3) with two non-Clifford blocks and no second commuting Pauli pair;
-     - (iii) a gate in F(3,1) whose control permutation is not of flag type.
-
-**Refuted:** nothing. No counterexample was found.
+6. **[Theorem F](F31_REPORT.md).** Every F(3,1) gate in C(4) has a flag-type control permutation.
+   Corollary E1 and Theorem E give GSC at every level and conductor.
 
 **Isolated (the exact places where the Q(i) argument stops at conductor ≥ 3):**
 
@@ -58,8 +66,8 @@ F_2(n_c, n_t) ⊆ GSC iff n_c ≤ 1 or n_t ≤ 2).
   2. "return": F(1,3) leads to GSC or to F(2,2);
   3. "return-two": F(2,2) leads to GSC.
 - Step 3 is now done at every level and every conductor (Theorem E).
-- Steps 1 and 2 remain open beyond Q(i). Both rest on finite certificates over the Gaussian set R_4 (1,020 Clifford
-  classes). The exact Gaussian-only lines are listed in Section 3.6.
+- Cases (i) and (ii) establish Steps 1 and 2 at level five beyond Q(i). The Gaussian argument uses
+  finite certificates over the set R_4 (1,020 Clifford classes). The exact Gaussian-only lines are listed in Section 3.6.
 - The level-4 Sylow argument fails at level 5 for two independent reasons (Section 3.1).
 - The n = 3 descent uses a Galois normal form whose "deg q ≤ 2" step is three-qubit specific. At n = 4 the sign
   function q may be cubic. The correction ratios are then CZ-type diagonal Cliffords instead of Paulis Z^c, which
@@ -94,12 +102,12 @@ F_2(n_c, n_t) ⊆ GSC iff n_c ≤ 1 or n_t ≤ 2).
   `control-form`).
 - **Corrections.** h_v = U P_v U†. **Conductor.** cond(U) is the least r ≥ 2 such that a scalar multiple of U is
   defined over K_r = Q(ζ_{2^r}).
-- **Conjecture 2 (open cell).** For every k ≥ 5, C_k(4) ⊆ GSC(4).
+- **Conjecture 2 (four qubits).** For every k ≥ 5, C_k(4) ⊆ GSC(4). The theorem above proves k = 5.
   Known: k ≤ 4 holds for all n (Theorem `level-four-gsc`); n ≤ 3 holds for all k; n = 4 holds when U is Gaussian
   (Theorem `n4-gaussian`); k, n ≥ 5 fails (U_E6 and its extensions); and Proposition `n4-finite-cutoffs`
   reduces the problem to C_4290(4) with conductor ≤ 285.
 
-## 2. How the paper's proofs work, and why k ≥ 5 at n = 4 was left open
+## 2. The paper's arguments and their limits at four qubits
 
 - **Level 4 (all n).** H = U P̄ U† ⊆ C_3. Then G = ⟨h P̄ h† : h ∈ H⟩ consists of Cliffords, so P̄ ⊴ G.
   H normalizes G and, being a 2-group, fixes a Sylow 2-subgroup R of G. Since P̄ ⊴ G, P̄ ≤ R, hence
@@ -115,7 +123,7 @@ F_2(n_c, n_t) ⊆ GSC iff n_c ≤ 1 or n_t ≤ 2).
 - **n = 3 descent (any conductor).** There is a Galois cocycle W^{-1}σ(W) ≐ diag i^{p·x}(−1)^{q(x)} with
   deg q ≤ 2. Lemma `m-M-1` then gives U Z^p U† ∈ P(3) and a descent U' = U·rot(Q, ζ_{2^M}^{-1}) of lower
   conductor. Conjecture 1 asks for the same descent at n = 4.
-- **Why k ≥ 5, n = 4 is open.** Already at k = 5 the corrections lie in C_4(4). They are GSC, but their
+- **Why the paper stops before level five at n = 4.** Already at k = 5 the corrections lie in C_4(4). They are GSC, but their
   conductor can be up to 4: diag(1, ζ16) on one qubit is in C_4. So the Gaussian machinery (R_4 and the
   σ: ζ8 → −ζ8 step) does not apply, and the level-4 Sylow argument does not extend (Section 3.1).
 
@@ -206,7 +214,7 @@ Clifford. ∎
 
 - The paper's Proposition `controlled-clifford` covers Clifford V.
 - Theorem C covers arbitrary V at level 5 and every n.
-- For F(1,3) at n = 4, the open subcase is now "both blocks non-Clifford".
+- [Case (ii)](CASE2_REPORT.md) also handles two non-Clifford blocks at n = 4, k = 5.
 
 ### 3.4 Theorem D (one target qubit, affine control permutation)
 
@@ -220,8 +228,8 @@ F_2^{n−1} and one-qubit blocks V_x. Then U ∈ GSC(n).
   gives 𝓛(V_x) ∩ 𝓛(V_y) ≠ ∅.
 - Lemma `tool-one-qubit`(2) gives a common pair for all blocks, and Lemma `tool-blocks`(1) concludes. ∎
 
-At n = 4 the remaining F(3,1) case is a control permutation that is affinely equivalent to a Toffoli
-(x, y, z) ↦ (x, y, z + xy). Then the gate is not Clifford-equivalent to a block-diagonal gate.
+For n = 4, Corollary E1 below handles every flag-type control permutation, including the Toffoli
+map (x, y, z) ↦ (x, y, z + xy). Theorem F rules out non-flag control permutations in the hierarchy.
 
 ### 3.5 Theorem E (the F(2,2) case)
 
@@ -424,26 +432,13 @@ U ∈ F(2,2), so U is GSC by Theorem E.
 - Hence W (Z^f ⊗ I) W† = Σ_y (−1)^{f(ρ^{-1} y)} |y⟩⟨y| ⊗ I = ±Z^{f'} ⊗ I.
 - Two independent such f give two independent commuting Pauli pairs, so U A_S U† = A_T with dim S = 2. ∎
 
-With Theorem D, the only F(3,1) gates not yet known to be GSC are those whose control permutation is not
-affinely equivalent to a flag-preserving permutation of F_2^3.
+**Coverage at level 5.** The three potential obstructions in the original reduction are now resolved.
 
-**Coverage at level 5.** Sort the gates of C_5(4) by the largest n_c for which they are n_c-GSC:
-
-- n_c = 4: GSC by definition.
-- n_c = 3: GSC (Theorem D, Corollary E1), except for non-flag-type control permutations.
-- n_c = 2: GSC (Theorem E).
-- n_c = 1: GSC if a block is Clifford (Corollary C1).
-
-A level-5 counterexample would therefore have to be one of the following:
-
-- (i) a gate with no Pauli pair at all;
-- (ii) a gate in F(1,3) with two non-Clifford blocks and no second independent commuting Pauli pair;
-- (iii) a gate in F(3,1) with a control permutation that is not of flag type.
-
-- In the paper's architecture, this is the "return-two" endpoint, now at every conductor.
-- At level 5 the remaining open steps are therefore:
-  1. a non-GSC U ∈ C_5(4) has a Pauli pair (equivalently, lies in F(1,3));
-  2. F(1,3) ∩ C_5(4) with two non-Clifford blocks leads to GSC or to a second Pauli pair.
+- (i) [The Pauli pair endpoint](CASE1_REPORT.md) excludes a gate without a Pauli pair.
+- (ii) [The one-control theorem](CASE2_REPORT.md) proves GSC even for two non-Clifford blocks
+  without a second independent commuting pair.
+- (iii) [Theorem F](F31_REPORT.md) excludes a non-flag control permutation in F(3,1) at every level.
+  The flag case reduces by Corollary E1 to Theorem E.
 
 ### 3.6 Where the Q(i) proof is Gaussian-specific (the structural lemmas that break at conductor ≥ 3)
 
@@ -451,7 +446,7 @@ A level-5 counterexample would therefore have to be one of the following:
    involutions: 1,020 Clifford classes, with Proposition `lem-R_n` giving entries in μ_4.
    - At conductor m the analogous set R_4^{(m)} (entries in μ_{2^m}) is still finite.
    - But it is much larger, and the certificate (`plane-meeting-fixed-pauli-labels`) would have to be recomputed.
-     This is the main missing piece for Q(ζ_8).
+     Case (i) avoids extending that certificate to Q(ζ_8) at level five.
 2. **F(1,3) lemmas** (`return-single`, `return-balanced`, `return-multiple`). These use:
    - the Galois automorphism σ: ζ8 → −ζ8, together with "every h'_v has entries in Q(ζ8)", which holds because the
      corrections are Gaussian;
@@ -490,11 +485,10 @@ A level-5 counterexample would therefore have to be one of the following:
 | F(2,2) ∩ C_k(4), cases 1a, 2, N (all k, all conductors) | proved | 3.5 |
 | F(2,2) ∩ C_5(4), mixed case | proved (exact computation, two implementations) | 3.5 |
 | F(2,2) ∩ C_k(4), mixed case, all k ≥ 6 | proved (induction, Lemma P, pattern realizability, exact μ_32 run: 0 of 232,251,936) | 3.5 |
-| Non-GSC U ∈ C_5(4) has a Pauli pair | open (Gaussian-only certificate) | 3.6 |
-| F(1,3) ∩ C_5(4), both blocks non-Clifford | open | 3.3, 3.6 |
-| F(3,1) with Toffoli-type (flag-type) control permutation | proved: lies in F(2,2) (Corollary E1) | 3.5 |
-| F(3,1) with a control permutation not affinely equivalent to a flag-preserving one | open | 3.4, 3.5 |
-| Counterexample to Conjecture 2 | none found | 5 |
+| Every U ∈ C_5(4) has a Pauli pair | proved | [Case (i)](CASE1_REPORT.md) |
+| F(1,3) ∩ C_5(4) ⊆ GSC(4) | proved | [Case (ii)](CASE2_REPORT.md) |
+| F(3,1) ∩ C(4) ⊆ F(2,2) ∩ C(4) ⊆ GSC(4) | proved | [Theorem F](F31_REPORT.md), Corollary E1, Theorem E |
+| C_5(4) ⊆ GSC(4) | proved informally, computer-assisted | Cases (i) and (ii), Theorems E and F |
 
 ## 5. Prong B: code, validation, searches
 
@@ -532,79 +526,23 @@ A level-5 counterexample would therefore have to be one of the following:
     DFS, so none of them is a counterexample unless its level is ≤ 7, which was not decided.
   Honest assessment: random sampling essentially never lands in C_7(4); the hierarchy is a thin set, and a counterexample (if any) must have rigid structure (Theorem A: every correction must generate a finite 2-group with the Paulis). Exhaustive structured analyses of the type of Section 3.5 are the productive route.
 
-## 6. Lean 4 + Palomar formalization plan
+## 6. Lean 4 status and further work
 
-### 6.1 Challenge statement
-
-```lean
-import Mathlib
-
-open Matrix
-
-/-- Pauli label for `n` qubits: for each qubit, the pair (x, z) ∈ Bool × Bool. -/
-abbrev PLabel (n : ℕ) := Fin n → Bool × Bool
-
-/-- `P_v = i^{x·z} X^x Z^z` as a `2^n × 2^n` complex matrix (computational basis indexed by `Fin n → Bool`). -/
-noncomputable def pauli (n : ℕ) (v : PLabel n) : Matrix (Fin n → Bool) (Fin n → Bool) ℂ :=
-  fun a b => if (∀ j, a j = xor (b j) (v j).1) then
-      (Complex.I) ^ (Finset.univ.filter (fun j => (v j).1 && (v j).2)).card *
-      (-1) ^ (Finset.univ.filter (fun j => (v j).2 && b j)).card
-    else 0
-
-def IsPauliUpToPhase (n : ℕ) (U : Matrix (Fin n → Bool) (Fin n → Bool) ℂ) : Prop :=
-  ∃ (c : ℂ) (v : PLabel n), ‖c‖ = 1 ∧ U = c • pauli n v
-
-/-- The Clifford hierarchy, `C 1 = Paulis`, `C (k+1) = {U unitary | U P U† ∈ C k for all Paulis P}`. -/
-def hierarchy (n : ℕ) : ℕ → Set (Matrix (Fin n → Bool) (Fin n → Bool) ℂ)
-  | 0 => ∅
-  | 1 => {U | IsPauliUpToPhase n U}
-  | k + 2 => {U | U ∈ unitary _ ∧ ∀ v, U * pauli n v * star U ∈ hierarchy n (k + 1)}
-
-/-- Symplectic form and Lagrangians on labels. -/
-def omega {n : ℕ} (v w : PLabel n) : Bool :=
-  (Finset.univ.filter (fun j => xor ((v j).1 && (w j).2) ((w j).1 && (v j).2))).card % 2 == 1
-
-def IsLagrangian {n : ℕ} (L : Finset (PLabel n)) : Prop :=
-  (∀ v ∈ L, ∀ w ∈ L, omega v w = false) ∧ L.card = 2 ^ n ∧
-  (∀ v ∈ L, ∀ w ∈ L, (fun j => ((v j).1 ^^ (w j).1, (v j).2 ^^ (w j).2)) ∈ L)
-
-def pauliAlgebra {n : ℕ} (L : Finset (PLabel n)) : Submodule ℂ (Matrix (Fin n → Bool) (Fin n → Bool) ℂ) :=
-  Submodule.span ℂ ((fun v => pauli n v) '' (L : Set (PLabel n)))
-
-def IsGSC (n : ℕ) (U : Matrix (Fin n → Bool) (Fin n → Bool) ℂ) : Prop :=
-  ∃ L M, IsLagrangian L ∧ IsLagrangian M ∧
-    (pauliAlgebra L).map (LinearMap.mulLeft ℂ U ∘ₗ LinearMap.mulRight ℂ (star U)) = pauliAlgebra M
-
-/-- Wang-Zhang Conjecture 2, open cell. -/
-theorem challenge_four_qubit_gsc : ∀ k ≥ 5, hierarchy 4 k ⊆ {U | IsGSC 4 U} := by sorry
-
-/-- Partial result of this sprint (Theorem E, every level). -/
-theorem f22_gsc : ∀ k, ∀ U ∈ hierarchy 4 k, IsNcGSC 4 2 U → IsGSC 4 U := by sorry
-
-/-- The level-5 instance, the first formalization milestone. -/
-theorem f22_level5_gsc (U) (hU : U ∈ hierarchy 4 5) (hF : IsNcGSC 4 2 U) : IsGSC 4 U :=
-  f22_gsc 5 U hU hF
-```
-
-(`IsNcGSC n c U`: `U` maps the algebra of some isotropic `S` of dimension `c` onto that of some isotropic `T`.)
-
-### 6.2 Architecture
+The [nine Palomar v2 targets](README.md#lean-4-scope) cover Lemma P, pattern realizability and
+Lemma F. Theorem B and the known one-qubit phase criterion are supporting results.
+The following plan for formalizing Theorem E goes beyond those targets.
 
 1. **F_2 layer (kernel `decide`, no `native_decide`).** Labels as bit-vectors `Fin (4^n)` with `omega` by popcount; enumeration of the 15 two-qubit and 2295 four-qubit Lagrangians as explicit `Finset`s with `decide`-checked counts; Sp(4,2) as an explicit list of 720 maps with a decided group law; transvections; the action on Lagrangians as permutations of `Fin 15`.
 2. **Finite-group layer (Mathlib).** Parity of fixed points of p-group actions (`MulAction.card_modEq_card_fixedPoints`) gives Theorem `two-group-chamber`; Sylow theorems give Theorem `level-four-gsc` and the Sylow-coset Proposition `fib-sharp-small`; Lemma `tool-flags` (flag stabilizers are Sylow 2-subgroups of Sym(F_2^n)).
 3. **Cyclotomic layer (only where needed).** Z[ζ_{2^r}] as `Fin (2^(r-1)) → ℤ` with negacyclic multiplication, a proved ring isomorphism to `𝓞 (CyclotomicField (2^r) ℚ)` (or the subring generated by a primitive root via `IsPrimitiveRoot`), and matrices over it. Thanks to Lemma P, **Theorem E needs no cyclotomic certificate**: the angle dependence is a symbolic lemma about `rot p ν` (three algebraic identities plus the one-qubit Bloch-rotation fact), and the computation becomes pure F_2 combinatorics.
 4. **Hierarchy layer.** Corrections lemma; Clifford invariance of levels; Lemma `tool-blocks` (restriction to joint eigenspaces of commuting Paulis); Lemma `tool-unique`(2) for two qubits; Lemma N; Lemma M.
-5. **Certificate layer for Theorem E.** Data: the 262,968 skeletons (or, better, their orbits under Sp(4,2) × S_3 acting on positions, to be computed) and, for each skeleton and each angle-class pattern, a refutation witness (e, P) with Fix(B_e) ∩ Fix(B_z P B_y†) = ∅, all as 15-bit masks. The kernel checks each witness by bit operations. The completeness of the skeleton enumeration is itself a decidable statement over `Fin 720 × Fin 16` triples; to keep kernel time manageable, replace the brute enumeration by the orbit decomposition and a per-orbit witness, exported from `f22_symbolic.py`. For all levels, add the pattern-realizability lemma (the Klein-group orbit argument on Z/2^{k−2}, a short general proof) and index the witnesses by the 39 level-6 patterns instead of by angles.
-6. **Palomar packaging.** Challenge file with the statement above (and `f22_level5_gsc` as the first deliverable), solution file importing the certificate as a generated Lean module; standard axioms only (`propext`, `Classical.choice`, `Quot.sound`); no `native_decide`, no `sorry`.
+5. **Certificate layer for Theorem E.** Data: the 262,968 skeletons (or, better, their orbits under Sp(4,2) × S_3 acting on positions, to be computed) and, for each skeleton and each angle-class pattern, a refutation witness (e, P) with Fix(B_e) ∩ Fix(B_z P B_y†) = ∅, all as 15-bit masks. The proposed checker would verify each witness by bit operations. The completeness of the skeleton enumeration is itself a decidable statement over `Fin 720 × Fin 16` triples; to keep kernel time manageable, replace the brute enumeration by the orbit decomposition and a per-orbit witness, exported from `f22_symbolic.py`. For k ≥ 6, use the formalized pattern-realizability lemma and index the witnesses by the 39 coarse level-6 patterns.
+A formal proof of the level-five inclusion would also need the Gaussian certificates, the operator
+argument in Theorem F and both case proofs. See the [audit](OPUS_ADVERSARIAL_AUDIT.md), Section 5.
 
-### 6.3 Effort estimate
+## 7. Reproduction in the original sprint workspace
 
-- F_2 and finite-group layers: about 2 weeks (Timeroot/quantumLib has Pauli and Clifford groundwork).
-- Lemmas N, M, P and `tool-blocks`: about 2 to 3 weeks.
-- Certificate generation and kernel checking for Theorem E: about 1 week after orbit reduction.
-- A full proof of Conjecture 2 is not in reach; the formalizable deliverable is Theorem E plus Theorems A to D.
-
-## 7. Reproduction
+The repository includes the [independent audit scripts](README.md#reproduction). The commands below document the original computations.
 
 ```
 cd /root/.local/share/vps-scratch/maths-sprints/quantum-semiclifford-4q
@@ -629,6 +567,8 @@ uv run python verify.py --selftest
 
 ## 8. Limitations and next steps
 
-- Theorem E's mixed case rests on an exact computer enumeration. At level 5 it has been run by two independent implementations and cross-checked against explicit matrices. At levels ≥ 6 it uses the symbolic implementation, which rests on Lemma P (proved by hand, matched exactly against the matrix table at μ_16 and against μ_32 matrices on 197,760 factors); the matrix run at μ_32 was not completed. None of it is formalized yet. Section 6 is the plan.
-- The level-5 open steps are now sharply delimited: (1) "non-GSC ⇒ Pauli pair" at conductor ≤ 4 (the corrections of a level-5 gate lie in C_4(4), whose conductor is at most 4), and (2) F(1,3) with two non-Clifford blocks. For (2) the analog of Lemma M holds verbatim (with three-qubit blocks and ⟨P̄(3), B P A†⟩ finite 2-groups), but three-qubit blocks are not classified by a symbolic lemma like Lemma N, so the next step is a classification of three-qubit hierarchy gates whose Pauli-normalizing behavior is compatible with Lemma M, starting with conductor 3.
-- The most promising route to the full level-5 case is a conductor-4 version of the paper's R_4 certificate pipeline (Lemma `finite-endpoint`), now that its last stage (F(2,2)) is available at every conductor.
+- Theorem E's mixed case rests on an exact computer enumeration. At level 5 it has been run by two independent implementations and cross-checked against explicit matrices. At levels ≥ 6 it uses the symbolic implementation, which rests on Lemma P (proved by hand, matched exactly against the matrix table at μ_16 and against μ_32 matrices on 197,760 factors); the matrix run at μ_32 was not completed. Lean verifies Lemma P and pattern realizability. The finite computations remain separate.
+- For k ≥ 6 the general endpoint and one-control problem remain open. For a least-level counterexample
+  without a pair, [Case (i)](CASE1_REPORT.md) restricts the maximum correction conductor m to
+  3 ≤ m ≤ k−3. [Case (ii)](CASE2_REPORT.md) uses fourth-level corrections and does not give
+  the general higher-level result.

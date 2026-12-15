@@ -1,9 +1,8 @@
 module
 
-public import SemiClifford4Q.TheoremB
-public import SemiClifford4Q.CGK
 public import SemiClifford4Q.LemmaP
 public import SemiClifford4Q.Patterns
+public import SemiClifford4Q.LemmaF
 
 @[expose] public section
 
@@ -14,36 +13,6 @@ The target statements of `ChallengeSemiClifford4Q.lean`, verbatim, with their pr
 -/
 
 namespace SemiClifford4Q
-
-/-- **Theorem B, core.** If `U` is unitary and `U 𝒜_S U† = 𝒜_T`, then every correction
-`U P_v U†` maps `𝒜_T` onto itself. -/
-theorem corrections_preserve_algebra {n : ℕ} {U : Op n} (hU : U ∈ unitary (Op n))
-    {S T : Submodule (ZMod 2) (Label n)} (hST : MapsAlg U S T) (v : Label n) :
-    MapsAlg (U * pauli n v * star U) T T :=
-  corrections_preserve_algebra' hU hST v
-
-/-- **Theorem B, `ℱ(n_c, n - n_c)` version.** Every correction of a gate in
-`ℱ(n_c, n - n_c) ∩ 𝒞_{k+2}(n)` lies in `ℱ(n_c, n - n_c) ∩ 𝒞_{k+1}(n)`. With `n = 4`, `n_c = 2`
-this is the closure of `ℱ(2,2)` under corrections used in the induction of Theorem E. -/
-theorem correction_mem_controlFamily {n nc k : ℕ} {U : Op n} (hU : U ∈ hierarchy n (k + 2))
-    (hF : U ∈ controlFamily n nc) (v : Label n) :
-    U * pauli n v * star U ∈ hierarchy n (k + 1) ∧
-      U * pauli n v * star U ∈ controlFamily n nc :=
-  correction_mem_controlFamily' hU hF v
-
-/-- **Theorem B, GSC version.** Every correction of a GSC gate in `𝒞_{k+2}(n)` is a GSC gate
-in `𝒞_{k+1}(n)`. -/
-theorem correction_isGSC {n k : ℕ} {U : Op n} (hU : U ∈ hierarchy n (k + 2)) (hG : IsGSC U)
-    (v : Label n) :
-    U * pauli n v * star U ∈ hierarchy n (k + 1) ∧ IsGSC (U * pauli n v * star U) :=
-  correction_isGSC' hU hG v
-
-/-- **Phase gates in the one-qubit hierarchy** (Cui, Gottesman and Krishna). For `k ≥ 1`,
-`diag(1, λ) ∈ 𝒞_k(1)` iff `λ^{2^k} = 1`. This is the input to Lemma M(c): a non-Clifford block
-angle of a gate in `𝒞_k` lies in `μ_{2^{k-1}} \ μ_4`. -/
-theorem diagPhase_mem_hierarchy_iff (k : ℕ) (hk : 1 ≤ k) (lam : ℂ) :
-    diagPhase lam ∈ hierarchy 1 k ↔ lam ^ (2 ^ k) = 1 :=
-  diagPhase_mem_hierarchy_iff' k hk lam
 
 /-- **Lemma P, angle-free part** (all `n`). Let `|a| = |b| = 1` with `a, b ∉ μ_4`, and let
 `p = 0`, `q = 0` or `p ≠ q`. The GSC pairs of `rot(P_p, a) P_w rot(P_q, b)†` are exactly the
@@ -104,5 +73,27 @@ theorem pattern_realizability (K : ℕ) (lam : Fin 3 → ℂ) (hlam : ∀ i, lam
         ((lam i * lam j) ^ 2 = 1 ↔ (mu i * mu j) ^ 2 = 1) ∧
         ((lam i * lam j) ^ 4 = 1 ↔ (mu i * mu j) ^ 4 = 1)) :=
   pattern_realizability' K lam hlam hng
+
+/-- **Lemma F, order-three witness** (finite core of Theorem F). If a permutation `π` of
+`F_2^3` is not of flag type, then for some `a, b ∈ F_2^3` the product `τ_a t_b = π t_a π⁻¹ t_b` of a
+shadow and a translation has order exactly `3`. -/
+theorem lemmaF_order_three (π : Equiv.Perm F23) (hπ : ¬ IsFlagType π) :
+    ∃ a b : F23, orderOf (shadow π a * transl b) = 3 :=
+  lemmaF_order_three' π hπ
+
+/-- **Shadow obstruction** (finite core of Theorem F). If, for every `a ∈ F_2^3`, the
+translations `t_b` and the shadow `τ_a = π t_a π⁻¹` lie in a common 2-group of permutations of
+`F_2^3`, then `π` is of flag type. -/
+theorem shadow_two_group_obstruction (π : Equiv.Perm F23)
+    (h : ∀ a : F23, ∃ H : Subgroup (Equiv.Perm F23), IsPGroup 2 H ∧ (∀ b, transl b ∈ H) ∧
+      shadow π a ∈ H) :
+    IsFlagType π :=
+  shadow_two_group_obstruction' π h
+
+/-- **Lemma F, characterization.** A permutation `π` of `F_2^3` is of flag type iff its shadow
+group `⟨t_b, π t_a π⁻¹ : a, b ∈ F_2^3⟩` is a 2-group. -/
+theorem isFlagType_iff_isPGroup (π : Equiv.Perm F23) :
+    IsFlagType π ↔ IsPGroup 2 (Subgroup.closure (Set.range transl ∪ Set.range (shadow π))) :=
+  isFlagType_iff_isPGroup' π
 
 end SemiClifford4Q

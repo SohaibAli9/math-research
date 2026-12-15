@@ -8,11 +8,15 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+public import Mathlib.GroupTheory.PGroup
 
 @[expose] public section
 
 /-!
-# Definitions: Pauli group, Clifford hierarchy, generalized semi-Clifford gates
+# Definitions
+
+## Pauli algebras and generalized semi-Clifford pairs
 
 Definitions follow Wang and Zhang, *When is the Clifford hierarchy generalized semi-Clifford?*,
 arXiv:2610.06402 (Sections 1, 2 and Appendix A, Table 1).
@@ -21,16 +25,23 @@ arXiv:2610.06402 (Sections 1, 2 and Appendix A, Table 1).
 * Pauli labels `v = (x, z) ∈ F_2^{2n}`, stored qubit by qubit: `v j = (x_j, z_j)`.
 * `pauli n v = P_v = i^{x·z} X^x Z^z = ⊗_j i^{x_j z_j} X^{x_j} Z^{z_j}`, so that
   `P_v |b⟩ = i^{x·z} (-1)^{z·b} |b + x⟩`.
-* `pauliGroup n = 𝒫(n) = {λ P_v : λ ∈ μ_4}`.
-* `hierarchy n 1 = 𝒫(n)` and `hierarchy n (k+1) = {U unitary : U P U† ∈ hierarchy n k for all P ∈ 𝒫(n)}`.
 * `omega` is the symplectic form `ω((x,z),(x',z')) = x·z' + x'·z`.
 * A subspace `S ≤ F_2^{2n}` is isotropic if `ω` vanishes on it, Lagrangian if moreover `dim S = n`.
 * `pauliAlg S = 𝒜_S = span_ℂ {P_v : v ∈ S}`.
-* `U` is generalized semi-Clifford (`IsGSC`) iff `U 𝒜_L U† = 𝒜_M` for Lagrangians `L, M`
-  (Wang and Zhang, Lemma `lagrangian`).
-* `U` is `n_c`-generalized semi-Clifford (`IsNcGSC`) iff `U 𝒜_S U† = 𝒜_T` for isotropic `S, T` of
-  dimension `n_c`. By Wang and Zhang, Lemma `control-form`, for `U ∈ 𝒞(n)` this is exactly membership
-  in `ℱ(n_c, n - n_c)`, the gates `C₁ (∑_x |π(x)⟩⟨x| ⊗ V_x) C₂` with Cliffords `C₁, C₂`.
+* `gscPairs U` is the set of Lagrangian pairs `(L, M)` with `U 𝒜_L U† = 𝒜_M`. By Wang and Zhang,
+  Lemma `lagrangian`, `U` is generalized semi-Clifford iff this set is nonempty.
+
+## Permutations of `F_2^3` (Theorem F)
+
+A gate `U` with `U 𝒜_S U† = 𝒜_T` for isotropic `S, T` of dimension 3 permutes the eight minimal
+projections `E_y` (`y ∈ F_2^3`) of the Pauli algebras; this defines its control permutation
+`π ∈ Sym(F_2^3)`. A Pauli acts on the `E_y` as a translation `t_b`, and a correction `U P_v U†` acts
+as the shadow `π t_a π⁻¹`.
+
+* `F23 = F_2^3`, `transl b = t_b`, `shadow π a = π t_a π⁻¹`.
+* `IsFlagType π`: `π = α ∘ ρ ∘ β` with `α, β` affine bijections of `F_2^3` and `ρ` preserving a
+  complete flag `0 < W₁ < W₂ < F_2^3`, that is, mapping every coset of each `W_i` into (hence onto) a
+  coset of `W_i`.
 -/
 
 namespace SemiClifford4Q
@@ -55,21 +66,6 @@ def pauli1 (xz : ZMod 2 × ZMod 2) (a b : Bool) : ℂ :=
 (Kronecker product of the one-qubit factors). -/
 def pauli (n : ℕ) (v : Label n) : Op n :=
   fun a b => ∏ j, pauli1 (v j) (a j) (b j)
-
-/-- The Pauli group `𝒫(n) = {λ P_v : λ ∈ μ_4, v ∈ F_2^{2n}}`. -/
-def pauliGroup (n : ℕ) : Set (Op n) :=
-  {U | ∃ (c : ℂ) (v : Label n), c ^ 4 = 1 ∧ U = c • pauli n v}
-
-/-- The Clifford hierarchy: `𝒞_1(n) = 𝒫(n)` and
-`𝒞_{k+1}(n) = {U unitary : U P U† ∈ 𝒞_k(n) for every P ∈ 𝒫(n)}` (`𝒞_0(n) = ∅` is unused). -/
-def hierarchy (n : ℕ) : ℕ → Set (Op n)
-  | 0 => ∅
-  | 1 => pauliGroup n
-  | k + 2 => {U | U ∈ unitary (Op n) ∧ ∀ P ∈ pauliGroup n, U * P * star U ∈ hierarchy n (k + 1)}
-
-/-- The Clifford hierarchy `𝒞(n) = ⋃_{k ≥ 1} 𝒞_k(n)`. -/
-def cliffordHierarchy (n : ℕ) : Set (Op n) :=
-  {U | ∃ k, U ∈ hierarchy n k}
 
 /-- The symplectic form `ω((x,z),(x',z')) = x·z' + x'·z` on `F_2^{2n}`. -/
 def omega {n : ℕ} (v w : Label n) : ZMod 2 :=
@@ -100,22 +96,6 @@ def gscPairs {n : ℕ} (U : Op n) :
     Set (Submodule (ZMod 2) (Label n) × Submodule (ZMod 2) (Label n)) :=
   {LM | IsLagrangian LM.1 ∧ IsLagrangian LM.2 ∧ MapsAlg U LM.1 LM.2}
 
-/-- Generalized semi-Clifford: `U 𝒜_L U† = 𝒜_M` for some Lagrangians `L, M`
-(Wang and Zhang, Lemma `lagrangian`). -/
-def IsGSC {n : ℕ} (U : Op n) : Prop :=
-  (gscPairs U).Nonempty
-
-/-- `n_c`-generalized semi-Clifford: `U 𝒜_S U† = 𝒜_T` for isotropic `S, T` of dimension `n_c`. -/
-def IsNcGSC {n : ℕ} (nc : ℕ) (U : Op n) : Prop :=
-  ∃ S T : Submodule (ZMod 2) (Label n), IsIsotropic S ∧ IsIsotropic T ∧
-    Module.finrank (ZMod 2) S = nc ∧ Module.finrank (ZMod 2) T = nc ∧ MapsAlg U S T
-
-/-- `ℱ(n_c, n - n_c)`: hierarchy gates that are `n_c`-generalized semi-Clifford. By Wang and Zhang,
-Lemma `control-form`, these are exactly the hierarchy gates `C₁ (∑_x |π(x)⟩⟨x| ⊗ V_x) C₂` with
-`n_c` control qubits. `ℱ(2,2)` on four qubits is `controlFamily 4 2`. -/
-def controlFamily (n nc : ℕ) : Set (Op n) :=
-  {U | U ∈ cliffordHierarchy n ∧ IsNcGSC nc U}
-
 /-- The rotation `rot(P_p, ν) = (I + P_p)/2 + ν (I - P_p)/2` about the Pauli axis `p`. -/
 noncomputable def rot {n : ℕ} (p : Label n) (ν : ℂ) : Op n :=
   (1 / 2 : ℂ) • (1 + pauli n p) + (ν / 2) • (1 - pauli n p)
@@ -124,8 +104,29 @@ noncomputable def rot {n : ℕ} (p : Label n) (ν : ℂ) : Op n :=
 def transvection {n : ℕ} (p v : Label n) : Label n :=
   v + omega v p • p
 
-/-- The one-qubit phase gate `diag(1, λ)`. -/
-def diagPhase (lam : ℂ) : Op 1 :=
-  Matrix.diagonal fun b => if b 0 then lam else 1
+/-! ### Permutations of `F_2^3` -/
+
+/-- `F_2^3`, the labels of the eight minimal projections of a 3-dimensional Pauli algebra. -/
+abbrev F23 := Fin 3 → ZMod 2
+
+/-- The translation `t_b(y) = y + b` of `F_2^3`. -/
+def transl (b : F23) : Equiv.Perm F23 :=
+  Equiv.addRight b
+
+/-- The shadow `τ_a = π t_a π⁻¹` of `a ∈ F_2^3` under a permutation `π` of `F_2^3`. -/
+def shadow (π : Equiv.Perm F23) (a : F23) : Equiv.Perm F23 :=
+  π * transl a * π⁻¹
+
+/-- `ρ` maps every coset of `W` into a coset of `W`. Since `ρ` is a bijection of a finite set and
+all cosets of `W` have the same size, it then maps every coset of `W` onto a coset of `W`. -/
+def PreservesCosets (ρ : Equiv.Perm F23) (W : Submodule (ZMod 2) F23) : Prop :=
+  ∀ x y, x - y ∈ W → ρ x - ρ y ∈ W
+
+/-- `π` is of flag type: `π = α ∘ ρ ∘ β` with `α, β` affine bijections of `F_2^3` and `ρ`
+preserving the cosets of both members of a complete flag `0 < W₁ < W₂ < F_2^3`. -/
+def IsFlagType (π : Equiv.Perm F23) : Prop :=
+  ∃ (α β : F23 ≃ᵃ[ZMod 2] F23) (ρ : Equiv.Perm F23) (W₁ W₂ : Submodule (ZMod 2) F23),
+    Module.finrank (ZMod 2) W₁ = 1 ∧ Module.finrank (ZMod 2) W₂ = 2 ∧ W₁ ≤ W₂ ∧
+      PreservesCosets ρ W₁ ∧ PreservesCosets ρ W₂ ∧ ∀ x, π x = α (ρ (β x))
 
 end SemiClifford4Q

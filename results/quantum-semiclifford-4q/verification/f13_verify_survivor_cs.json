@@ -1,0 +1,346 @@
+{
+ "kA": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  4,
+  0
+ ],
+ "fA": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  8,
+  8
+ ],
+ "fE": [
+  0,
+  2,
+  0,
+  2,
+  2,
+  16,
+  2,
+  0
+ ],
+ "fB": [
+  0,
+  2,
+  0,
+  2,
+  2,
+  16,
+  10,
+  8
+ ],
+ "n_survivors": 2048,
+ "tests": [
+  {
+   "beta": [
+    54,
+    8,
+    14,
+    2,
+    45,
+    42
+   ],
+   "word": [
+    "CZ01",
+    "H1",
+    "CX12",
+    "CZ12",
+    "CX10",
+    "CX01",
+    "CZ01",
+    "H1"
+   ],
+   "gsc": false,
+   "gsc_seconds": 7.0,
+   "level": 7,
+   "level_seconds": 76.4,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    1,
+    5,
+    19,
+    42,
+    37,
+    2
+   ],
+   "word": [
+    "H1",
+    "CX12",
+    "CX21",
+    "CX20",
+    "CX12",
+    "S2",
+    "H1",
+    "S1",
+    "H1"
+   ],
+   "gsc": false,
+   "gsc_seconds": 6.0,
+   "level": 7,
+   "level_seconds": 95.3,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    33,
+    18,
+    30,
+    26,
+    29,
+    50
+   ],
+   "word": [
+    "S1",
+    "H1",
+    "CX10",
+    "CZ02",
+    "CX12",
+    "S1",
+    "H1"
+   ],
+   "gsc": false,
+   "gsc_seconds": 2.3,
+   "level": 7,
+   "level_seconds": 424.2,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    41,
+    18,
+    30,
+    26,
+    21,
+    50
+   ],
+   "word": [
+    "S1",
+    "H1",
+    "CX12",
+    "CX10",
+    "CZ02",
+    "H1",
+    "S0"
+   ],
+   "gsc": false,
+   "gsc_seconds": 177.1,
+   "level": 7,
+   "level_seconds": 89.4,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    19,
+    32,
+    43,
+    58,
+    5,
+    18
+   ],
+   "word": [
+    "CX12",
+    "S1",
+    "CX21",
+    "H2",
+    "CX20",
+    "CZ02",
+    "CX10",
+    "H1"
+   ],
+   "gsc": false,
+   "gsc_seconds": 19.0,
+   "level": 7,
+   "level_seconds": 81.8,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    11,
+    32,
+    49,
+    42,
+    45,
+    2
+   ],
+   "word": [
+    "CX12",
+    "CX21",
+    "H2",
+    "CX20",
+    "CX10",
+    "CZ01",
+    "H1",
+    "S0"
+   ],
+   "gsc": false,
+   "gsc_seconds": 16.5,
+   "level": 7,
+   "level_seconds": 57.5,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    17,
+    32,
+    1,
+    34,
+    53,
+    10
+   ],
+   "word": [
+    "CX02",
+    "CX20",
+    "H1",
+    "CX10",
+    "CX02",
+    "CX01",
+    "S1",
+    "H1"
+   ],
+   "gsc": false,
+   "gsc_seconds": 19.4,
+   "level": 7,
+   "level_seconds": 37.9,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    3,
+    26,
+    62,
+    18,
+    5,
+    58
+   ],
+   "word": [
+    "CZ01",
+    "S1",
+    "H1",
+    "CX12",
+    "CX10",
+    "S2",
+    "H1",
+    "S0"
+   ],
+   "gsc": false,
+   "gsc_seconds": 10.2,
+   "level": 7,
+   "level_seconds": 47.0,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    41,
+    5,
+    57,
+    58,
+    37,
+    18
+   ],
+   "word": [
+    "CX21",
+    "S1",
+    "H1",
+    "CX12",
+    "CX10",
+    "H1",
+    "S1",
+    "CX21",
+    "CZ02",
+    "S0"
+   ],
+   "gsc": false,
+   "gsc_seconds": 12.3,
+   "level": 7,
+   "level_seconds": 73.4,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    51,
+    63,
+    20,
+    58,
+    13,
+    18
+   ],
+   "word": [
+    "CZ12",
+    "S1",
+    "H1",
+    "CX12",
+    "S0",
+    "CX10",
+    "H1",
+    "S1",
+    "S0"
+   ],
+   "gsc": false,
+   "gsc_seconds": 26.7,
+   "level": 7,
+   "level_seconds": 66.5,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    59,
+    37,
+    41,
+    2,
+    5,
+    42
+   ],
+   "word": [
+    "CZ01",
+    "H1",
+    "CX12",
+    "CZ02",
+    "CX10",
+    "H1",
+    "S1",
+    "CX21"
+   ],
+   "gsc": false,
+   "gsc_seconds": 7.6,
+   "level": 7,
+   "level_seconds": 75.2,
+   "non_gsc_corrections_seen": 0
+  },
+  {
+   "beta": [
+    4,
+    10,
+    19,
+    42,
+    5,
+    2
+   ],
+   "word": [
+    "H1",
+    "CX12",
+    "CX21",
+    "CX20",
+    "CX12",
+    "CX01",
+    "S2",
+    "H1"
+   ],
+   "gsc": false,
+   "gsc_seconds": 35.6,
+   "level": 7,
+   "level_seconds": 119.3,
+   "non_gsc_corrections_seen": 0
+  }
+ ]
+}

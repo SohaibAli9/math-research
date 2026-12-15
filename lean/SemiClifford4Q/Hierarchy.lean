@@ -1,6 +1,7 @@
 module
 
 public import SemiClifford4Q.Conj
+public import SemiClifford4Q.HierarchyDefs
 
 @[expose] public section
 

@@ -2,16 +2,15 @@
   "challenge_module": "ChallengeSemiClifford4Q",
   "solution_module": "SolutionSemiClifford4Q",
   "theorem_names": [
-    "SemiClifford4Q.corrections_preserve_algebra",
-    "SemiClifford4Q.correction_mem_controlFamily",
-    "SemiClifford4Q.correction_isGSC",
-    "SemiClifford4Q.diagPhase_mem_hierarchy_iff",
     "SemiClifford4Q.lemmaP_angle_free",
     "SemiClifford4Q.lemmaP_anticomm",
     "SemiClifford4Q.lemmaP_same_label_mu2",
     "SemiClifford4Q.lemmaP_same_label_mu4",
     "SemiClifford4Q.lemmaP_same_label_generic",
-    "SemiClifford4Q.pattern_realizability"
+    "SemiClifford4Q.pattern_realizability",
+    "SemiClifford4Q.lemmaF_order_three",
+    "SemiClifford4Q.shadow_two_group_obstruction",
+    "SemiClifford4Q.isFlagType_iff_isPGroup"
   ],
   "definition_names": [],
   "permitted_axioms": [

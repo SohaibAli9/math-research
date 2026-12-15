@@ -2,7 +2,7 @@
 
 Unrefereed proofs, counterexamples, and reproducible verification suites for open mathematical conjectures, curated by Sohaib Ali.
 
-Every result on `main` comes with its primary source, exact proof or counterexample, standalone verification code, and an independent fresh-context adversarial audit. Both Lillo and Rosas Conjecture 6.9 and Kourovka Notebook Problem 20.52 are fully verified in Lean 4 (zero `sorry`, zero `native_decide`, standard axioms only). For Kourovka Notebook Problem 20.51, Lean 4 verifies two restricted ranges for odd `t`, namely `3 < t < 10^5` and `t >= 30 * 9^(10^10)` (zero `sorry`, zero `native_decide`, standard axioms only), while the intervening range `10^5 <= t < 30 * 9^(10^10)` is covered only by the separate informal computer-assisted argument. None of these results have external human peer review yet.
+Each result on `main` links to its source, proof or counterexample, and independent adversarial audit. The individual reports describe which checks can be replayed and which inputs they assume. Both Lillo and Rosas Conjecture 6.9 and Kourovka Notebook Problem 20.52 are fully verified in Lean 4 (zero `sorry`, zero `native_decide`, standard axioms only). For Kourovka Notebook Problem 20.51, Lean 4 verifies two restricted ranges for odd `t`, namely `3 < t < 10^5` and `t >= 30 * 9^(10^10)` (zero `sorry`, zero `native_decide`, standard axioms only), while the intervening range `10^5 <= t < 30 * 9^(10^10)` is covered only by the separate informal computer-assisted argument. None of these results have external human peer review yet.
 
 ## Solved conjectures
 
@@ -53,6 +53,12 @@ python3 -u verification/reproduce.py --quick
 ```
 
 *Replay scope note for Kourovka 20.51:* All range stitchings, class-number formulas, 148,583 `SWEEP` cells, 64 `SKEW` intervals, 280 endpoint inequalities, `LARGE` tables, primes up to `10^9`, and 14,000 sampled `FIELD` targets were independently replayed in [OPUS_AUDIT_20_51.md](results/kourovka-20-52/OPUS_AUDIT_20_51.md). Three multi-hour C++ sweeps (primes up to `10^11`, exhaustive rectangle marking, and the `FIELD` interval union for `n = 6..9`) were verified by the author's byte-for-byte replay logs plus independent code audit and sampling rather than re-run end to end during audit.
+
+## Wang and Zhang Conjecture 2 at four qubits and level five
+
+**Theorem.** `C_5(4) ⊆ GSC(4)`. [Case (i)](results/quantum-semiclifford-4q/CASE1_REPORT.md) gives a Pauli pair. Clifford normalization reduces the gate to one control, where [Case (ii)](results/quantum-semiclifford-4q/CASE2_REPORT.md) applies [Theorem E](results/quantum-semiclifford-4q/REPORT.md) and [Theorem F](results/quantum-semiclifford-4q/F31_REPORT.md). The [complete informal proof](results/quantum-semiclifford-4q/README.md) passed a [cross-provider audit](results/quantum-semiclifford-4q/OPUS_ADVERSARIAL_AUDIT.md) with minor notes. [The general conjecture](https://arxiv.org/abs/2610.06402) remains open for four qubits at levels `k ≥ 6`.
+
+The proof depends on Wang and Zhang's Gaussian certificates, cited hand theorems including the diagonal criterion, and Theorem E's 29,445,792-configuration level-five enumeration. [Lean 4 verifies nine targets](results/quantum-semiclifford-4q/README.md#lean-4-scope) covering all five cases of Lemma P for every qubit count, 32nd-root pattern realizability and three conceptual Lemma F theorems. Theorem E, the operator layer and induction of Theorem F, both cases and the full inclusion remain informal.
 
 ## Partial and restricted results (on `research`)
 
