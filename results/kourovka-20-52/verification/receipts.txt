@@ -1,0 +1,200 @@
+Kourovka 20.51 and 20.52. Verification status lines, 15 December 2026 UTC.
+See AUDIT.md for supporting arguments, independent controls and the interrupted run.
+
+Isolated replay, through the first prime-target file
+PASS 14 Cayley tables, conjugation orbits, commuting pairs and centers
+PASS negative control, nonfree C3 action on C9 rejected
+PASS 3 coprime action sums against full Cayley tables
+PASS all 14 known exponents 0 through 13 survive the full sieve
+PASS index-three obstructions for 14, 34, 64
+PASS D=262144, 30037 orders, 1727 after action bounds, 8 residuals
+PASS two-action residuals 263169, 263655, 269325
+PASS residuals 266625, 268119, 299475
+PASS mixed Sylow residuals 264627, 273375
+PASS 20.52 finite sieve and residual arithmetic, m=16384 excluded by PROOF.md
+PASS independent relation calculation (30037, 1727, [263169, 263655, 264627, 266625, 268119, 269325, 273375, 299475])
+PASS 426 spectra, 2106 Sylow profiles, 8063 cyclic lifts
+PASS every order, SHA256 2d50e080a23afe0074f4c8312154b2d38743faae9698f5f4bb9c60e3865164eb
+PASS explicit parameters for 9^144, table entries 55
+PASS explicit parameters for D=2^631, table entries 75
+PASS size ranges, switches between regimes and norm estimates
+PASS 163 constructed examples, including all odd residues and both cutoffs
+PASS high-block rank sums and inequalities at eight primes
+PASS all 13 projective points of the 8 by 9 pencil
+PASS 38880 literal matrix evaluations, including redundant digits
+PASS 50 intervals for class counts and 20 for deficiencies
+PASS 1260 witnesses near endpoints and midpoints
+PASS class count 1330279464729113309844748891857449678409 (16, 12170383, 6868, 62971043086169, 374504816943091)
+PASS deficiency 1232023311527295383921934246438794843698173260628036928243321710705320974597491689344201855401200472494254359965381946385321614594891261971094016 (56, 29074868501527187698305398, 29074868501517643894158313, 1442714050332961165038464700215306331699471894285918, 35726556553924898586237395081952759290062834217003544)
+PASS 24 consecutive candidates in each residue contain a norm below 280000000
+PASS combined coefficient gaps at most 480 in all eight progressions
+PASS 9477 literal alternating matrix evaluations
+PASS 64 intervals for class counts
+PASS 32 intervals for deficiencies
+PASS 1632 generated witnesses
+PASS target 12157665459056928801 (497483, 5, (2487391,), 78863, 4114732, '2680796')
+PASS target 3229246017998554007515224836513361914702373052027101855019452571777443225693460738647242589141914189510779823172816 (35917545547686059365810391402650332169537, 1, (94759624257053495135, 94759624240052961152), 23971384067994518183586117136202259747361, 7923801588176975067425505271759417713764749, '000000000000000000000000000000000000000000000')
+PASS 177147 literal alternating ranks for 9^20
+PASS 27 alternating matrices, 13 radicals and the rank-12 offset map
+PASS 3159 literal matrix ranks
+PASS quotient sizes 2187 27
+PASS full rectangle 0 rows 2151 pairs 79158951 trials 7554 most 20
+PASS full rectangle 1 rows 3661 pairs 134728461 trials 12493 most 10
+PASS full rectangle 2 rows 4481 pairs 164905281 trials 15728 most 13
+PASS full rectangle 3 rows 9001 pairs 3060349001 trials 33875 most 12
+PASS full rectangle 4 rows 9001 pairs 450059001 trials 10556 most 8
+checked 4 1300 35500 3 229573
+PASS stage 4 intervals 1327
+checked 5 1300 49000 1 368673
+PASS stage 5 intervals 165
+checked 6 3000 48500 1283 462087846
+PASS stage 6 intervals 464
+checked 7 3200 48500 18356 6593805608
+PASS stage 7 intervals 1208
+checked 8 3400 49500 37311 13533632475
+PASS stage 8 intervals 167
+checked 9 4550 6900 506402 9644426090
+checked 9 6901 16500 126601 12980147328
+PASS stage 9 intervals 58
+PASS residue 1 100000000001 44999999999999985
+PASS residue 3 100000000003 44999999999999987
+PASS residue 5 100000000005 44999999999999989
+PASS residue 7 100000000007 44999999999999991
+PASS residue 9 100000000009 44999999999999993
+PASS residue 11 100000000011 44999999999999995
+PASS residue 13 100000000013 44999999999999997
+PASS residue 15 100000000015 44999999999999999
+PASS every odd target from 100000000000 through 45000000000000000
+PASS length 6 words 333 range 41894489199212260 1215558722776042104
+PASS length 6 cells 72416 intervals 5112041 most 491
+PASS length 7 words 405 range 1050984101873432816 12217504104183567896
+PASS length 7 cells 76167 intervals 2836343 most 166
+PASS sweep witness 45000000000000001 ('176492', 9195, 253577, 6177991, 511)
+PASS sweep witness 1000000000000000003 ('120442', 310587, 60786, 6290443, 17)
+PASS sweep witness 10000000000000000007 ('8920701', 365504, 3111485, 2045881, 5)
+PASS sweep witness 12157665459056928801 ('9170321', 145967, 896908, 2487391, 5)
+PASS sweep covers 45000000000000000 through 12157665459056928801
+PASS exact match prime_targets_0.txt
+
+Restart from the first entry of the second prime-target file
+PASS exact match prime_targets_1.txt
+PASS independent prime-target counts and maxima through 10000001 with 1, 2 and 7 shards
+PASS independent prime population 4118054811 and every class maximum witness
+PASS largest least prime complement 3079 first target 99173328431
+PASS matched groups by conjugation [(189, 29), (4185, 73), (101925, 293)]
+PASS 972 one-ray values by enumerating signs
+PASS 8179 offset supports by solving the linear system
+PASS all 30240 bordered ranks at 1080 directions and all ternary support sums
+PASS 41 recovered and extended rectangles with 3247695 literal matrix ranks
+PASS remaining primary check sequence
+
+Supplemental checks in the isolated copy
+PASS direct conjugation orbits, (order, classes) (729, 105) (45927, 1399)
+PASS 270 high block sums, all switches for sizes 1 through 4
+PASS 2880 homogeneous selector nullities and zero-slice independence
+PASS interval overlap, finite prefix bounds and coin arithmetic
+PASS 24 consecutive candidates in each residue contain a norm below 280000000
+PASS combined coefficient gaps at most 480 in all eight progressions
+PASS 34992 literal evaluations with both pencils and signed rows
+PASS 37260 rows in seven overlapping intervals from 9^27 through 9^41
+PASS 168 witnesses near endpoints and midpoints
+PASS class count 58149737003040059690390169 (10, 4417817, 11, (48595867,), 331995158, 3485841742, 3, '6f3af08048')
+PASS 661833 successive coefficients from 479005 through 4449997 maximum f 571
+PASS 14276 signed rows cover 9^26 through 9^27
+PASS 48 witnesses in all odd residues
+PASS class count 6461081889226673298932241 (10, 490705, 7, (3434887,), 1826117760, 3486586954, 2, '3170f97e67')
+PASS 4782969 literal matrix ranks for the target 6461081889226673298932241
+PASS all 14 known exponents 0 through 13 survive the full sieve
+PASS j=34, order=275330193309, k=452286365, deficiency=274877906944
+PASS j=64, order=296008458030293579577, k=860552850940753721, deficiency=295147905179352825856
+PASS 64 finite complements built and counted from relations
+PASS 125 additional even-power witnesses from 16 through 278 (nonconsecutive)
+PASS 29160 literal evaluations with signed rows and direct support counts
+PASS signed chain certificates [184, 220, 230, 234, 244, 270, 274]
+PASS 174 even-power certificates, all even j from 280 through 626
+PASS 306 even exponents j=16 through 626, no gaps
+PASS j=34, literal orbits on 177147 and 59049 elements, k=779 and 873
+PASS j=64, literal orbits on 177147 and 59049 elements, k=3371 and 1545
+PASS 24 odd primes below 101, plus exponents 16, 18, 20
+PASS combined with PROOF.md, only m=16384 missing for 0<m<1654784
+PASS 51536 pairs of drops by independent annihilator calculation
+PASS independent norm-gap bounds [1056, 1056, 960, 1008, 1056, 1008, 1056, 1152]
+PASS independent combined coefficient bounds [480, 432, 432, 480, 432, 480, 480, 432]
+PASS by trial division 322870 norms and 338963 auxiliary primes
+PASS 4782969 literal matrix ranks for the target 58149737003040059690390169
+PASS 174 even-power certificates, all even j from 280 through 626
+PASS 30233088 assignments by literal matrix enumeration
+PASS literal selector check ((2, 1), (3, 1))
+PASS all 177147 parameter assignments, size 91 class count target bits 457 residue 1
+PASS all 177147 parameter assignments, size 91 class count target bits 457 residue 15
+PASS all 177147 parameter assignments, size 103 class count target bits 524 residue 9
+PASS all 59049 parameter assignments, size 105 class count target bits 527 residue 1
+PASS all 177147 parameter assignments, size 120 class count target bits 587 residue 9
+PASS all 531441 parameter assignments, size 175 class count target bits 790 residue 9
+PASS all 531441 parameter assignments, size 180 class count target bits 974 residue 7
+PASS all 177147 parameter assignments, size 120 defect target bits 631 residue 0
+PASS all 177147 parameter assignments, size 120 defect target bits 632 residue 0
+PASS all 531441 parameter assignments, size 169 defect target bits 819 residue 0
+PASS least prime complement by direct trial division 7784282725 3433 26723430809437
+PASS dense prime table and trial division to 5, 1 targets, max p 3
+PASS dense prime table and trial division to 6, 1 targets, max p 3
+PASS dense prime table and trial division to 9, 2 targets, max p 3
+PASS dense prime table and trial division to 127, 42 targets, max p 31
+PASS dense prime table and trial division to 128, 42 targets, max p 31
+PASS dense prime table and trial division to 5999, 1999 targets, max p 223
+PASS dense prime table and trial division to 6001, 2000 targets, max p 223
+PASS dense prime table and trial division to 6005, 2001 targets, max p 223
+PASS dense prime table and trial division to 1000001, 333333 targets, max p 907
+PASS dense prime table and trial division to 2097151, 699050 targets, max p 907
+PASS dense prime table and trial division to 2097257, 699085 targets, max p 907
+PASS dense prime table and trial division to 4200017, 1400005 targets, max p 907
+PASS exact match prime_pairs.txt
+PASS full supplemental check sequence
+
+Second rectangle construction and alternate interval unions
+usable planes 26
+PASS secondary full rectangle rows 2151 plane trials 7077 most 7
+PASS secondary full rectangle rows 3661 plane trials 12106 most 8
+PASS secondary full rectangle rows 4481 plane trials 14793 most 8
+PASS secondary full rectangle rows 9001 plane trials 33907 most 9
+PASS secondary full rectangle rows 9001 plane trials 581103 most 249
+PASS secondary exact progression check 100000000000 18000000000000
+PASS independent upper tails and all 1283 corners for 6
+secondary length 6 complete blocks 18060216 missing 0
+PASS independent upper tails and all 18356 corners for 7
+secondary length 7 complete blocks 170707704 missing 0
+PASS independent upper tails and all 149243 corners for 8
+secondary length 8 complete blocks 1575946816 missing 0
+PASS independent upper tails and all 1012804 corners for 9
+secondary length 9 complete blocks 3612041480 missing 0
+PASS secondary FIELD interval cover from 10^11 through 45*10^15
+PASS literal ranks at length 6 rows 333
+PASS direct interval unions, length 6 centers 72416 retained 700903514
+PASS literal ranks at length 7 rows 405
+PASS direct interval unions, length 7 centers 76167 retained 797266918
+PASS independent sweep with 91407852 literal alternating ranks
+
+Cyclic kernel refinement and explicit actions
+PASS eight real-axis covers [400117, 400058, 400129, 400064, 400129, 400058, 400117, 400064]
+PASS 661833 coefficients with prime q, maximum f 571
+PASS split-only gap 1200 and combined gap 480 46666667 5450000
+PASS 264 intervals up to 9^562, last length 267
+PASS 6336 supersolvable finite witnesses
+PASS f=1 suffices above 640620989201423657287192 below 9^25
+PASS primitive numerator examples up to 9^40001+12
+PASS 3072000 real intervals of unit length
+PASS split product gaps 25 23 23 25 24 23 23 25
+PASS combined gaps 10 9 9 10 9 10 10 9
+PASS direct trial division at all 661833 coefficients, largest f 571
+PASS six scalar orders and six groups by direct multiplication
+PASS all nontrivial powers at the prime-search maximum
+PASS 10 cyclic-kernel witnesses and 23798934 matrix ranks
+PASS 14 orders with exponent-three complement through 9^40001+2
+
+Solvability without the odd-order theorem
+PASS 101 possible simple orders and five pairs [(4725, 57), (4725, 59), (7371, 37), (7425, 37), (14175, 19)]
+PASS 4725 59 proper fixed sizes [5]
+PASS 7371 37 proper fixed sizes []
+PASS 7425 37 proper fixed sizes [25, 99]
+PASS 14175 19 proper fixed sizes [1]
+PASS Sylow 19 alternatives at order 269325

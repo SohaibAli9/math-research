@@ -1,0 +1,12 @@
+[project]
+name = "kourovka-verification"
+version = "0.1.0"
+description = "Exact finite checks for Kourovka 20.51 and 20.52"
+requires-python = "==3.13.5"
+dependencies = []
+
+[project.optional-dependencies]
+typeset = ["typst==0.14.6"]
+
+[tool.uv]
+package = false

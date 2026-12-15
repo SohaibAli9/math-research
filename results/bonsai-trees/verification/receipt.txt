@@ -1,0 +1,26 @@
+Python 3.13.5
+PASS all 85 rooted trees through n=7, 257511 labelings
+PASS root laws, total vectors, mass, paths, stars, small-tree separation
+PASS Remark 6.10 forest equality and inequality after adjoining a root
+PASS seed polynomial identity (4) and unequal seed expectations
+PASS n=134, adjacent roots 0 and 67, distinct rooted shapes
+PASS all 134 Fraction coordinates agree, total mass = 134
+PASS witness.json and expectations.tsv
+PASS polynomial gap for five nonempty choices of K, n=152,170,188
+PASS second family, polynomial gaps at n=164,176,206 and all means at n=164
+PASS n=22, equal depth profiles, E difference 1/140 z^1 (z-1)^2
+PASS n=38, equal depth profiles, E difference 1/630 z^2 (z-1)^2
+PASS n=66, equal depth profiles, E difference 1/2772 z^3 (z-1)^2
+PASS n=118, equal depth profiles, E difference 1/12012 z^4 (z-1)^2
+PASS two-coordinate family, k=0..4
+PASS literal subset checks on 16 small rootings
+PASS one 134-vertex tree, adjacent roots 0 and 67, different canonical codes
+PASS distinguishing vertex has 3 versus 2 children
+PASS all 134 nonempty-subset hook sums and expected record counts agree
+PASS independent inversion agrees with all 134 reference fractions
+E_1 = 1831/140, E_134 = 1/134, sum E_m = 1039/35
+PASS record-count control, difference of E[binom(R,3)] = -1/360360
+PASS universal polynomial identities for five arbitrary forest inputs
+PASS both symbolic substitutions, unequal P and zero integrated difference
+4bfda6823bd809441b527a656fb7d1bf34216efd2f1121bed46a5af378be5a87  verification/witness.json
+a9451025ee347b8a17c5c7988bf355302007a8ea6532f68ad674401c60218856  verification/expectations.tsv

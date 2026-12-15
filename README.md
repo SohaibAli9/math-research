@@ -1,17 +1,63 @@
 # Math research
 
-Reproducible experiments and checked results on open mathematical problems.
+Unrefereed proofs, counterexamples, and reproducible verification suites for open mathematical conjectures, curated by Sohaib Ali.
 
-## Reviewed results
+Every result on `main` comes with its primary source, exact proof or counterexample, standalone verification code, and an independent fresh-context adversarial audit. None of these results have external human peer review or Lean 4 formalization yet.
 
-None yet. The [research branch](../../tree/research) holds exploratory work.
+## Solved conjectures
 
-## Workflow
+| Problem | Source | Verdict | Audit & Lean status | Proof & checks |
+| :--- | :--- | :--- | :--- | :--- |
+| **Kourovka Notebook Problem 20.52** (D. MacHale) | [Kourovka v51](https://arxiv.org/abs/1401.0300v51) · [FormalConjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Kourovka/20_52.lean) | **Disproved** (`m = 16,384` impossible; all other powers of two realized, including `2^34` and `2^64`) | Cross-provider + GAP audit PASS (24/24) · Lean: not yet | [Overview](results/kourovka-20-52/README.md) · [Proof](results/kourovka-20-52/PROOF.md) · [PDF](results/kourovka-20-52/Kourovka.pdf) · [Audit](results/kourovka-20-52/OPUS_AUDIT_20_52.md) |
+| **Kourovka Notebook Problem 20.51** (D. MacHale) | [Kourovka v51](https://arxiv.org/abs/1401.0300v51) · [FormalConjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Kourovka/20_51.lean) | **Proved** (every odd `t > 3` is `k(G)` for a finite non-abelian odd-order group; even supersolvable & metabelian) | Cross-provider audit PASS (20/20, see replay note below) · Lean: not yet | [Overview](results/kourovka-20-52/README.md) · [Proof](results/kourovka-20-52/CLASS_THEOREM.md) · [PDF](results/kourovka-20-52/Kourovka.pdf) · [Audit](results/kourovka-20-52/OPUS_AUDIT_20_51.md) |
+| **Lillo and Rosas Conjecture 6.9** | [arXiv:2612.18870v1](https://arxiv.org/abs/2612.18870v1) (Dec 11, 2026) | **Disproved** (134-vertex tree with two adjacent rootings having identical expected bonsai counts at every order, plus infinite family for all `n >= 164`, `n = 2 mod 6`) | Cross-provider audit PASS (74/74) · Lean: not yet | [Overview](results/bonsai-trees/README.md) · [Proof](results/bonsai-trees/PROOF.md) · [PDF](results/bonsai-trees/PROOF.pdf) · [Audit](results/bonsai-trees/OPUS_AUDIT.md) |
 
-1. Screen the precise claim against primary sources and record what would count as progress.
-2. Write an exact verifier and adversarial tests before searching.
-3. Save the input provenance, locked environment, commands, seed and certificate for each run.
-4. Separate the argument in RESULT.md from the checks and open objections in AUDIT.md.
-5. Require a fresh independent review before promoting a scoped package to main. Log promotions, corrections and withdrawals in HISTORY.md.
+### Quick reproduction
 
-Use results/<slug>/ for each problem. Distinguish partial results, independently audited computational or written results, and formal proofs. A successful search only establishes what its certificate verifies. Credit the original construction when refining a published example.
+**Lillo and Rosas Conjecture 6.9 (runs in ~2 seconds with standard Python):**
+
+```bash
+cd results/bonsai-trees
+python3 verification/verify.py
+python3 verification/audit.py
+python3 verification/identity.py
+```
+
+**Kourovka Problem 20.52 (runs in ~15 seconds with standard Python):**
+
+```bash
+cd results/kourovka-20-52
+python3 verification/verify.py
+python3 verification/replay.py
+python3 verification/compare.py
+python3 verification/solvability.py
+```
+
+**Kourovka Problem 20.51 (smoke test and full replay instructions in `results/kourovka-20-52/README.md`):**
+
+```bash
+cd results/kourovka-20-52
+python3 -u verification/reproduce.py --quick
+```
+
+*Replay scope note for Kourovka 20.51:* All range stitchings, class-number formulas, 148,583 `SWEEP` cells, 64 `SKEW` intervals, 280 endpoint inequalities, `LARGE` tables, primes up to `10^9`, and 14,000 sampled `FIELD` targets were independently replayed in [OPUS_AUDIT_20_51.md](results/kourovka-20-52/OPUS_AUDIT_20_51.md). Three multi-hour C++ sweeps (primes up to `10^11`, exhaustive rectangle marking, and the `FIELD` interval union for `n = 6..9`) were verified by the author's byte-for-byte replay logs plus independent code audit and sampling rather than re-run end to end during audit.
+
+## Partial and restricted results (on `research`)
+
+Exploratory work, partial theorems, and restricted-family results live on the [`research` branch](../../tree/research):
+
+- **Sharp Heilbronn bounds for planar affine images of the four-cube** ([manuscript PDF](../../blob/research/results/cube16/manuscript/paper.pdf), [proof](../../blob/research/results/cube16/PROOF.md), [corner theorem](../../blob/research/results/cube16/CORNER.md)): proves Beyleveld's `7/341` optimum and the `(181 - 24*sqrt(53))/308` corner-constrained optimum across all real affine projections of the 4-cube into the unit square (exact 40,626-node certificate).
+- **Diwan's weighted-cycle conjecture (`arXiv:2407.01198`)** ([overview](../../blob/research/results/diwan-cycles/README.md)): lowers Diwan's uniform sufficient minimum degree from `2k - 1` to `2k - 3` for all finite abelian groups of order `k >= 5` (`2k - 4` for odd `k >= 7`) and proves the sharp `k + 1` bound for all finite abelian groups of order `2 <= k <= 6`.
+- **Lillo and Rosas Conjectures 6.13 and 6.8 (`arXiv:2612.18870v1`)** ([overview](../../blob/research/results/bonsai-records/README.md)): multiplicative independence of all 20,247,374 tree record-count polynomials through order 20, height `<= 3` / `<= 4` reconstruction theorems, and a finite-exception theorem for bounded branch sizes.
+- **Karpov and Karabekyan Conjecture 1 (`arXiv:2612.15764v1`)** ([overview](../../blob/research/results/three-voter-scores/README.md)): verified through 30 alternatives plus infinite families.
+- **Luzar and Sotak Problems 5.1 and 5.2 (`arXiv:2511.02892`)** ([overview](../../blob/research/results/cubic-homogeneous/README.md)): structural partial results on 2-homogeneous colourings of cubic graphs.
+
+## Verification workflow and standards
+
+1. Screen each problem verbatim against primary sources and recent prior art before attacking it.
+2. Build exact standalone verifiers before trusting any derivation or search output.
+3. Separate proof production from adversarial review: every promoted package on `main` passed a fresh-context cross-provider audit with independent verification code written from scratch.
+4. Keep exploratory campaigns and partial results on `research`; promote only reviewed, self-contained packages to `main`.
+5. Log all promotions, corrections, and withdrawals in [HISTORY.md](HISTORY.md).
+
+If you find an error, missing case, or prior resolution for any entry, please open an issue.
