@@ -39,7 +39,7 @@ sources:
     id: "Math. Z. 118 (1970), 175-179"
     type: paper
     location: "Lemma / class-number submultiplicativity"
-    relationship: formalizes
+    relationship: background
     author_endorsement: "not-contacted"
   - title: "Structured cases and reductions for Kourovka Notebook Problem 14.74"
     authors:
