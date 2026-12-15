@@ -30,20 +30,50 @@ classification:
 
 sources:
   - title: "The Kourovka Notebook: Unsolved Problems in Group Theory"
-    authors:
-      - "E. I. Khukhro"
-      - "V. D. Mazurov"
-      - "Desmond MacHale"
+    contributors:
+      - name: "E. I. Khukhro"
+        role: "editor"
+      - name: "V. D. Mazurov"
+        role: "editor"
+      - name: "Desmond MacHale"
+        role: "problem-proposer"
     id: "arXiv:1401.0300v50"
     type: paper
-    location: "Problem 20.52 (D. MacHale)"
+    location: "Problem 20.52 (proposed by D. MacHale; edited by E. I. Khukhro and V. D. Mazurov)"
     relationship: other
     note: >-
-      Poses Problem 20.52. Our formalization refutes Problem 20.52 verbatim at
-      m = 16384 (16 m = 262144). Minimality of m = 16384 and realization of all
-      other powers of two are proved informally and checked computationally in
-      results/kourovka-20-52/PROOF.md and POWERS.md, and are not part of the
-      Lean challenge targets here.
+      Edited collection posing Problem 20.52 (proposed by Desmond MacHale). Our
+      formalization refutes Problem 20.52 verbatim at m = 16384 (16 m = 262144).
+      Minimality of m = 16384 and realization of all other powers of two are proved
+      informally and checked computationally in results/kourovka-20-52/PROOF.md and
+      POWERS.md, and are not part of the Lean challenge targets here.
+    author_endorsement: "not-contacted"
+  - title: "Conjugacy classes in finite groups of odd order"
+    authors:
+      - "Stephen M. Buckley"
+      - "Desmond MacHale"
+    id: "https://archive.maths.nuim.ie/staff/sbuckley/Papers/bm_def.pdf"
+    type: paper
+    location: "Problems 5 and 7 (initial order and powers-of-two reductions)"
+    relationship: background
+    note: >-
+      Provides the classical odd-order conjugate-deficiency background and initial
+      order reductions credited in results/kourovka-20-52/PROOF.md. Does not exclude
+      m = 16384 or settle Kourovka Problem 20.52.
+    author_endorsement: "not-contacted"
+  - title: "On Kourovka Problem 20.52 (odd-order group conjugate deficiency)"
+    authors:
+      - "A. Ferudun"
+    id: "doi:10.5281/zenodo.23685552"
+    type: paper
+    location: "Theorem 1.4, Lemmas 2.5 and 2.7, Table 1, and Section 5 (https://eulersolve.org/papers/kou-20-52/, 27 October 2026)"
+    relationship: background
+    note: >-
+      Unrefereed preprint providing class-count formulas and excluding several
+      restricted families at m = 16384 (v_2(m) = 14) while reporting realization for
+      other valuations. Unlike Ferudun's partial family exclusions, our submission
+      unconditionally excludes all finite odd-order groups at m = 16384 in Lean 4
+      without assuming the Feit-Thompson theorem.
     author_endorsement: "not-contacted"
   - title: "An excluded conjugate deficiency for odd-order groups"
     type: original-proof

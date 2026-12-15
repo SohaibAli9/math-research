@@ -203,7 +203,7 @@ theorem classNum_le_mul_quotient [Finite G] (N : Subgroup G) [N.Normal] :
     _ = Nat.card G * (classNum N * classNum (G ⧸ N)) := by rw [hcard]; ring
 
 /-- **Gallagher's inequality** stated directly in terms of `Nat.card (ConjClasses _)`. -/
-theorem gallagher_inequality {G : Type*} [Group G] [Finite G] (N : Subgroup G) [N.Normal] :
+theorem gallagher_inequality [Finite G] (N : Subgroup G) [N.Normal] :
     Nat.card (ConjClasses G) ≤ Nat.card (ConjClasses N) * Nat.card (ConjClasses (G ⧸ N)) :=
   classNum_le_mul_quotient N
 

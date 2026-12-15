@@ -26,14 +26,14 @@ The Lean 4 package in [`lean/Bonsai69/`](../../lean/Bonsai69/) formally disprove
 
 ## Reproduction and kernel receipt
 
-Toolchain: `leanprover/lean4:v4.34.1` (Mathlib `v4.34.1`, pinned in `lean/lake-manifest.json`).
+Toolchain: `leanprover/lean4:v4.36.0` (Mathlib `v4.36.0`, pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`).
 
 ```bash
 cd lean
 lake exe cache get
-lake build Bonsai69
+lake build Challenge Solution Bonsai69
 lake env lean --stdin <<'EOF'
-import Bonsai69
+import Solution
 #print axioms Bonsai69.disprove_lillo_rosas_conj_6_9
 #print axioms Bonsai69.counterexample_order_134
 #print axioms Bonsai69.counterexample_family_134_plus_18k
@@ -41,12 +41,14 @@ import Bonsai69
 EOF
 ```
 
-Observed output (2026-12-15):
+Observed output on `leanprover/lean4:v4.36.0` (2026-12-15, Palomar verification run `49525383984`):
 
 ```text
-Build completed successfully (1375 jobs).
+Build completed successfully (2818 jobs).
 'Bonsai69.disprove_lillo_rosas_conj_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bonsai69.counterexample_order_134' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bonsai69.counterexample_family_134_plus_18k' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bonsai69.counterexample_all_mod6_ge_164' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+*(Historical note: the initial build earlier on 2026-12-15 ran on `leanprover/lean4:v4.34.1` / Mathlib `v4.34.1`, 1375 jobs, with the same four standard-axiom receipts before upgrading to `v4.36.0` for Palomar compatibility.)*

@@ -1,8 +1,8 @@
 # Audit of the 134-vertex witness
 
-**Conclusion.** The two inputs are connected rooted trees. The rootings are inequivalent. Both calculations give equality at every order $1\le m\le134$, and both have zero counts for $m>134$. The proof covers two infinite families. Formal verification and external peer review are absent.
+**Conclusion.** The two inputs are connected rooted trees. The rootings are inequivalent. Both calculations give equality at every order $1\le m\le134$, and both have zero counts for $m>134$. The proof covers two infinite families.
 
-This is a separate mathematical and executable audit by the same research agent. The second program is a standalone implementation with a distinct formula and a fixed input graph. There was no separate fresh-context human or agent review.
+This file records the initial author-side mathematical and executable check by the same research agent (GPT-6.3 Astra) prior to independent audit and formalization. It has since been supplemented by a fresh-context cross-provider audit by Claude Opus 5.5 in [OPUS_AUDIT.md](OPUS_AUDIT.md) and a complete Lean 4 (`v4.36.0`) kernel-verified formalization in [FORMALIZATION.md](FORMALIZATION.md) (`lean/Bonsai69/`). External human peer review remains absent.
 
 ## Scope of the source
 

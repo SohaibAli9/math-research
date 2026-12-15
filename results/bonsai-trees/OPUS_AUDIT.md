@@ -215,8 +215,8 @@ There are no mathematical defects and no code defects. Polish items, all optiona
 
 ## 7. Limits
 
-- **Independence.** This review comes from the same model family as the original work (the paper's own AI disclosure also mentions Claude Opus 5.5). It is independent in context and in code, not in reasoning system.
-- **No human referee or proof assistant.** Neither has checked the proof.
+- **Independence.** Our disproof (`PROOF.md`) was originally discovered by GPT-6.3 Astra, and this audit was conducted in a fresh context with independently written code by Claude Opus 5.5 (cross-provider relative to our disproof). Note that Lillo and Rosas's cited arXiv preprint (`arXiv:2612.18870v1`) separately disclosed Claude Opus 5.5 in its own AI disclosure; this audit is independent in context and implementation from both.
+- **Scope at audit time.** At the time this informal audit was written, no human referee or proof assistant had checked the proof yet; the complete Lean 4 (`v4.36.0`) kernel-checked formalization in `lean/Bonsai69/` was added subsequently (see [FORMALIZATION.md](FORMALIZATION.md)). No external human mathematician has refereed it yet.
 - **Range of brute force.** Brute force reaches $n=8$. On the 134-vertex witness, the evidence is three exact methods that agree with each other and with brute force on small trees, plus a literal Monte Carlo check.
 - **Prior art.** The prior-art check covered arXiv versions and the authors' repository only.
 
