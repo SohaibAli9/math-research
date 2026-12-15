@@ -2,7 +2,7 @@
 
 [Typeset proof packet](Kourovka.pdf) · [Lean 4 formalization (20.52)](FORMALIZATION.md) · [Verification record](AUDIT.md) · [Opus 5.5 20.52 audit](OPUS_AUDIT_20_52.md) · [Opus 5.5 20.51 audit](OPUS_AUDIT_20_51.md) · [Run output](verification/receipts.txt) · [Prior-art check](SCREENING.md)
 
-**Two computer-assisted answers, cross-provider audited (20.52 Lean 4 verified).** Both arguments were produced by `gpt-6.3-astra` and passed independent fresh-context audits by Claude Opus 5.5 (`PASS WITH MINOR NOTES`, zero mathematical or computational defects; see [OPUS_AUDIT_20_52.md](OPUS_AUDIT_20_52.md) and [OPUS_AUDIT_20_51.md](OPUS_AUDIT_20_51.md)). The disproof of Problem 20.52 is formally verified in Lean 4 (`leanprover/lean4:v4.36.0`, 21,982 lines across 13 modules, zero `sorry`, zero `native_decide`, Feit-Thompson-free, standard axioms only; see [FORMALIZATION.md](FORMALIZATION.md)). Problem 20.51 is not yet Lean-formalized, and neither result has external human refereeing yet. The checks, limitations and reproduction instructions are recorded below and in AUDIT.md.
+**Two computer-assisted answers, cross-provider audited (20.52 fully Lean 4 verified; 20.51 Lean 4 verified on two restricted ranges).** Both arguments were produced by `gpt-6.3-astra` and passed independent fresh-context audits by Claude Opus 5.5 (`PASS WITH MINOR NOTES`, zero mathematical or computational defects; see [OPUS_AUDIT_20_52.md](OPUS_AUDIT_20_52.md) and [OPUS_AUDIT_20_51.md](OPUS_AUDIT_20_51.md)). The disproof of Problem 20.52 is formally verified in Lean 4 (`leanprover/lean4:v4.36.0`, 21,982 lines across 13 modules, zero `sorry`, zero `native_decide`, Feit-Thompson-free, standard axioms only; see [FORMALIZATION.md](FORMALIZATION.md)). For Problem 20.51, Lean 4 (`leanprover/lean4:v4.36.0`, zero `sorry`, zero `native_decide`, standard axioms only) formally verifies two restricted ranges for odd `t`, namely `3 < t < 10^5` (`Kourovka2051.kourovka_20_51_small`) and `t >= 30 * 9^(10^10)` (`Kourovka2051.kourovka_20_51_large`); the intervening range `10^5 <= t < 30 * 9^(10^10)` is covered only by the separate informal computer-assisted argument below. Neither result has external human refereeing yet. The checks, limitations and reproduction instructions are recorded below and in AUDIT.md.
 
 ## 20.52 has a negative answer
 
@@ -39,6 +39,8 @@ with $d>1$ odd, all of its prime factors at least 101, and $2^{18}d<9^{120}$.
 The existence of any additional exception is unresolved.
 
 ## 20.51 has an affirmative answer
+
+*Lean 4 verification scope:* `lean/SolutionKourovka2051.lean` (`lake build Kourovka2051`) formally verifies the affirmative answer for two restricted ranges of odd $t$: $3 < t < 10^5$ (`Kourovka2051.kourovka_20_51_small`) and $t \ge 30 \cdot 9^{10^{10}}$ (`Kourovka2051.kourovka_20_51_large`), with zero `sorry`, zero `native_decide`, and standard axioms only. The intervening range $10^5 \le t < 30 \cdot 9^{10^{10}}$ is covered only by the separate informal computer-assisted argument summarized below.
 
 **Every odd integer $t>3$ is the class number of a finite nonabelian
 group of odd order.** The [proof](CLASS_THEOREM.md) is constructive. Here is the

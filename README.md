@@ -2,14 +2,14 @@
 
 Unrefereed proofs, counterexamples, and reproducible verification suites for open mathematical conjectures, curated by Sohaib Ali.
 
-Every result on `main` comes with its primary source, exact proof or counterexample, standalone verification code, and an independent fresh-context adversarial audit. Both Lillo and Rosas Conjecture 6.9 and Kourovka Notebook Problem 20.52 are formally verified in Lean 4 (zero `sorry`, zero `native_decide`, standard axioms only); Kourovka 20.51 is not yet Lean-formalized. None of these results have external human peer review yet.
+Every result on `main` comes with its primary source, exact proof or counterexample, standalone verification code, and an independent fresh-context adversarial audit. Both Lillo and Rosas Conjecture 6.9 and Kourovka Notebook Problem 20.52 are fully verified in Lean 4 (zero `sorry`, zero `native_decide`, standard axioms only). For Kourovka Notebook Problem 20.51, Lean 4 verifies two restricted ranges for odd `t`, namely `3 < t < 10^5` and `t >= 30 * 9^(10^10)` (zero `sorry`, zero `native_decide`, standard axioms only), while the intervening range `10^5 <= t < 30 * 9^(10^10)` is covered only by the separate informal computer-assisted argument. None of these results have external human peer review yet.
 
 ## Solved conjectures
 
 | Problem | Source | Verdict | Audit & Lean status | Proof & checks |
 | :--- | :--- | :--- | :--- | :--- |
 | **Kourovka Notebook Problem 20.52** (D. MacHale) | [Kourovka v51](https://arxiv.org/abs/1401.0300v51) · [FormalConjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Kourovka/20_52.lean) | **Disproved** (`m = 16,384` impossible; all other powers of two realized, including `2^34` and `2^64`) | **Lean 4 verified** (`formal-complete`, zero `sorry`, zero `native_decide`, Feit-Thompson-free, standard axioms) · Cross-provider + GAP audit PASS (24/24) | [Overview](results/kourovka-20-52/README.md) · [Proof](results/kourovka-20-52/PROOF.md) · [PDF](results/kourovka-20-52/Kourovka.pdf) · [Lean 4](results/kourovka-20-52/FORMALIZATION.md) · [Audit](results/kourovka-20-52/OPUS_AUDIT_20_52.md) |
-| **Kourovka Notebook Problem 20.51** (D. MacHale) | [Kourovka v51](https://arxiv.org/abs/1401.0300v51) · [FormalConjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Kourovka/20_51.lean) | **Proved** (every odd `t > 3` is `k(G)` for a finite non-abelian odd-order group; even supersolvable & metabelian) | Cross-provider audit PASS (20/20, see replay note below) · Lean: not yet | [Overview](results/kourovka-20-52/README.md) · [Proof](results/kourovka-20-52/CLASS_THEOREM.md) · [PDF](results/kourovka-20-52/Kourovka.pdf) · [Audit](results/kourovka-20-52/OPUS_AUDIT_20_51.md) |
+| **Kourovka Notebook Problem 20.51** (D. MacHale) | [Kourovka v51](https://arxiv.org/abs/1401.0300v51) · [FormalConjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Kourovka/20_51.lean) | **Proved** (every odd `t > 3` is `k(G)` for a finite non-abelian odd-order group; even supersolvable & metabelian) | **Lean 4 partial** (odd `3 < t < 10^5` and `t >= 30 * 9^(10^10)`, zero `sorry`, zero `native_decide`, standard axioms; intervening range `10^5 <= t < 30 * 9^(10^10)` covered only by the separate informal computer-assisted argument) · Cross-provider audit PASS (20/20, see replay note below) | [Overview](results/kourovka-20-52/README.md) · [Proof](results/kourovka-20-52/CLASS_THEOREM.md) · [PDF](results/kourovka-20-52/Kourovka.pdf) · [Audit](results/kourovka-20-52/OPUS_AUDIT_20_51.md) |
 | **Lillo and Rosas Conjecture 6.9** | [arXiv:2612.18870v1](https://arxiv.org/abs/2612.18870v1) (Dec 11, 2026) | **Disproved** (134-vertex tree with two adjacent rootings having identical expected bonsai counts at every order, plus infinite family for all `n >= 164`, `n = 2 mod 6`) | **Lean 4 verified** (`formal-complete`, zero `sorry`, standard axioms) · Cross-provider audit PASS (74/74) | [Overview](results/bonsai-trees/README.md) · [Proof](results/bonsai-trees/PROOF.md) · [PDF](results/bonsai-trees/PROOF.pdf) · [Lean 4](results/bonsai-trees/FORMALIZATION.md) · [Audit](results/bonsai-trees/OPUS_AUDIT.md) |
 
 ### Quick reproduction
@@ -41,10 +41,14 @@ python3 verification/compare.py
 python3 verification/solvability.py
 ```
 
-**Kourovka Problem 20.51 (smoke test and full replay instructions in `results/kourovka-20-52/README.md`):**
+**Kourovka Problem 20.51 (Lean 4 restricted-range theorems + smoke test and full replay instructions in `results/kourovka-20-52/README.md`):**
 
 ```bash
-cd results/kourovka-20-52
+# Lean 4 formal verification of odd 3 < t < 10^5 and t >= 30 * 9^(10^10)
+cd lean && lake exe cache get && lake build Kourovka2051
+
+# Standalone Python smoke test for the separate informal computer-assisted proof
+cd ../results/kourovka-20-52
 python3 -u verification/reproduce.py --quick
 ```
 

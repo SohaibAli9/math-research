@@ -44,11 +44,21 @@ sources:
     location: "Problem 20.51 (proposed by D. MacHale; edited by E. I. Khukhro and V. D. Mazurov)"
     relationship: other
     note: >-
-      Edited collection posing Problem 20.51 (proposed by Desmond MacHale). The Lean
-      theorems here prove the conclusion of Problem 20.51 for every odd
-      t >= 30 * 9^(10^10) and for every odd 3 < t < 10^5. The remaining range is
-      treated informally and computationally in results/kourovka-20-52/CLASS_THEOREM.md
-      of SohaibAli9/math-research and is not part of the Lean challenge targets here.
+      Edited collection posing Problem 20.51 (proposed by Desmond MacHale). This
+      submission proves the conclusion of Problem 20.51 in Lean 4 for two restricted
+      ranges of odd t: 3 < t < 10^5 (`Kourovka2051.kourovka_20_51_small`) and
+      t >= 30 * 9^(10^10) (`Kourovka2051.kourovka_20_51_large`). Origin of the
+      large-range construction: `kourovka_20_51_large` is a new proof developed in this
+      repository (informal drafts in results/kourovka-20-52/CLASS_COUNTS.md and
+      LARGE.md of SohaibAli9/math-research; LARGE.md and PRIMES.md were independently
+      audited in OPUS_AUDIT_20_51.md while CLASS_COUNTS.md is outside that audit's
+      scope). The Lean proof keeps the CLASS_COUNTS.md cutoff 30 * 9^(10^10) and the
+      LARGE.md semidirect-product shape ZMod s ⋊ P (with Eisenstein-norm cyclic factor
+      s = v^2 + v + 1), replacing Hankel and selector matrices by chain-DAG pencils
+      with a binary grid of programmable cross weights and explicit size bounds. The
+      intervening range 10^5 <= t < 30 * 9^(10^10) is covered only by the separate
+      informal computer-assisted argument in results/kourovka-20-52/CLASS_THEOREM.md and
+      is not part of the Lean challenge targets here.
     author_endorsement: "not-contacted"
   - title: "Conjugacy classes in finite groups of odd order"
     authors:
@@ -69,13 +79,18 @@ sources:
     id: "https://aixiv.online/abs/2612.02283"
     type: paper
     location: "Main theorem and Theorem 2"
-    relationship: background
+    relationship: independently-proves
     note: >-
       Unrefereed computer-assisted preprint reporting every odd class count from 5
-      through 100,000,001, together with an obstruction for bounded complements. Its
-      finite range is larger than the kernel-checked range 3 < t < 10^5 here, which is
-      included as a lightweight machine-checked companion. It does not treat all large
-      odd t. Not independently rechecked here.
+      through 100,000,001, together with an obstruction for bounded complements. That
+      finite range covers the entire range of `Kourovka2051.kourovka_20_51_small`
+      (3 < t < 10^5); our small theorem gives an independent kernel-checked Lean 4
+      proof of the overlapping range 3 < t < 10^5 using 50,000 Frobenius-type
+      certificates checked by `decide +kernel` (needing neither d nor q prime).
+      Correia's preprint does not treat all large odd t (and was not independently
+      rechecked here); the origin of our separate large-range theorem
+      `Kourovka2051.kourovka_20_51_large` (t >= 30 * 9^(10^10)) is documented in the
+      Kourovka Notebook source note above.
     author_endorsement: "not-contacted"
   - title: "A positive lower proportion of primes are conjugacy class counts of nonabelian, non-Frobenius groups of odd order less than 81 times the class count"
     authors:
@@ -89,23 +104,17 @@ sources:
       question and does not settle Kourovka Problem 20.51. Not independently rechecked
       here.
     author_endorsement: "not-contacted"
-  - title: "All sufficiently large odd class numbers, and odd class numbers via Frobenius groups"
-    type: original-proof
-    relationship: other
-    note: >-
-      Informal proofs in results/kourovka-20-52/CLASS_COUNTS.md (eventual construction
-      with cutoff t >= 30 * 9^(10^10)), LARGE.md (uniform construction with an
-      Eisenstein-norm cyclic factor and two integer weights) and PRIMES.md (Frobenius
-      targets q = 1 + d (t - d)) of SohaibAli9/math-research. LARGE.md and PRIMES.md
-      were independently audited in results/kourovka-20-52/OPUS_AUDIT_20_51.md;
-      CLASS_COUNTS.md is outside that audit's scope. The Lean proof of the large theorem
-      is a simplified variant: it keeps the CLASS_COUNTS.md cutoff and the LARGE.md
-      group shape ZMod s ⋊ P, but replaces the Hankel and selector matrices by
-      chain-DAG pencils with a binary grid of programmable cross weights, and uses
-      crude explicit size bounds. The small theorem replaces the prime-pair search by
-      kernel-checked certificates that need neither d nor q to be prime.
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d15c47a642bebdff9ff0ffced02d8726cb7b7213/FormalConjectures/Kourovka/20_51.lean"
+    relationship: "adapts"
+    note: >-
+      Pinned Formal Conjectures declaration `Kourovka.«20.51».kourovka_20_51`
+      (commit d15c47a642bebdff9ff0ffced02d8726cb7b7213), which supplies the
+      open-problem statement used verbatim as the conclusion template for the two
+      restricted-range theorems `Kourovka2051.kourovka_20_51_large` (odd
+      t >= 30 * 9^(10^10)) and `Kourovka2051.kourovka_20_51_small` (odd 3 < t < 10^5)
+      proved in this submission.
 
 status:
   scope: >-
