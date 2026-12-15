@@ -1,0 +1,16 @@
+name: Palomar Preflight (Pyber1474)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: pyber1474001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"lean","comparator_config_path":"lean/comparator-pyber-14-74.json","formalization_metadata_path":"lean/palomar/pyber-14-74/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

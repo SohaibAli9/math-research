@@ -45,3 +45,15 @@ roots = ["ChallengeQChrom22"]
 [[lean_lib]]
 name = "SolutionQChrom22"
 roots = ["SolutionQChrom22"]
+
+[[lean_lib]]
+name = "Pyber1474"
+roots = ["Pyber1474"]
+
+[[lean_lib]]
+name = "ChallengePyber1474"
+roots = ["ChallengePyber1474"]
+
+[[lean_lib]]
+name = "SolutionPyber1474"
+roots = ["SolutionPyber1474"]

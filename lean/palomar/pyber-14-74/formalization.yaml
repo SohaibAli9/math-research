@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Gallagher's inequality and structured cases of Kourovka Problem 14.74 (Pyber)"
+  description: >-
+    A Lean 4 formalization of Gallagher's class-number inequality k(G) <= k(N) * k(G / N)
+    and structured cases and reductions of Kourovka Notebook Problem 14.74 (L. Pyber):
+    k(G) <= prod_{p | |G|} k(P_p) holds for every finite group with at most one nonabelian
+    Sylow subgroup (hence every group of order < 216), for every finite group with a Sylow
+    tower, and reduces to any subgroup containing a full Sylow p-subgroup for every prime p
+    whose Sylow subgroups are nonabelian.
+  authors:
+    - "Sohaib Ali"
+  license: "MIT"
+  responsible_maintainers:
+    - "Sohaib Ali"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20E45", "20D20", "20D10"]
+
+sources:
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory"
+    authors:
+      - "E. I. Khukhro"
+      - "V. D. Mazurov"
+    id: "arXiv:1401.0300v51"
+    type: paper
+    location: "Problem 14.74 (L. Pyber)"
+    relationship: other
+    note: >-
+      Problem 14.74 remains open in general; this entry proves Gallagher's inequality and
+      structured families and reductions matching FormalConjectures/Kourovka/14_74.lean.
+    author_endorsement: "not-contacted"
+  - title: "The number of conjugacy classes in a finite group"
+    authors:
+      - "P. X. Gallagher"
+    id: "Math. Z. 118 (1970), 175-179"
+    type: paper
+    location: "Lemma / class-number submultiplicativity"
+    relationship: formalizes
+    author_endorsement: "not-contacted"
+  - title: "Structured cases and reductions for Kourovka Notebook Problem 14.74"
+    authors:
+      - "Sohaib Ali"
+    type: original-proof
+    relationship: other
+    note: >-
+      Elementary commuting-pair proof of Gallagher's inequality, the at-most-one-nonabelian-Sylow
+      theorem (T1), the Sylow-tower theorem, and the subgroup reduction (SUB), built on
+      Kourovka2052/Section1.lean.
+    author_endorsement: "self"
+
+related_formalizations:
+  - url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Kourovka/14_74.lean"
+    relationship: "independent"
+    note: >-
+      PyberProp matches the exact target statement Kourovka.«14.74».kourovka_14_74 in
+      google-deepmind/formal-conjectures.
+
+status:
+  scope: >-
+    Proves Gallagher's inequality and Kourovka 14.74 for finite groups with at most one
+    nonabelian Sylow subgroup (including |G| < 216), finite groups with a Sylow tower, and
+    the subgroup reduction to subgroups containing all nonabelian Sylows. Zero sorry, zero
+    native_decide, standard axioms only. The general conjecture 14.74 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Pyber1474.gallagher_inequality"
+      file: "SolutionPyber1474.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-pyber-14-74.json"
+    - declaration: "Pyber1474.pyber_of_atMostOneNonabelian"
+      file: "SolutionPyber1474.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-pyber-14-74.json"
+    - declaration: "Pyber1474.pyber_of_card_lt_216"
+      file: "SolutionPyber1474.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-pyber-14-74.json"
+    - declaration: "Pyber1474.kourovka_14_74_of_sylowTower"
+      file: "SolutionPyber1474.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-pyber-14-74.json"
+    - declaration: "Pyber1474.kourovka_14_74_of_subgroup"
+      file: "SolutionPyber1474.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-pyber-14-74.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Gemini 4 Neon"]
+      framework: "T3 Code"
+      tool_setup: >-
+        GAP 4.14.0 computational search across all finite groups of order <= 2000 plus Atlas,
+        primitive, transitive, symmetric, alternating, and wreath families, paired with Lean 4
+        v4.36.0 / Mathlib v4.36.0 formalization reusing Kourovka2052/Section1.lean.
+      cost:
+        wall_time: "one working session on 2026-12-15"
+        spend_usd: "not tracked"
+        hardware: "8 vCPU Linux VPS"
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    PyberProp matches Kourovka.«14.74».kourovka_14_74 verbatim using Mathlib's Sylow,
+    Nat.card, and ConjClasses. SylowTower is defined inductively (bottom-up normal Sylow
+    quotients).
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+
+alignment:
+  namespace: "Pyber1474"
+  statements:
+    - source: "Gallagher (1970) class-number inequality"
+      lean: "Pyber1474.gallagher_inequality"
+      module: "ChallengePyber1474"
+      status: "full"
+    - source: "Kourovka Notebook Problem 14.74 (at most one nonabelian Sylow)"
+      lean: "Pyber1474.pyber_of_atMostOneNonabelian"
+      module: "ChallengePyber1474"
+      status: "full"
+    - source: "Kourovka Notebook Problem 14.74 (|G| < 216)"
+      lean: "Pyber1474.pyber_of_card_lt_216"
+      module: "ChallengePyber1474"
+      status: "full"
+    - source: "Kourovka Notebook Problem 14.74 (Sylow tower groups)"
+      lean: "Pyber1474.kourovka_14_74_of_sylowTower"
+      module: "ChallengePyber1474"
+      status: "full"
+    - source: "Kourovka Notebook Problem 14.74 (subgroup reduction SUB)"
+      lean: "Pyber1474.kourovka_14_74_of_subgroup"
+      module: "ChallengePyber1474"
+      status: "full"
+
+acknowledgements: "Mathlib4 contributors and the Lean 4 team."

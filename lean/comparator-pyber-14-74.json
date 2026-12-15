@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ChallengePyber1474",
+  "solution_module": "SolutionPyber1474",
+  "theorem_names": [
+    "Pyber1474.gallagher_inequality",
+    "Pyber1474.pyber_of_atMostOneNonabelian",
+    "Pyber1474.pyber_of_card_lt_216",
+    "Pyber1474.kourovka_14_74_of_sylowTower",
+    "Pyber1474.kourovka_14_74_of_subgroup"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
