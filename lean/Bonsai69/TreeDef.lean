@@ -1,5 +1,9 @@
-import Bonsai69.Spec
-import Bonsai69.Poly
+module
+
+public import Bonsai69.Spec
+public import Bonsai69.Poly
+
+@[expose] public section
 
 /-!
 # Node-level polynomials and ancestor structure on `RootedTree n`

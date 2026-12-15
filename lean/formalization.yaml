@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Conjecture 6.9 of Lillo and Rosas on expected bonsai tree counts"
+  description: >-
+    A formal disproof in Lean 4 of Conjecture 6.9 of Adrián Lillo and Mercedes Rosas
+    (arXiv:2612.18870v1, p. 20), which asserts that the sequence of expected numbers of
+    bonsai trees of each order under a uniformly random bijective labeling is a complete
+    invariant of finite rooted trees. We construct a 134-vertex unrooted tree with two
+    adjacent choices of root giving non-isomorphic rooted trees whose expected bonsai
+    counts agree at every order m, and extend the construction to infinite families at
+    every order 134 + 18k (k >= 0) and every order n >= 164 with n = 2 (mod 6). The
+    proof uses a 3x3 array of rooted forests, parity-signed S_3 permutations, a
+    bivariate root-percolation polynomial, a purely rational Beta linear functional
+    connected directly to finite permutation counting, and the symmetry p -> 1 - p.
+  authors:
+    - "Sohaib Ali"
+  license: "MIT"
+  responsible_maintainers:
+    - "Sohaib Ali"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C05", "05A05", "05C31"]
+
+sources:
+  - title: "Record partitions determine rooted forests: a Hopf-algebraic approach"
+    authors:
+      - "Adrián Lillo"
+      - "Mercedes Rosas"
+    id: "arXiv:2612.18870v1"
+    type: paper
+    location: "Conjecture 6.9, p. 20; definitions in Section 2, p. 4"
+    relationship: other
+    note: >-
+      States Conjecture 6.9 and verifies it computationally through 26 vertices.
+      Our formalization refutes Conjecture 6.9 directly from Section 2's definitions.
+      Conjectures 6.8 (joint distribution) and 6.13 (total record-count distribution)
+      of the same paper are not settled here.
+    author_endorsement: "not-contacted"
+  - title: "Two rootings with identical expected bonsai counts"
+    type: original-proof
+    relationship: formalizes
+    note: >-
+      Informal proof in results/bonsai-trees/PROOF.md and PROOF.pdf of
+      SohaibAli9/math-research, independently checked computationally in
+      results/bonsai-trees/OPUS_AUDIT.md.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete refutation of Conjecture 6.9 (`Bonsai69.disprove_lillo_rosas_conj_6_9`),
+    together with the explicit 134-vertex adjacent-rooting pair
+    (`Bonsai69.counterexample_order_134`) and both infinite families
+    (`Bonsai69.counterexample_family_134_plus_18k` and
+    `Bonsai69.counterexample_all_mod6_ge_164`). Zero sorry, zero native_decide,
+    standard axioms only. No claim of minimality of 134 is made.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Bonsai69.disprove_lillo_rosas_conj_6_9"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Bonsai69.counterexample_order_134"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Bonsai69.counterexample_family_134_plus_18k"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Bonsai69.counterexample_all_mod6_ge_164"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5", "Gemini 4 Neon"]
+      framework: "T3 Code"
+      tool_setup: >-
+        Initial counterexample discovery and informal proof by GPT-6.3 Astra;
+        independent informal and computational audit (74/74 checks) by Claude Opus 5.5;
+        complete Lean 4 formalization (3,211 lines) on leanprover/lean4:v4.34.1 with
+        Mathlib v4.34.1 written and verified by Gemini 4 Neon subagents.
+      cost:
+        wall_time: "under 20 minutes for Lean 4 formalization on 2026-12-15"
+        spend_usd: "not tracked"
+        hardware: "8 vCPU Linux VPS"
+  spend_usd: "not tracked"
+  notes: >-
+    AI models discovered the construction, audited the informal proof, and wrote the
+    Lean 4 formalization. Sohaib Ali directed the research, reviewed the results, and
+    authorized publication.
+
+fidelity:
+  divergences: >-
+    Labels take values in `Fin n` (0..n-1) via `Equiv.Perm (Fin n)` rather than
+    `{1,...,n}`, which is strictly order-isomorphic and preserves all record and
+    bonsai counts. Cutting above non-root records is formalized via the functional
+    parent map `cutParent` iterated `n` times, which identifies each vertex with the
+    unique record at the root of its connected component in the cut forest.
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human mathematician has reviewed this formalization yet. The informal
+    proof and explicit 134-vertex witness passed an independent fresh-context audit
+    in results/bonsai-trees/OPUS_AUDIT.md, and the Lean 4 proof is machine-checked
+    against the standard axioms only.
+
+alignment:
+  namespace: "Bonsai69"
+  statements:
+    - source: "Lillo and Rosas, arXiv:2612.18870v1, Conjecture 6.9 (p. 20)"
+      lean: "Bonsai69.disprove_lillo_rosas_conj_6_9"
+      module: "Challenge"
+      status: "full refutation of Conjecture 6.9"
+      note: >-
+        See fidelity.divergences.
+
+acknowledgements: "Mathlib4 contributors and the Lean 4 team."

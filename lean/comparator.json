@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Bonsai69.disprove_lillo_rosas_conj_6_9",
+    "Bonsai69.counterexample_order_134",
+    "Bonsai69.counterexample_family_134_plus_18k",
+    "Bonsai69.counterexample_all_mod6_ge_164"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

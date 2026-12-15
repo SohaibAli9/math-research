@@ -1,6 +1,10 @@
-import Bonsai69.Spec
-import Bonsai69.Poly
-import Bonsai69.TreeDef
+module
+
+public import Bonsai69.Spec
+public import Bonsai69.Poly
+public import Bonsai69.TreeDef
+
+@[expose] public section
 
 /-!
 # Embedding inductive rooted trees (`RTree`) into finite rooted trees (`RootedTree n`)
@@ -70,7 +74,7 @@ def RootedTree.reindex {n m : ℕ} (e : Fin n ≃ Fin m) (T : RootedTree n) : Ro
     rw [hiter]
     exact congrArg e (parent_iterate_eq_root_of_le T (Nat.le_of_eq hnm) (T.reaches_root (e.symm v)))
 
-private lemma children_iso_vertex {n : ℕ} {T₁ T₂ : RootedTree n} (φ : Equiv.Perm (Fin n))
+lemma children_iso_vertex {n : ℕ} {T₁ T₂ : RootedTree n} (φ : Equiv.Perm (Fin n))
     (hroot : φ T₁.root = T₂.root) (hpar : ∀ v, φ (T₁.parent v) = T₂.parent (φ v)) (v : Fin n) :
     children T₂ (φ v) = (children T₁ v).map φ.toEmbedding := by
   ext w
@@ -92,7 +96,7 @@ private lemma children_iso_vertex {n : ℕ} {T₁ T₂ : RootedTree n} (φ : Equ
       rw [heq, hroot]
     · rw [← hpar, hc_par]
 
-private lemma depth_iso_vertex {n : ℕ} {T₁ T₂ : RootedTree n} (φ : Equiv.Perm (Fin n))
+lemma depth_iso_vertex {n : ℕ} {T₁ T₂ : RootedTree n} (φ : Equiv.Perm (Fin n))
     (hroot : φ T₁.root = T₂.root) (hpar : ∀ v, φ (T₁.parent v) = T₂.parent (φ v)) :
     ∀ k (v : Fin n), T₁.parent^[k] v = T₁.root → depth T₂ (φ v) = depth T₁ v := by
   intro k
@@ -201,20 +205,20 @@ lemma nonRootD'_singleRootTree : nonRootD' singleRootTree = 0 := by
   simp
 
 /-- Helper embedding `Fin n ↪ Fin (n + m)` via `Fin.castAdd m`. -/
-private def castAddEmb (n m : ℕ) : Fin n ↪ Fin (n + m) :=
+def castAddEmb (n m : ℕ) : Fin n ↪ Fin (n + m) :=
   ⟨Fin.castAdd m, fun _ _ h => Fin.ext (by simpa using congrArg Fin.val h)⟩
 
 /-- Helper embedding `Fin m ↪ Fin (n + m)` via `Fin.natAdd n`. -/
-private def natAddEmb (n m : ℕ) : Fin m ↪ Fin (n + m) :=
+def natAddEmb (n m : ℕ) : Fin m ↪ Fin (n + m) :=
   ⟨Fin.natAdd n, fun _ _ h => Fin.ext (by have := congrArg Fin.val h; simp at this; omega)⟩
 
-private lemma castAddEmb_apply (n m : ℕ) (i : Fin n) :
+lemma castAddEmb_apply (n m : ℕ) (i : Fin n) :
     castAddEmb n m i = Fin.castAdd m i := rfl
 
-private lemma natAddEmb_apply (n m : ℕ) (j : Fin m) :
+lemma natAddEmb_apply (n m : ℕ) (j : Fin m) :
     natAddEmb n m j = Fin.natAdd n j := rfl
 
-private lemma castAdd_ne_natAdd {n m : ℕ} (i : Fin n) (j : Fin m) :
+lemma castAdd_ne_natAdd {n m : ℕ} (i : Fin n) (j : Fin m) :
     Fin.castAdd m i ≠ Fin.natAdd n j := by
   intro h
   have := congrArg Fin.val h
@@ -222,7 +226,7 @@ private lemma castAdd_ne_natAdd {n m : ℕ} (i : Fin n) (j : Fin m) :
   omega
 
 /-- Raw parent function for `attachSubtree T S`. -/
-private def attachParent {n m : ℕ} (T : RootedTree n) (S : RootedTree m) (v : Fin (n + m)) :
+def attachParent {n m : ℕ} (T : RootedTree n) (S : RootedTree m) (v : Fin (n + m)) :
     Fin (n + m) :=
   if h : v.1 < n then
     Fin.castAdd m (T.parent ⟨v.1, h⟩)
@@ -230,18 +234,18 @@ private def attachParent {n m : ℕ} (T : RootedTree n) (S : RootedTree m) (v : 
     let j : Fin m := ⟨v.1 - n, by omega⟩
     if j = S.root then Fin.castAdd m T.root else Fin.natAdd n (S.parent j)
 
-private lemma attachParent_left {n m : ℕ} (T : RootedTree n) (S : RootedTree m) (i : Fin n) :
+lemma attachParent_left {n m : ℕ} (T : RootedTree n) (S : RootedTree m) (i : Fin n) :
     attachParent T S (Fin.castAdd m i) = Fin.castAdd m (T.parent i) := by
   unfold attachParent
   simp [i.2]
 
-private lemma attachParent_right_root {n m : ℕ} (T : RootedTree n) (S : RootedTree m) :
+lemma attachParent_right_root {n m : ℕ} (T : RootedTree n) (S : RootedTree m) :
     attachParent T S (Fin.natAdd n S.root) = Fin.castAdd m T.root := by
   unfold attachParent
   have hnot : ¬ (n + S.root.1 < n) := by omega
   simp [hnot]
 
-private lemma attachParent_right_ne {n m : ℕ} (T : RootedTree n) (S : RootedTree m)
+lemma attachParent_right_ne {n m : ℕ} (T : RootedTree n) (S : RootedTree m)
     {j : Fin m} (hj : j ≠ S.root) :
     attachParent T S (Fin.natAdd n j) = Fin.natAdd n (S.parent j) := by
   unfold attachParent
@@ -309,7 +313,7 @@ lemma attachSubtree_parent_right_ne {n m : ℕ} (T : RootedTree n) (S : RootedTr
     (attachSubtree T S).parent (Fin.natAdd n j) = Fin.natAdd n (S.parent j) :=
   attachParent_right_ne T S hj
 
-private lemma fin_add_cases {n m : ℕ} (v : Fin (n + m)) :
+lemma fin_add_cases {n m : ℕ} (v : Fin (n + m)) :
     (∃ i : Fin n, v = Fin.castAdd m i) ∨ (∃ j : Fin m, v = Fin.natAdd n j) := by
   by_cases h : v.1 < n
   · exact Or.inl ⟨⟨v.1, h⟩, Fin.ext rfl⟩
@@ -501,7 +505,7 @@ lemma rootProd_attachSubtree {n m : ℕ} (T : RootedTree n) (S : RootedTree m) :
   have hc_ne : c ≠ T.root := (Finset.mem_filter.mp hc).2.1
   exact P_node_attachSubtree_left_ne T S hc_ne
 
-private lemma erase_attachSubtree_root {n m : ℕ} (T : RootedTree n) (S : RootedTree m) :
+lemma erase_attachSubtree_root {n m : ℕ} (T : RootedTree n) (S : RootedTree m) :
     (Finset.univ.erase (attachSubtree T S).root : Finset (Fin (n + m))) =
       ((Finset.univ.erase T.root).map (castAddEmb n m)) ∪
       (Finset.univ.map (natAddEmb n m)) := by
@@ -520,7 +524,7 @@ private lemma erase_attachSubtree_root {n m : ℕ} (T : RootedTree n) (S : Roote
       exact hi ((castAddEmb n m).injective heq)
     · exact (castAdd_ne_natAdd T.root j).symm
 
-private lemma disjoint_castAdd_natAdd {n m : ℕ} (T : RootedTree n) :
+lemma disjoint_castAdd_natAdd {n m : ℕ} (T : RootedTree n) :
     Disjoint ((Finset.univ.erase T.root).map (castAddEmb n m))
       (Finset.univ.map (natAddEmb n m)) := by
   rw [Finset.disjoint_left]
@@ -571,7 +575,7 @@ mutual
         omega)
 end
 
-private lemma mem_size_le_forest_size {u : RTree} {cs : List RTree} (hu : u ∈ cs) :
+lemma mem_size_le_forest_size {u : RTree} {cs : List RTree} (hu : u ∈ cs) :
     u.size ≤ RForest.size cs := by
   induction cs with
   | nil => cases hu
@@ -581,7 +585,7 @@ private lemma mem_size_le_forest_size {u : RTree} {cs : List RTree} (hu : u ∈ 
     · omega
     · have := ih hmem; omega
 
-private lemma attachForest_props (cs : List RTree)
+lemma attachForest_props (cs : List RTree)
     (ih : ∀ u ∈ cs,
       P_node (toRootedTree u) (toRootedTree u).root = P_tree u ∧
       D'_node (toRootedTree u) = D'_tree u) :
@@ -601,7 +605,7 @@ private lemma attachForest_props (cs : List RTree)
       rw [ht.2, hts.2]
       ring
 
-private lemma toRootedTree_props (t : RTree) :
+lemma toRootedTree_props (t : RTree) :
     P_node (toRootedTree t) (toRootedTree t).root = P_tree t ∧
     D'_node (toRootedTree t) = D'_tree t := by
   match t with
@@ -637,7 +641,7 @@ theorem D'_node_toRootedTree (t : RTree) :
 
 /-- Swap equivalence `Fin (m + n) ≃ Fin (n + m)` exchanging the left `Fin m` and right `Fin n`
 blocks. -/
-private def finAddComm (m n : ℕ) : Fin (m + n) ≃ Fin (n + m) where
+def finAddComm (m n : ℕ) : Fin (m + n) ≃ Fin (n + m) where
   toFun v :=
     if h : v.1 < m then Fin.natAdd n ⟨v.1, h⟩
     else Fin.castAdd m ⟨v.1 - m, by omega⟩
@@ -661,29 +665,29 @@ private def finAddComm (m n : ℕ) : Fin (m + n) ≃ Fin (n + m) where
       simp [h, hlt]
       omega
 
-private lemma finAddComm_castAdd {m n : ℕ} (j : Fin m) :
+lemma finAddComm_castAdd {m n : ℕ} (j : Fin m) :
     finAddComm m n (Fin.castAdd n j) = Fin.natAdd n j := by
   ext
   simp [finAddComm, j.2]
 
-private lemma finAddComm_natAdd {m n : ℕ} (i : Fin n) :
+lemma finAddComm_natAdd {m n : ℕ} (i : Fin n) :
     finAddComm m n (Fin.natAdd m i) = Fin.castAdd m i := by
   ext
   have hnot : ¬ (m + i.1 < m) := by omega
   simp [finAddComm, hnot]
 
-private lemma finAddComm_symm_castAdd {m n : ℕ} (i : Fin n) :
+lemma finAddComm_symm_castAdd {m n : ℕ} (i : Fin n) :
     (finAddComm m n).symm (Fin.castAdd m i) = Fin.natAdd m i := by
   ext
   simp [finAddComm, i.2]
 
-private lemma finAddComm_symm_natAdd {m n : ℕ} (j : Fin m) :
+lemma finAddComm_symm_natAdd {m n : ℕ} (j : Fin m) :
     (finAddComm m n).symm (Fin.natAdd n j) = Fin.castAdd n j := by
   ext
   have hnot : ¬ (n + j.1 < n) := by omega
   simp [finAddComm, hnot]
 
-private lemma sameUnrootedAdjacentRoots_attachSubtree {n m : ℕ}
+lemma sameUnrootedAdjacentRoots_attachSubtree {n m : ℕ}
     (T : RootedTree n) (S : RootedTree m) :
     SameUnrootedAdjacentRoots (attachSubtree T S)
       ((attachSubtree S T).reindex (finAddComm m n)) := by

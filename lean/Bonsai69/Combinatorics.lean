@@ -1,6 +1,10 @@
-import Bonsai69.Spec
-import Bonsai69.Poly
-import Bonsai69.TreeDef
+module
+
+public import Bonsai69.Spec
+public import Bonsai69.Poly
+public import Bonsai69.TreeDef
+
+@[expose] public section
 
 /-!
 # Combinatorial bridge for Conjecture 6.9

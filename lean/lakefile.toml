@@ -1,7 +1,7 @@
 name = "math_research"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Bonsai69"]
+defaultTargets = ["Challenge", "Solution", "Bonsai69"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,3 +14,11 @@ rev = "v4.34.1"
 
 [[lean_lib]]
 name = "Bonsai69"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

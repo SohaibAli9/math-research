@@ -1,9 +1,13 @@
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Sort
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Exact finite permutation counting for relative order around a pivot
