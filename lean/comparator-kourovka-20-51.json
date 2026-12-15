@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeKourovka2051",
+  "solution_module": "SolutionKourovka2051",
+  "theorem_names": [
+    "Kourovka2051.kourovka_20_51_large",
+    "Kourovka2051.kourovka_20_51_small"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

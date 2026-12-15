@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Kourovka Notebook Problem 20.51 (D. MacHale) for all odd t >= 30 * 9^(10^10) and all odd 3 < t < 10^5"
+  description: >-
+    A Lean 4 formalization of two affirmative partial answers to Kourovka Notebook
+    Problem 20.51 (posed by Desmond MacHale), which asks whether for every odd integer
+    t > 3 there exists a finite non-abelian group of odd order with exactly t conjugacy
+    classes. The first theorem covers every odd t >= 30 * 9^(10^10), the cutoff of
+    results/kourovka-20-52/CLASS_COUNTS.md. Its group is a semidirect product
+    ZMod s ⋊ P, where P is a class-two group of exponent three built from a matrix
+    pencil of linear forms over ZMod 3, and s = v^2 + v + 1 (an Eisenstein norm with
+    3 | v) is acted on by the cube root of unity v. The class number of P is a weighted
+    sum of powers of nine over the dual parameters, computed exactly in Lean via
+    chain-DAG pencils and a programmable grid of cross weights, and a mod-16 residue
+    argument plus a coprime linear combination hits every odd target. The second
+    theorem covers every odd 3 < t < 10^5 by Frobenius-type groups ZMod q ⋊ C_d with
+    q = 1 + d (t - d), using 50,000 certificates checked by `decide +kernel` (zero
+    native_decide). The conclusion of both theorems is the conclusion of the
+    formal-conjectures statement verbatim. The range 10^5 <= t < 30 * 9^(10^10) is
+    not formalized here.
+  authors:
+    - "Sohaib Ali"
+  license: "MIT"
+  responsible_maintainers:
+    - "Sohaib Ali"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20E45", "20D15", "20D60"]
+
+sources:
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory"
+    contributors:
+      - name: "E. I. Khukhro"
+        role: "editor"
+      - name: "V. D. Mazurov"
+        role: "editor"
+      - name: "Desmond MacHale"
+        role: "problem-proposer"
+    id: "arXiv:1401.0300v50"
+    type: paper
+    location: "Problem 20.51 (proposed by D. MacHale; edited by E. I. Khukhro and V. D. Mazurov)"
+    relationship: other
+    note: >-
+      Edited collection posing Problem 20.51 (proposed by Desmond MacHale). The Lean
+      theorems here prove the conclusion of Problem 20.51 for every odd
+      t >= 30 * 9^(10^10) and for every odd 3 < t < 10^5. The remaining range is
+      treated informally and computationally in results/kourovka-20-52/CLASS_THEOREM.md
+      of SohaibAli9/math-research and is not part of the Lean challenge targets here.
+    author_endorsement: "not-contacted"
+  - title: "Conjugacy classes in finite groups of odd order"
+    authors:
+      - "Stephen M. Buckley"
+      - "Desmond MacHale"
+    id: "https://archive.maths.nuim.ie/staff/sbuckley/Papers/bm_def.pdf"
+    type: paper
+    location: "Problems 5 and 7"
+    relationship: background
+    note: >-
+      Classical background on class numbers of odd-order groups, including the
+      sufficient prime-pair construction behind Frobenius groups of the form
+      ZMod q ⋊ C_d with q = 1 + d (t - d). It does not settle Kourovka Problem 20.51.
+    author_endorsement: "not-contacted"
+  - title: "Every odd conjugacy class count from 5 through 100,000,001 occurs in finite nonabelian groups of odd order: a computer-assisted proof"
+    authors:
+      - "T. Correia"
+    id: "https://aixiv.online/abs/2612.02283"
+    type: paper
+    location: "Main theorem and Theorem 2"
+    relationship: background
+    note: >-
+      Unrefereed computer-assisted preprint reporting every odd class count from 5
+      through 100,000,001, together with an obstruction for bounded complements. Its
+      finite range is larger than the kernel-checked range 3 < t < 10^5 here, which is
+      included as a lightweight machine-checked companion. It does not treat all large
+      odd t. Not independently rechecked here.
+    author_endorsement: "not-contacted"
+  - title: "A positive lower proportion of primes are conjugacy class counts of nonabelian, non-Frobenius groups of odd order less than 81 times the class count"
+    authors:
+      - "T. Correia"
+    id: "https://aixiv.online/abs/2612.02666"
+    type: paper
+    relationship: background
+    note: >-
+      Unrefereed preprint giving density results for prime class counts. It
+      distinguishes a positive lower proportion of prime targets from the universal
+      question and does not settle Kourovka Problem 20.51. Not independently rechecked
+      here.
+    author_endorsement: "not-contacted"
+  - title: "All sufficiently large odd class numbers, and odd class numbers via Frobenius groups"
+    type: original-proof
+    relationship: other
+    note: >-
+      Informal proofs in results/kourovka-20-52/CLASS_COUNTS.md (eventual construction
+      with cutoff t >= 30 * 9^(10^10)), LARGE.md (uniform construction with an
+      Eisenstein-norm cyclic factor and two integer weights) and PRIMES.md (Frobenius
+      targets q = 1 + d (t - d)) of SohaibAli9/math-research. LARGE.md and PRIMES.md
+      were independently audited in results/kourovka-20-52/OPUS_AUDIT_20_51.md;
+      CLASS_COUNTS.md is outside that audit's scope. The Lean proof of the large theorem
+      is a simplified variant: it keeps the CLASS_COUNTS.md cutoff and the LARGE.md
+      group shape ZMod s ⋊ P, but replaces the Hankel and selector matrices by
+      chain-DAG pencils with a binary grid of programmable cross weights, and uses
+      crude explicit size bounds. The small theorem replaces the prime-pair search by
+      kernel-checked certificates that need neither d nor q to be prime.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Partial resolution of Kourovka Notebook Problem 20.51 in Lean 4: the
+    affirmative answer for every odd t >= 30 * 9^(10^10)
+    (`Kourovka2051.kourovka_20_51_large`) and for every odd t with 3 < t < 10^5
+    (`Kourovka2051.kourovka_20_51_small`). The range 10^5 <= t < 30 * 9^(10^10) is not
+    formalized, so the full problem is not settled in Lean. Zero sorry, zero
+    native_decide, zero bv_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Kourovka2051.kourovka_20_51_large"
+      file: "SolutionKourovka2051.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-kourovka-20-51.json"
+    - declaration: "Kourovka2051.kourovka_20_51_small"
+      file: "SolutionKourovka2051.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-kourovka-20-51.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "T3 Code"
+      tool_setup: >-
+        Informal proofs (CLASS_COUNTS.md, LARGE.md, PRIMES.md) by GPT-6.3 Astra;
+        independent informal and computational audit of LARGE.md and PRIMES.md
+        (OPUS_AUDIT_20_51.md) by Claude Opus 5.5; complete Lean 4 formalization (2,866 lines across 19 Lean files) on
+        leanprover/lean4:v4.36.0 with Mathlib v4.36.0 written and verified by Claude
+        Opus 5.5 agents. Frobenius certificates for t < 10^5 were generated by a Python
+        search and are re-verified in the Lean kernel by `decide +kernel`.
+      cost:
+        wall_time: "approximately 5 to 6 hours of agent formalization on 2026-12-15"
+        spend_usd: "not tracked"
+        hardware: "8 vCPU Linux VPS"
+  spend_usd: "not tracked"
+  notes: >-
+    AI models wrote the informal proofs, audited them, and wrote the complete Lean 4
+    formalization. Sohaib Ali directed the research, reviewed the results, and
+    authorized publication.
+
+fidelity:
+  divergences: >-
+    Restricted range only. The conclusion of both theorems,
+    `∃ (G : Type) (_ : Group G), Finite G ∧ (∃ a b : G, a * b ≠ b * a) ∧ Odd (Nat.card G) ∧ Nat.card (ConjClasses G) = t`,
+    is verbatim the conclusion of `Kourovka.«20.51».kourovka_20_51` in
+    google-deepmind/formal-conjectures (`FormalConjectures/Kourovka/20_51.lean`). The
+    hypothesis `t > 3` is strengthened to `t ≥ 30 * 9 ^ 10 ^ 10` (that is,
+    30 * 9^(10^10)) in `kourovka_20_51_large` and to `t > 3 ∧ t < 10 ^ 5` in
+    `kourovka_20_51_small`.
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human mathematician has reviewed this formalization yet. The informal
+    LARGE.md and PRIMES.md arguments passed an independent fresh-context audit in
+    results/kourovka-20-52/OPUS_AUDIT_20_51.md, and both Lean 4 theorems are completely
+    machine-checked against the standard axioms only with zero native_decide.
+
+alignment:
+  namespace: "Kourovka2051"
+  statements:
+    - source: "Kourovka Notebook Problem 20.51 (D. MacHale), arXiv:1401.0300v50"
+      lean: "Kourovka2051.kourovka_20_51_large"
+      module: "ChallengeKourovka2051"
+      status: "affirmative answer for every odd t >= 30 * 9^(10^10)"
+      note: >-
+        Conclusion verbatim from `FormalConjectures/Kourovka/20_51.lean`, with the
+        hypothesis `t > 3` strengthened to `t ≥ 30 * 9 ^ 10 ^ 10`.
+    - source: "Kourovka Notebook Problem 20.51 (D. MacHale), arXiv:1401.0300v50"
+      lean: "Kourovka2051.kourovka_20_51_small"
+      module: "ChallengeKourovka2051"
+      status: "affirmative answer for every odd t with 3 < t < 10^5"
+      note: >-
+        Conclusion verbatim from `FormalConjectures/Kourovka/20_51.lean`, with the
+        added hypothesis `t < 10 ^ 5`.
+
+acknowledgements: "Mathlib4 contributors and the Lean 4 team."

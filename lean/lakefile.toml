@@ -68,3 +68,14 @@ roots = ["ChallengeSemiClifford4Q"]
 [[lean_lib]]
 name = "SolutionSemiClifford4Q"
 roots = ["SolutionSemiClifford4Q"]
+
+[[lean_lib]]
+name = "Kourovka2051"
+
+[[lean_lib]]
+name = "ChallengeKourovka2051"
+roots = ["ChallengeKourovka2051"]
+
+[[lean_lib]]
+name = "SolutionKourovka2051"
+roots = ["SolutionKourovka2051"]
