@@ -1,0 +1,226 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Verified components of the F(2,2) case of Wang and Zhang's four-qubit generalized semi-Clifford conjecture"
+  description: >-
+    A Lean 4 formalization of the self-contained components of Theorem E
+    (F(2,2) intersected with C(4) is contained in GSC(4), at every level and every
+    conductor), an original result toward Conjecture 2 of Wang and Zhang
+    (arXiv:2610.06402), which asks whether C_k(4) is contained in GSC(4) for every k.
+    The n-qubit Pauli group, the Clifford hierarchy C_k(n), Pauli algebras, generalized
+    semi-Clifford gates and the families F(n_c, n - n_c) are defined from scratch over
+    complex matrices indexed by computational basis states. Formalized: Theorem B
+    (F(n_c, n - n_c) and GSC are closed under taking corrections, for every n), the
+    one-qubit phase criterion diag(1, lambda) in C_k(1) iff lambda^(2^k) = 1 used in
+    Lemma M(c), Lemma P (the exact GSC pair sets of rot(P_p, a) P_w rot(P_q, b)^dagger,
+    for every number of qubits, in all five cases), and pattern realizability (every
+    angle pattern of at most three non-Gaussian 2-power roots of unity at any level
+    already occurs among the 32nd roots of unity, that is, at level 6). Theorem E itself
+    is not formalized; see status.scope.
+  authors:
+    - "Sohaib Ali"
+  license: "MIT"
+  responsible_maintainers:
+    - "Sohaib Ali"
+
+classification:
+  arxiv: ["quant-ph", "math.GR"]
+  msc2020: ["81P68", "20B25"]
+
+sources:
+  - title: "When is the Clifford hierarchy generalized semi-Clifford?"
+    authors:
+      - "Rongbiao Thomas Wang"
+      - "Bobby Zixuan Zhang"
+    id: "arXiv:2610.06402"
+    type: paper
+    location: "Conjecture 2; definitions in Sections 1 and 2 and Appendix A (Table 1); Lemmas lagrangian and control-form"
+    relationship: other
+    note: >-
+      Poses Conjecture 2 (C_k(4) contained in GSC(4) for every k) and proves the inclusions
+      used as inputs by Theorem E (level-four-gsc, two-group-chamber, tool-blocks,
+      tool-unique, C(3) contained in GSC(3)). The Lean definitions follow the paper; GSC is
+      defined through Lagrangian pairs (paper Lemma lagrangian) and F(n_c, n - n_c) through
+      n_c-dimensional isotropic pairs (paper Lemma control-form). Neither equivalence is
+      formalized here.
+    author_endorsement: "not-contacted"
+  - title: "Diagonal gates in the Clifford hierarchy"
+    authors:
+      - "Shawn X. Cui"
+      - "Daniel Gottesman"
+      - "Anirudh Krishna"
+    id: "https://doi.org/10.1103/PhysRevA.95.012329"
+    type: paper
+    location: "Phys. Rev. A 95, 012329 (2017); one-qubit phase gates"
+    relationship: background
+    note: >-
+      Background for `SemiClifford4Q.diagPhase_mem_hierarchy_iff`, which is proved here
+      from the definitions without using the paper.
+    author_endorsement: "not-contacted"
+  - title: "Theorem E and supporting lemmas (quantum-semiclifford-4q sprint report)"
+    type: original-proof
+    relationship: other
+    note: >-
+      Informal proofs in REPORT.md, Sections 3.2 (Theorem B) and 3.5 (Lemma M, Lemma P,
+      pattern realizability, Theorem E), in results/quantum-semiclifford-4q/REPORT.md of SohaibAli9/math-research.
+      Lemma P is stated there for two qubits; the Lean version holds for every n.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Components only. Theorem E itself is NOT formalized: its proof also uses results of
+    Wang and Zhang (level-four-gsc, two-group-chamber, tool-blocks, tool-unique,
+    C(3) contained in GSC(3), control-form, fib-sharp-small) and exact finite computations
+    (262,968 stage-1 skeletons; 29,445,792 configurations at mu_16 and 232,251,936 at mu_32,
+    all refuted), none of which is formalized. The formalized targets are Theorem B
+    (`SemiClifford4Q.corrections_preserve_algebra`,
+    `SemiClifford4Q.correction_mem_controlFamily`, `SemiClifford4Q.correction_isGSC`), the
+    phase criterion (`SemiClifford4Q.diagPhase_mem_hierarchy_iff`), Lemma P for every n
+    (`SemiClifford4Q.lemmaP_angle_free`, `SemiClifford4Q.lemmaP_anticomm`,
+    `SemiClifford4Q.lemmaP_same_label_mu2`, `SemiClifford4Q.lemmaP_same_label_mu4`,
+    `SemiClifford4Q.lemmaP_same_label_generic`) and pattern realizability
+    (`SemiClifford4Q.pattern_realizability`). Lemma P and pattern realizability are the two
+    steps that reduce every level k >= 6 to the single exact computation over mu_32.
+    Theorems A, C and D and Corollary E1 of the report are not formalized; they rest on
+    the same Wang and Zhang inputs. Zero sorry outside the challenge targets, zero
+    native_decide, zero bv_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SemiClifford4Q.corrections_preserve_algebra"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.correction_mem_controlFamily"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.correction_isGSC"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.diagPhase_mem_hierarchy_iff"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.lemmaP_angle_free"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.lemmaP_anticomm"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.lemmaP_same_label_mu2"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.lemmaP_same_label_mu4"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.lemmaP_same_label_generic"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+    - declaration: "SemiClifford4Q.pattern_realizability"
+      file: "SolutionSemiClifford4Q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-semiclifford-4q.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "T3 Code"
+      tool_setup: >-
+        The informal results (REPORT.md) come from an earlier AI-assisted research sprint
+        directed by Sohaib Ali. In this session Claude Opus 5.5 audited the Theorem E chain,
+        wrote the complete Lean 4 formalization (2,321 lines across 14 files) on
+        leanprover/lean4:v4.36.0 with Mathlib v4.36.0, generated the challenge from a single
+        statement source, and ran the static, axiom and comparator-emulation checks in gen/.
+      cost:
+        wall_time: "one agent session, 2026-12-14 to 2026-12-15"
+        spend_usd: "not tracked"
+        hardware: "8 vCPU Linux VPS"
+  spend_usd: "not tracked"
+  notes: >-
+    AI models produced the informal results, audited them, and wrote and verified the Lean 4
+    formalization. Sohaib Ali directed the research. Sohaib Ali directed the research, reviewed the results, and
+    authorized publication.
+
+fidelity:
+  divergences: >-
+    Modeling choices, none of which changes the mathematics: operators are complex matrices
+    indexed by `Fin n -> Bool`; Pauli labels are stored qubit by qubit and
+    P_v = i^(x.z) X^x Z^z is the Hermitian representative; C_1(n) is the Pauli group with
+    phases in mu_4; GSC(n) is defined by Lagrangian pairs U A_L U^dagger = A_M (Wang and
+    Zhang, Lemma lagrangian) and F(n_c, n - n_c) as hierarchy gates with an n_c-dimensional
+    isotropic pair (Wang and Zhang, Lemma control-form), so F(2,2) on four qubits is
+    `SemiClifford4Q.controlFamily 4 2`. Lemma P is stated with the Hermitian Pauli P_w in the
+    middle, since unit scalars do not change pair sets, and it holds for every number of
+    qubits. Non-Gaussian angles are unit complex numbers a with a^4 != 1. Pattern
+    realizability is stated for three angles (shorter tuples by repetition) and preserves
+    the bits for all ordered pairs, including i = j, which is finer than the report's
+    i < j convention.
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No human mathematician has reviewed this formalization yet. The Lean proofs are fully
+    machine-checked against the standard axioms. The challenge and solution statements are
+    byte-identical in source and elaborate identically (pp.all) in both environments
+    (gen/compare_elaborated.py). See results/quantum-semiclifford-4q/AUDIT.md for the same-model audit of the informal Theorem E chain; no independent cross-provider or human reviewer has checked this package yet.
+
+alignment:
+  namespace: "SemiClifford4Q"
+  statements:
+    - source: "REPORT.md, Section 3.2, Theorem B"
+      lean: "SemiClifford4Q.correction_mem_controlFamily"
+      module: "ChallengeSemiClifford4Q"
+      status: "full"
+      note: >-
+        Also `SemiClifford4Q.correction_isGSC` (GSC version) and
+        `SemiClifford4Q.corrections_preserve_algebra` (the algebra-level core).
+    - source: "REPORT.md, Section 3.5, Lemma M(c) input (phase gates in C_k(1))"
+      lean: "SemiClifford4Q.diagPhase_mem_hierarchy_iff"
+      module: "ChallengeSemiClifford4Q"
+      status: "full"
+      note: >-
+        The one-qubit criterion only; the block decomposition step of Lemma M(c) is not
+        formalized.
+    - source: "REPORT.md, Section 3.5, Lemma P"
+      lean: "SemiClifford4Q.lemmaP_angle_free"
+      module: "ChallengeSemiClifford4Q"
+      status: "full, generalized from two qubits to every n"
+      note: >-
+        With `SemiClifford4Q.lemmaP_anticomm`, `SemiClifford4Q.lemmaP_same_label_mu2`,
+        `SemiClifford4Q.lemmaP_same_label_mu4` and `SemiClifford4Q.lemmaP_same_label_generic`.
+    - source: "REPORT.md, Section 3.5, pattern realizability"
+      lean: "SemiClifford4Q.pattern_realizability"
+      module: "ChallengeSemiClifford4Q"
+      status: "full"
+      note: >-
+        Stronger than stated in the report: it also preserves the diagonal (i = i) bits.
+    - source: "REPORT.md, Section 3.5, Theorem E"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: >-
+        Depends on unformalized Wang and Zhang results and on exact finite computations.
+
+acknowledgements: "Mathlib4 contributors and the Lean 4 team."

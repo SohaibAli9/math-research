@@ -1,0 +1,188 @@
+{
+ "f22_stage1_skeletons": 262968,
+ "f22_level5_matrix": {
+  "level": 5,
+  "N": 16,
+  "angles": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   13,
+   14,
+   15
+  ],
+  "configurations": 29445792,
+  "n_survivors": 0
+ },
+ "f22_symbolic_N16": {
+  "N": 16,
+  "reduced": false,
+  "angles": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   13,
+   14,
+   15
+  ],
+  "configurations": 29445792,
+  "survivors": 0,
+  "seconds": 60.3
+ },
+ "f22_symbolic_N32_reduced": {
+  "N": 32,
+  "reduced": true,
+  "angles": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "configurations": 42166544,
+  "survivors": 0,
+  "seconds": 89.3
+ },
+ "f22_symbolic_N32": {
+  "N": 32,
+  "reduced": false,
+  "angles": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "configurations": 232251936,
+  "survivors": 0,
+  "seconds": 343.9
+ },
+ "lemmaP_compare_mu16": {
+  "entries": 132710400,
+  "differ": 0
+ },
+ "random_searches": {
+  "search_f13_0": {
+   "family": "f13",
+   "count": 6,
+   "seed": 0,
+   "stats": {
+    "nonGSC|level=>7": 6
+   },
+   "non_gsc_hierarchy_gates": 0,
+   "seconds": 8.3
+  },
+  "search_f13_1": {
+   "family": "f13",
+   "count": 40,
+   "seed": 1,
+   "stats": {
+    "GSC|level=>7": 1,
+    "nonGSC|level=>7": 38,
+    "nonGSC|level=undecided(int64 guard)": 1
+   },
+   "non_gsc_hierarchy_gates": 0,
+   "seconds": 35.2
+  },
+  "search_f22mix_0": {
+   "family": "f22mix",
+   "count": 4,
+   "seed": 0,
+   "stats": {
+    "nonGSC|level=>7": 4
+   },
+   "non_gsc_hierarchy_gates": 0,
+   "seconds": 10.1
+  },
+  "search_f22mix_1": {
+   "family": "f22mix",
+   "count": 40,
+   "seed": 1,
+   "stats": {
+    "GSC|level=7": 2,
+    "nonGSC|level=>7": 38
+   },
+   "non_gsc_hierarchy_gates": 0,
+   "seconds": 55.8
+  },
+  "search_f31tof_0": {
+   "family": "f31tof",
+   "count": 6,
+   "seed": 0,
+   "stats": {
+    "nonGSC|level=>7": 6
+   },
+   "non_gsc_hierarchy_gates": 0,
+   "seconds": 12.2
+  },
+  "search_f31tof_1": {
+   "family": "f31tof",
+   "count": 40,
+   "seed": 1,
+   "stats": {
+    "nonGSC|level=>7": 40
+   },
+   "non_gsc_hierarchy_gates": 0,
+   "seconds": 63.3
+  },
+  "search_twolayer_1": {
+   "family": "twolayer",
+   "count": 40,
+   "seed": 1,
+   "stats": {
+    "GSC|level=4": 5,
+    "GSC|level=5": 1,
+    "GSC|level=6": 1,
+    "nonGSC|level=>7": 30,
+    "nonGSC|level=undecided(int64 guard)": 3
+   },
+   "non_gsc_hierarchy_gates": 0,
+   "seconds": 23.0
+  }
+ },
+ "counterexample_files": []
+}
