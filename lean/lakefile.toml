@@ -22,3 +22,14 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Kourovka2052"
+
+[[lean_lib]]
+name = "ChallengeKourovka2052"
+roots = ["ChallengeKourovka2052"]
+
+[[lean_lib]]
+name = "SolutionKourovka2052"
+roots = ["SolutionKourovka2052"]

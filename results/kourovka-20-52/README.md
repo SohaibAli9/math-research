@@ -1,8 +1,8 @@
 # MacHale's Kourovka problems 20.52 and 20.51
 
-[Typeset proof packet](Kourovka.pdf) · [Verification record](AUDIT.md) · [Opus 5.5 20.52 audit](OPUS_AUDIT_20_52.md) · [Opus 5.5 20.51 audit](OPUS_AUDIT_20_51.md) · [Run output](verification/receipts.txt) · [Prior-art check](SCREENING.md)
+[Typeset proof packet](Kourovka.pdf) · [Lean 4 formalization (20.52)](FORMALIZATION.md) · [Verification record](AUDIT.md) · [Opus 5.5 20.52 audit](OPUS_AUDIT_20_52.md) · [Opus 5.5 20.51 audit](OPUS_AUDIT_20_51.md) · [Run output](verification/receipts.txt) · [Prior-art check](SCREENING.md)
 
-**Two computer-assisted answers, cross-provider audited.** Both arguments were produced by `gpt-6.3-astra` and passed independent fresh-context audits by Claude Opus 5.5 (`PASS WITH MINOR NOTES`, zero mathematical or computational defects; see [OPUS_AUDIT_20_52.md](OPUS_AUDIT_20_52.md) and [OPUS_AUDIT_20_51.md](OPUS_AUDIT_20_51.md)). Neither has external human refereeing or Lean formalization yet. The checks, limitations and reproduction instructions are recorded below and in AUDIT.md.
+**Two computer-assisted answers, cross-provider audited (20.52 Lean 4 verified).** Both arguments were produced by `gpt-6.3-astra` and passed independent fresh-context audits by Claude Opus 5.5 (`PASS WITH MINOR NOTES`, zero mathematical or computational defects; see [OPUS_AUDIT_20_52.md](OPUS_AUDIT_20_52.md) and [OPUS_AUDIT_20_51.md](OPUS_AUDIT_20_51.md)). The disproof of Problem 20.52 is formally verified in Lean 4 (`leanprover/lean4:v4.36.0`, 21,982 lines across 13 modules, zero `sorry`, zero `native_decide`, Feit-Thompson-free, standard axioms only; see [FORMALIZATION.md](FORMALIZATION.md)). Problem 20.51 is not yet Lean-formalized, and neither result has external human refereeing yet. The checks, limitations and reproduction instructions are recorded below and in AUDIT.md.
 
 ## 20.52 has a negative answer
 

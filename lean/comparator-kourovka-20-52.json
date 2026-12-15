@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ChallengeKourovka2052",
+  "solution_module": "SolutionKourovka2052",
+  "theorem_names": [
+    "Kourovka2052.kourovka_20_52_false",
+    "Kourovka2052.no_odd_group_diff_262144"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
