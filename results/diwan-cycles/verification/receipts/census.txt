@@ -1,0 +1,18 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+search sha256 c62ce1750d3091f3e8a46a021cbca6cd41d3ff0fe73b3e061ab95ec37722038a
+independent sha256 90b56e133ecf9a145169dfe958b1e932423af065bbc1cb150a191a2fbccb6d14
+PASS k=3 n=8 classes=17 labelled=117075 independently UNSAT
+PASS k=4 n=6 classes=1 labelled=1 independently UNSAT
+PASS k=4 n=7 classes=1 labelled=105 independently UNSAT
+PASS k=4 n=8 classes=7 labelled=9187 independently UNSAT
+PASS k=4 n=9 classes=32 labelled=3132255 independently UNSAT
+PASS k=4 n=10 classes=483 labelled=835740531 independently UNSAT
+PASS k=5 n=7 classes=1 labelled=1 independently UNSAT
+PASS k=5 n=8 classes=1 labelled=105 independently UNSAT
+PASS k=5 n=9 classes=9 labelled=78319 independently UNSAT
+PASS k=5 n=10 classes=71 labelled=64971795 independently UNSAT
+PASS k=6 n=8 classes=1 labelled=1 independently UNSAT
+PASS k=6 n=9 classes=1 labelled=945 independently UNSAT
+PASS k=6 n=10 classes=12 labelled=744859 independently UNSAT
+PASS both solvers on 637 edge-minimal graphs

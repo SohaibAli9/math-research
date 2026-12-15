@@ -1,0 +1,23 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+PASS parser, empty graph, backtrack exclusion, signed odd-vertex triangle
+PASS 84 random graphs, seed 240701198, permutations = DFS = subset DP
+PASS k=2 K3 delta=2 cycles=1 zero=0 inadmissible
+PASS k=3 K4 delta=3 cycles=7 zero=0 inadmissible
+PASS k=4 K5 delta=4 cycles=37 zero=0 inadmissible
+PASS k=5 K6 delta=5 cycles=197 zero=0 inadmissible
+PASS k=6 K7 delta=6 cycles=1172 zero=0 inadmissible
+PASS k=7 K8 delta=7 cycles=8018 zero=0 inadmissible
+PASS k=8 K9 delta=8 cycles=62814 zero=0 inadmissible
+PASS k=9 K10 delta=9 cycles=556014 zero=0 inadmissible
+PASS 12 joins with path/star of order 5, delta=k, zero=0
+PASS 6 threshold cliques, delta=k+1, integer witness weight k
+PASS all-zero K4,4 cycles=204 zero=204
+PASS all-zero K5,5 cycles=3940 zero=3940
+linkages sha256 902b5e8bd0db299b8fe573a7f42f9b92925b860ae2417edc4eba725cca2b0128
+network sha256 441f87cbab02f650bc6a1e57cdfd992ffc3ae4a654ab702605b73be8cedb6998
+linkages PASS k=3 states=234 stars=4454 hitsets=1688 resets=220 signatures=0 cache_hits=0 max_depth=3 max_width=5
+network PASS k=3 states=234 stars=4454 hitsets=1688 resets=220 signatures=0 cache_hits=0 max_depth=3 max_width=5
+linkages PASS k=4 states=16052113 stars=1675191923 hitsets=727589251 resets=49052 signatures=49052 cache_hits=167920 max_depth=19 max_width=8
+network PASS k=4 states=16052113 stars=1675191923 hitsets=727589251 resets=49052 signatures=49052 cache_hits=167920 max_depth=19 max_width=8
+PASS a forced early stop is rejected

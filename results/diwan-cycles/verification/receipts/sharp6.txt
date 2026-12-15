@@ -1,0 +1,22 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+six sha256 16af7f1c289b2d788b57ec0b467f05cd63a2f45ab5c2e97035edcb7e8507b37c
+check6 sha256 20df4d5580a32bbc2c6739102a8b592f135abdd9edef08defdeeff47c362d5c6
+PASS rank 4 covers 15 six-residue subsets
+PASS rank 3 covers 20 six-residue subsets
+PASS an uncovered all-hit star is rejected
+PASS k=6 mode=4 subgroup=0 accepted_triples=0 rejected_projections=22 enlarged=0 dominated=2538 quartets=0 states=71860 stars=116328 triads=63141 resets=862 height=5 width=5 records=1535
+mode-4.tbl sha256 bc67f8c4337b68da9a1d946e84d005fee1c7827773f0bdfca9a3fba525426006
+PASS mode=4 subgroup=0 four_rows=1535 triple_rows=0 visits=72189 stars=110752 resets=862 projections=10440 triple_finishes=0 quartet_finishes=172 max_depth=0 max_width=4 max_vertices=4
+PASS k=6 mode=3 subgroup=0 accepted_triples=25252 rejected_projections=307 enlarged=493 dominated=4030 quartets=2704 states=3618913 stars=19756877 triads=2710810 resets=864 height=89 width=9 records=2564
+mode-3.tbl sha256 eb8c976a8cd4761a3f57efa3b5b7acaf496bac38c779ed1002b727f8ec931ef2
+PASS mode=3 subgroup=0 four_rows=2564 triple_rows=25252 visits=1255055 stars=4517490 resets=864 projections=16077 triple_finishes=267672 quartet_finishes=11111 max_depth=3 max_width=7 max_vertices=8
+PASS k=6 mode=2 subgroup=0 accepted_triples=164578 rejected_projections=9228 enlarged=23698 dominated=8760046 quartets=68852 states=90528115 stars=379420435 triads=36423152 resets=19937 height=89 width=9 records=634284
+mode-2.tbl sha256 e11112c4f0c40b349eb04edb48417bbb6d3550956fe0073374b7d758a650f440
+PASS mode=2 subgroup=0 four_rows=634284 triple_rows=164578 visits=59693123 stars=180772288 resets=19937 projections=29608521 triple_finishes=17592807 quartet_finishes=157937 max_depth=5 max_width=8 max_vertices=11
+PASS k=6 mode=0 subgroup=0 accepted_triples=5517 rejected_projections=98 enlarged=23 dominated=93 quartets=1141 states=1015550 stars=2859008 triads=723055 resets=214 height=6 width=7 records=694
+mode-0.tbl sha256 c723a438a3139612d61e9269aeabf50a3bdf1a176d32e9a5c8ae532352bc8eef
+PASS mode=0 subgroup=0 four_rows=694 triple_rows=5517 visits=680219 stars=696913 resets=214 projections=4272 triple_finishes=168460 quartet_finishes=5317 max_depth=3 max_width=7 max_vertices=7
+PASS k=6 mode=2 subgroup=1 accepted_triples=164433 rejected_projections=9228 enlarged=23698 dominated=8755755 quartets=68852 states=90442627 stars=378979802 triads=36373449 resets=19884 height=89 width=9 records=633434
+mode-2-subgroup.tbl sha256 214f8c971af6ab5e60164e992839b022d92c880eb3fbb1c8f5f3c529b8b04888
+PASS mode=2 subgroup=1 four_rows=633434 triple_rows=164433 visits=59631091 stars=180476941 resets=19884 projections=29602699 triple_finishes=17568069 quartet_finishes=157872 max_depth=5 max_width=8 max_vertices=11

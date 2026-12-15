@@ -1,0 +1,11 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+abelian.hpp sha256 8cdcf97b72ad20ebc996a9b84d339df875cd907130bf866b12b589b43ae7155a
+uniform sha256 49f9a4e6fbf9056e2d587cc74f453365a1c9bec13a8d32f90c3e24a63264a98a
+PASS universal rank proof states=808 stars=6340 refinements=149404 networks=32713 max_depth=4 max_width=6 max_order=10 max_dimension=11
+terminal caps 222=1 2233=768 3333=6 33333=6 33444=9 4444=3 44444=9 444444=6
+PASS universal rank proof {'states': 796, 'depth': 4, 'width': 6, 'order': 10, 'stars': 6256, 'refinements': 184278, 'label_splits': 45356, 'graphs': 31472, 'distinct': 67191, 'resets': 756}
+terminal caps {'222': 1, '2233': 756, '3333': 6, '33333': 6, '33444': 9, '4444': 3, '44444': 9, '444444': 6}
+symbolic state counts 808 796
+unweighted shapes 279 different partition counts 3
+PASS identical signed relation-lattice counts for every model shape

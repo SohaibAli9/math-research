@@ -1,0 +1,6 @@
+[project]
+name = "cubic-homogeneous"
+version = "0.1.0"
+description = "Exact finite checks for cubic homogeneous vertex colourings"
+requires-python = "==3.13.*"
+dependencies = []

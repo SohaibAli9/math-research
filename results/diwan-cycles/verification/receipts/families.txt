@@ -1,0 +1,31 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+search sha256 c62ce1750d3091f3e8a46a021cbca6cd41d3ff0fe73b3e061ab95ec37722038a
+independent sha256 90b56e133ecf9a145169dfe958b1e932423af065bbc1cb150a191a2fbccb6d14
+PASS 3 K4 SAT nodes 7
+PASS 3 K5 UNSAT nodes 26
+PASS 3 K4,4 UNSAT nodes 72
+PASS 4 K5 SAT nodes 11
+PASS 4 K6 UNSAT nodes 168
+PASS 4 K5,5 UNSAT nodes 682
+PASS 5 K6 SAT nodes 16
+PASS 5 K7 UNSAT nodes 729
+PASS 5 K6,6 UNSAT nodes 3599
+PASS 6 K7 SAT nodes 22
+PASS 6 K8 UNSAT nodes 8410
+PASS 6 K7,7 UNSAT nodes 57341
+PASS 7 K8 SAT nodes 29
+PASS 7 K9 UNSAT nodes 30735
+PASS 7 K8,8 UNSAT nodes 179189
+PASS 8 K9 SAT nodes 37
+PASS 8 K10 UNSAT nodes 300595
+PASS 8 K9,9 UNSAT nodes 1874700
+PASS 9 K10 SAT nodes 46
+PASS 9 K11 UNSAT nodes 1812092
+PASS 9 K10,10 UNSAT nodes 8474757
+PASS 10 K12 UNSAT nodes 20449511
+PASS 11 K13 UNSAT nodes 135362865
+PASS 19 circulant step sets k= 4
+PASS 20 circulant step sets k= 5
+PASS 1 5-regular bipartite inputs n= 12
+PASS 4 5-regular bipartite inputs n= 14

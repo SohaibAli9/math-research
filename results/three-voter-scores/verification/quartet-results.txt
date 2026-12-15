@@ -1,0 +1,10 @@
+PASS 85 removable packets, 89 and 89 packet-free multisets
+PASS plain states=59928 {'calls': 4584038, 'decoded': 4581695, 'tails': 1, 'requests': 1381100, 'undo': 650}
+PASS 000 states=120 {'calls': 4718, 'decoded': 4718, 'tails': 1, 'requests': 4717}
+PASS 001 states=2353 {'calls': 189696, 'decoded': 189696, 'tails': 5, 'requests': 58415}
+PASS 010 states=1031 {'calls': 27189, 'decoded': 27189, 'tails': 7, 'requests': 27182}
+PASS 011 states=20218 {'calls': 1533140, 'decoded': 1533080, 'tails': 3, 'requests': 467878, 'undo': 30}
+PASS 100 states=348 {'calls': 9799, 'decoded': 9799, 'tails': 9, 'requests': 9790}
+PASS 101 states=6518 {'calls': 492632, 'decoded': 492632, 'tails': 6, 'requests': 151278}
+PASS 110 states=2857 {'calls': 135441, 'decoded': 135405, 'tails': 22, 'requests': 135322, 'undo': 11}
+PASS 111 states=59928 {'calls': 9083136, 'decoded': 9082658, 'tails': 2, 'requests': 2762200, 'undo': 180}

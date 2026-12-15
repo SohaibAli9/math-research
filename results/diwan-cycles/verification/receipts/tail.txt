@@ -1,0 +1,16 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+tail sha256 914c40a41582d878a7c461d8a65982a790c4b8cf99347bc19b70ed00c19a8e4a
+five sha256 46e3d5a1a776f963cd9ef36e57c283c8a9e3881947d0cf6bcda8205091af234f
+PASS order=integer states=2963 stars=268238 candidates=199982 resets=4220 triads=48106 depth=6 width=7 graph_order=13
+PASS order=3 states=2549 stars=210936 candidates=178158 resets=4154 triads=42100 depth=5 width=7 graph_order=13
+PASS order=4 states=2963 stars=268238 candidates=199982 resets=4220 triads=48106 depth=6 width=7 graph_order=13
+PASS order=5 states=2963 stars=268238 candidates=199982 resets=4220 triads=48106 depth=6 width=7 graph_order=13
+PASS order=6 states=2963 stars=268238 candidates=199982 resets=4220 triads=48106 depth=6 width=7 graph_order=13
+PASS order=7 states=2963 stars=268238 candidates=199982 resets=4220 triads=48106 depth=6 width=7 graph_order=13
+PASS order=8 states=2963 stars=268238 candidates=199982 resets=4220 triads=48106 depth=6 width=7 graph_order=13
+PASS order=9 states=2963 stars=268238 candidates=199982 resets=4220 triads=48106 depth=6 width=7 graph_order=13
+PASS order=10 states=2963 stars=268238 candidates=199982 resets=4220 triads=48106 depth=6 width=7 graph_order=13
+PASS all orders >= 3, largest absolute integer coefficient=5, individual checks through order 10
+PASS k=5 degree=7 states=17380 hitsets=134440 stars=2157784 triads=7284 resets=40984 max_depth=5 max_width=6
+PASS k=5 degree=7 {'states': 17380, 'depth': 5, 'width': 6, 'hitsets': 134440, 'stars': 2157784, 'resets': 40984, 'triads': 7284}

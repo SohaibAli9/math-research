@@ -1,0 +1,4 @@
+g++ (Debian 14.2.0-19) 14.2.0
+8cdcf97b72ad20ebc996a9b84d339df875cd907130bf866b12b589b43ae7155a  verification/abelian.hpp
+64cf865c5254ecbbed598e36dd386ca7ef36e16d59cb6eb487afb2a801d89028  verification/tail_symbolic.cpp
+PASS symbolic tail states=81062 stars=141891 refinements=7864704 networks=1304910 triads=77018 resets=4870 max_depth=7 width=8 order=14 max_dimension=14

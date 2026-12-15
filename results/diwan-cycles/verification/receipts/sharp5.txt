@@ -1,0 +1,9 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+sharp5_graph sha256 18249c22873c3f854ae9927282e2f74ce3d03779797514c263991e501c85cb9b
+sharp5_linkages sha256 c6016c54560231e76630af26694aef82b8f8b4f5937e368d7e66de9dfda8a8d0
+PASS aligned triple states=152113 stars=1098376 hitsets=260866 resets=11116 aligned=0 triads=143460 cached=0 reused=0 rejected=0 enlarged=0 probes=0 proven=0 depth=6 width=7
+PASS k=5 degree=6 states=3339308 stars=50060234 hitsets=20651829 resets=4358 aligned=82737 triads=2440453 cached=17404 reused=51706 rejected=28 enlarged=10 probes=20452 proven=8486 depth=10 width=10
+PASS aligned triple states=152113 stars=1098376 hitsets=260866 resets=11116 aligned=0 triads=143460 cached=0 reused=0 rejected=0 enlarged=0 probes=0 proven=0 depth=6 width=7
+PASS k=5 degree=6 states=3339308 stars=50060234 hitsets=20651829 resets=4358 aligned=77296 triads=2445894 cached=17404 reused=51706 rejected=28 enlarged=10 probes=20452 proven=8486 depth=10 width=10
+PASS identical modulo-five tables 37856 rows sha256 eb0bfa6687b3aae28c73cc76e2f8e0a75b7a1867921cdef601784e1fbfe7488a

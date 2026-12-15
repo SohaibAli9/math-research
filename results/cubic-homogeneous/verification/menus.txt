@@ -1,0 +1,27 @@
+c n=4 graphs=1 poles=4 tries=144 full=0 ordinary=0 triangle=4 failed=0
+c n=6 graphs=2 poles=12 tries=96 full=0 ordinary=6 triangle=0 failed=0
+c n=8 graphs=4 poles=32 tries=204 full=17 ordinary=32 triangle=17 failed=0
+c n=10 graphs=14 poles=140 tries=753 full=120 ordinary=134 triangle=140 failed=0
+c n=12 graphs=57 poles=684 tries=3489 full=678 ordinary=678 triangle=684 failed=0
+c n=14 graphs=341 poles=4774 tries=24382 full=4774 ordinary=4774 triangle=4774 failed=0
+c n=16 graphs=2828 poles=45248 tries=232254 full=45248 ordinary=45248 triangle=45248 failed=0
+c n=18 graphs=30468 poles=548424 tries=2814545 full=548424 ordinary=548424 triangle=548424 failed=0
+c n=20 graphs=396150 poles=7923000 tries=39764721 full=7923000 ordinary=7923000 triangle=7923000 failed=0
+m n=4 graphs=1 poles=12 tries=60 full=0 ordinary=12 triangle=0 failed=0
+m n=6 graphs=2 poles=72 tries=409 full=48 ordinary=72 triangle=72 failed=0
+m n=8 graphs=4 poles=288 tries=1447 full=288 ordinary=288 triangle=288 failed=0
+m n=10 graphs=14 poles=1680 tries=8531 full=1680 ordinary=1680 triangle=1680 failed=0
+m n=12 graphs=57 poles=10260 tries=52594 full=10260 ordinary=10260 triangle=10260 failed=0
+m n=14 graphs=341 poles=85932 tries=440084 full=85932 ordinary=85932 triangle=85932 failed=0
+m n=16 graphs=2828 poles=950208 tries=4878652 full=950208 ordinary=950208 triangle=950208 failed=0
+m n=18 graphs=30468 poles=13162176 tries=67639587 full=13162176 ordinary=13162176 triangle=13162176 failed=0
+b n=6 graphs=1 poles=6 tries=18 failed=0
+b n=8 graphs=1 poles=8 tries=8 failed=0
+b n=10 graphs=2 poles=20 tries=32 failed=0
+b n=12 graphs=6 poles=72 tries=106 failed=0
+b n=14 graphs=15 poles=210 tries=286 failed=0
+b n=16 graphs=48 poles=768 tries=1004 failed=0
+b n=18 graphs=215 poles=3870 tries=4842 failed=0
+b n=20 graphs=1140 poles=22800 tries=27146 failed=0
+b n=22 graphs=7376 poles=162272 tries=186678 failed=0
+b n=24 graphs=56025 poles=1344600 tries=1503926 failed=0

@@ -1,0 +1,6 @@
+[project]
+name = "diwan-cycles-checks"
+version = "0.1.0"
+description = "Exact cycle, finite host and terminal-state checks for Diwan's Question 2"
+requires-python = ">=3.11"
+dependencies = []

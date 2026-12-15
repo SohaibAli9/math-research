@@ -1,0 +1,9 @@
+[project]
+name = "three-voter-scores"
+version = "0.1.0"
+description = "Deterministic certificates for unit profiles with prescribed outdegrees"
+requires-python = "==3.13.5"
+dependencies = []
+
+[tool.uv]
+package = false

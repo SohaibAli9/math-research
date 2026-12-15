@@ -1,0 +1,10 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+four sha256 a4963be1deaa98f0f5c429dc72c33a09965f42f5a5530c2516c6bcb8618ea26c
+check4 sha256 00cd366dd7832a5f496430d7832b860e0f1cdb01405d3e27b3a0e6e8e56d8842
+PASS cyclic threshold=5 visits=193910 stars=549610 records=8623 rejected=509 enlarged=1309 depth=34 width=7
+cyclic.tbl sha256 13e634033128acd9accfc063478e477cf236767c3a23e90237ca082eca8742b0
+PASS cyclic threshold=5 rows=8623 visits=197979 stars=526704 projections=60007 resets=12252 depth=5 width=7
+PASS klein threshold=5 visits=128643 stars=263906 records=5632 rejected=0 enlarged=0 depth=29 width=4
+klein.tbl sha256 6ed753646bf2dcdc0a836bd27a7b2a775b8c0a4e435bb6f49acea514b284d0e3
+PASS klein threshold=5 rows=5632 visits=134275 stars=263906 projections=46204 resets=5526 depth=0 width=4

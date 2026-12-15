@@ -25,3 +25,13 @@
 2026-12-15. Prepared the combined four-cube manuscript, vector figures and exact minor checks for human review. No external submission.
 
 2026-12-15. Second manuscript draft uses one self-contained exact checker for the positive and negative charts. Reviewed all 40,626 nodes. No submission.
+
+2026-12-15. Pivoted to externally posed open conjectures. Prior-art gate stopped TxGraffiti Conjecture 3 (already disproved in July 2026, arXiv:2609.10783) and Gupta-O'Bryant LM Rulers Problem 7 (already proved in Lean 4 by Luke Ivers).
+
+2026-12-15. Disproved Lillo and Rosas Conjecture 6.9 (arXiv:2612.18870v1) via a 134-vertex explicit witness and infinite family for all n >= 164 with n = 2 (mod 6). Passed independent cross-provider audit (74/74 checks, OPUS_AUDIT.md). Promoted to main.
+
+2026-12-15. Disproved Kourovka Notebook Problem 20.52 (D. MacHale) at least missing multiplier m = 16,384 (|G| - k(G) = 262,144), with all other powers of two realized including j = 34 and j = 64. Passed independent cross-provider and GAP audit (24/24 checks, OPUS_AUDIT_20_52.md). Promoted to main.
+
+2026-12-15. Proved Kourovka Notebook Problem 20.51 (D. MacHale) for every odd t > 3 (supersolvable and metabelian odd-order groups). Passed independent cross-provider audit (20/20 checks, OPUS_AUDIT_20_51.md, with multi-hour C++ sweeps checked by code audit and sampling). Promoted to main.
+
+2026-12-15. Archived partial results on research for Lillo-Rosas Conjectures 6.13 and 6.8, Diwan's weighted-cycle conjecture (arXiv:2407.01198, uniform 2k-3 bound and sharp k+1 for abelian groups of order <= 6), Karpov-Karabekyan Conjecture 1 (arXiv:2612.15764), Luzar-Sotak Problems 5.1 and 5.2 (arXiv:2511.02892), and initial screening for arXiv:2612.03141.

@@ -1,0 +1,94 @@
+Python 3.13.5
+g++ (Debian 14.2.0-19) 14.2.0
+three_missing.cpp sha256 974b355d0e133e9274916660ccf29c87ce34e607c4b165773a4e0853cb506c96
+check_missing.cpp sha256 8dce2baa8b56377de5abe3f66666e2a64473b1dd3d7d8d0aa789c9f16021a134
+cover.py sha256 b09a34645ffd9ffcac6cabde4672c142d0e70b50af6f6ff132888520ea542d0d
+subgroup3.py sha256 0661e586ea09c58f2df30efd2bf103205e88f21bcb23e4fdd8c82dbd14a53780
+NEQ 0,1 0,2 0,3 0,4 1,-3 1,-2 1,-1 1,0 1,1 1,2 2,-3 2,-2 2,-1 2,0 2,1 3,-3 3,-2 3,-1 3,0 4,0
+PASS 0 0 0 states 65381 stars 557018 steps 122984 records 138 bad 0 trials 9407 proven 3174 triples 16500 resets 105 depth 5 width 7 max 5,5
+0_0_0.tbl sha256 fb7b1c2a57c7add56320bcb3d1c53c0ae82da2d54b74cf0cdfb28e901ee4f94e
+NEQ 0,1 0,2 0,3 1,-3 1,-2 1,-1 1,0 1,1 1,2 2,-3 2,-2 2,-1 2,0 2,1 3,-3 3,-2 3,-1 3,0
+PASS 0 0 0 rows=138 triples=3174 visits=80375 stars=320336 resets=105 record_uses=900 triple_uses=11668 quartets=784 depth=2 width=4
+NEQ 1,0 2,0 3,0 4,0 5,0 6,0 7,0 8,0
+PASS 0 -2 1 states 860379 stars 4492088 steps 1385666 records 3005 bad 728 trials 83504 proven 29790 triples 347492 resets 362 depth 8 width 7 max 11,0
+0_-2_1.tbl sha256 c7fa0c842b1eba1b8fc59f5bfa486004eaf3002f864dd564c40165e27c5b496e
+NEQ 1,0 2,0 3,0 4,0 5,0 6,0 7,0
+PASS 0 -2 1 rows=3005 triples=29790 visits=1082389 stars=2084897 resets=362 record_uses=7261 triple_uses=140409 quartets=20700 depth=3 width=7
+NEQ 0,1 0,2 0,3 0,4 1,-3 1,-2 1,-1 1,0 1,1 1,2 1,3 2,-3 2,-2 2,-1 2,0 2,1 2,2 2,3
+PASS 3 0 0 states 65398 stars 556331 steps 122757 records 138 bad 0 trials 9358 proven 3183 triples 16720 resets 105 depth 5 width 7 max 2,5
+3_0_0.tbl sha256 a6674da024dc6c338d06384525e3ff974e41057734d7d2836a6ca3d8661af59e
+NEQ 0,1 0,2 0,3 1,-3 1,-2 1,-1 1,0 1,1 1,2 1,3 2,-3 2,-2 2,-1 2,0 2,1 2,2 2,3
+PASS 3 0 0 rows=138 triples=3183 visits=80792 stars=317236 resets=105 record_uses=900 triple_uses=11602 quartets=808 depth=2 width=4
+NEQ 1,0 2,0 3,0 4,0 5,0 6,0 7,0 8,0 9,0 12,0
+PASS 0 -3 1 states 65337 stars 542295 steps 120717 records 138 bad 0 trials 9380 proven 3193 triples 17122 resets 105 depth 5 width 7 max 15,0
+0_-3_1.tbl sha256 10d2ac4312ff7a5621a8c27e0c55d6fe05627706fa9ea866dd569bc230e0358b
+NEQ 1,0 2,0 3,0 4,0 5,0 6,0 7,0 8,0 9,0
+PASS 0 -3 1 rows=138 triples=3193 visits=80496 stars=315014 resets=105 record_uses=900 triple_uses=11566 quartets=784 depth=2 width=4
+NEQ 1,0 2,0 3,0 4,0
+PASS 5 1 1 states 886025 stars 4200188 steps 1298400 records 2948 bad 720 trials 88703 proven 32908 triples 372359 resets 359 depth 8 width 7 max 4,0
+5_1_1.tbl sha256 ea7a8a5f42f63e11d7149eab21aa8ab23bc2b89d5c4d0fb0727657457aa57019
+NEQ 1,0 2,0 3,0 4,0
+PASS 5 1 1 rows=2948 triples=32908 visits=1184532 stars=2391383 resets=359 record_uses=7190 triple_uses=141694 quartets=20405 depth=3 width=7
+NEQ 0,1 1,-1 1,0 1,1 2,-1 2,0 2,1
+PASS 3 2 2 states 874428 stars 4629111 steps 1404067 records 3000 bad 733 trials 88360 proven 31244 triples 349234 resets 362 depth 8 width 7 max 2,1
+3_2_2.tbl sha256 cf351465244d0d83512adc9eb22ba0090848b78e9850a1995a530629f56679a1
+NEQ 0,1 1,-1 1,0 1,1 2,-1 2,0 2,1
+PASS 3 2 2 rows=3000 triples=31244 visits=1114123 stars=2157932 resets=362 record_uses=7184 triple_uses=140253 quartets=21924 depth=3 width=7
+NEQ 1,0 2,0 3,0 4,0 5,0 6,0
+PASS 7 1 1 states 892425 stars 4309805 steps 1312240 records 2976 bad 720 trials 91682 proven 33032 triples 367108 resets 359 depth 8 width 7 max 6,0
+7_1_1.tbl sha256 1799d3b0659f09320139fd7d46c75e7dcdd4abf8461db158258bf8f69ffbc707
+NEQ 1,0 2,0 3,0 4,0 5,0 6,0
+PASS 7 1 1 rows=2976 triples=33032 visits=1179036 stars=2393533 resets=359 record_uses=7222 triple_uses=142846 quartets=19968 depth=3 width=7
+NEQ 1,0 2,0 3,0 4,0 5,0 6,0
+PASS 7 2 1 states 65150 stars 512088 steps 114267 records 138 bad 0 trials 9274 proven 3219 triples 18478 resets 105 depth 5 width 7 max 6,0
+7_2_1.tbl sha256 f40c56e698b9067513f327378a3ede8a7b4c3ec7b73b215c5ffd6ad2693e2dba
+NEQ 1,0 2,0 3,0 4,0 5,0 6,0
+PASS 7 2 1 rows=138 triples=3219 visits=80718 stars=306087 resets=105 record_uses=900 triple_uses=11362 quartets=784 depth=2 width=4
+NEQ 0,1 1,-1 1,0 1,1 2,-1 2,0 2,1 3,-1 3,0 3,1
+PASS 4 1 2 states 65265 stars 525396 steps 116860 records 138 bad 0 trials 9318 proven 3202 triples 17910 resets 105 depth 5 width 7 max 3,1
+4_1_2.tbl sha256 1aa815e632864228fc2928c7659cb6471aa8af6d4e5e11b28685b3859eddc7ce
+NEQ 0,1 1,-1 1,0 1,1 2,-1 2,0 2,1 3,-1 3,0 3,1
+PASS 4 1 2 rows=138 triples=3202 visits=80734 stars=311099 resets=105 record_uses=900 triple_uses=11464 quartets=784 depth=2 width=4
+NEQ 0,1 0,2 1,-2 1,-1 1,0 1,1 1,2 2,-2 2,-1 2,0 2,1 2,2
+PASS 3 0 3 states 65261 stars 551374 steps 121381 records 138 bad 0 trials 9250 proven 3209 triples 17250 resets 105 depth 5 width 7 max 2,2
+3_0_3.tbl sha256 e1f3ce7a0c780a84643ea868cd1564937064c0d3992dfdede2de866dba02b210
+NEQ 0,1 0,2 1,-2 1,-1 1,0 1,1 1,2 2,-2 2,-1 2,0 2,1 2,2
+PASS 3 0 3 rows=138 triples=3209 visits=81131 stars=310544 resets=105 record_uses=900 triple_uses=11410 quartets=816 depth=2 width=4
+NEQ 0,1 0,2 1,-2 1,-1 1,0 1,1 1,2 2,-2 2,-1 2,0 2,1 2,2
+PASS 3 1 3 states 65368 stars 540473 steps 119727 records 138 bad 0 trials 9327 proven 3195 triples 17435 resets 105 depth 5 width 7 max 2,2
+3_1_3.tbl sha256 12f9717fe2c98525b9cf8d210fbf16cec20b4086e8669a1f048634e8f24a63fd
+NEQ 0,1 0,2 1,-2 1,-1 1,0 1,1 1,2 2,-2 2,-1 2,0 2,1 2,2
+PASS 3 1 3 rows=138 triples=3195 visits=80954 stars=312920 resets=105 record_uses=900 triple_uses=11500 quartets=808 depth=2 width=4
+NEQ 0,1 0,2 0,3 0,4 1,-4 1,-3 1,-2 1,-1 1,0 1,1 1,2 1,3 1,4
+PASS 2 0 0 states 3059779 stars 22172536 steps 42665024 records 31248 bad 19750 trials 35362 proven 10943 triples 1351910 resets 315 depth 17 width 7 max 1,5
+2_0_0.tbl sha256 bb6a70525d1f3fe7abf377ae491a81d106bc9bef505dd679dfe67042a2107438
+NEQ 0,1 0,2 0,3 1,-3 1,-2 1,-1 1,0 1,1 1,2 1,3
+PASS 2 0 0 rows=31248 triples=10943 visits=1420777 stars=3317716 resets=315 record_uses=394112 triple_uses=319364 quartets=1970 depth=3 width=6
+NEQ 0,1 0,2 1,-2 1,-1 1,0 1,1 1,2
+PASS 2 0 3 states 3059520 stars 22159900 steps 42679355 records 31248 bad 19750 trials 35099 proven 10916 triples 1352984 resets 315 depth 17 width 7 max 1,2
+2_0_3.tbl sha256 03c8e829c426a56cf2da8206592e9ae842029d4227d8a9c50cc05eec62f242e1
+NEQ 0,1 0,2 1,-2 1,-1 1,0 1,1 1,2
+PASS 2 0 3 rows=31248 triples=10916 visits=1420352 stars=3301463 resets=315 record_uses=394112 triple_uses=319100 quartets=1970 depth=3 width=6
+NEQ 0,1 1,-1 1,0 1,1
+PASS 2 1 2 states 15665575 stars 54291917 steps 90451496 records 81501 bad 63489 trials 192664 proven 61737 triples 11132847 resets 706 depth 17 width 8 max 1,1
+2_1_2.tbl sha256 2289c8b9774ce9036b380b92aa36e3fada2008de6b6bb65b64371d4c7e455e3b
+NEQ 0,1 1,-1 1,0 1,1
+PASS 2 1 2 rows=81501 triples=61737 visits=7684794 stars=8356854 resets=706 record_uses=908143 triple_uses=935082 quartets=10703 depth=3 width=7
+PASS subgroup of order three without a hit-count bound {'visits': 23644, 'expanded': 234, 'depth': 3, 'width': 5, 'hit_sets': 2372, 'stars': 5186, 'restarts': 220}
+cover (0, 0, 0) orient (0, 0, 0) proof (0, 0, 0) exceptions [(0, -3, 1), (0, -2, 1), (2, 0, 0), (3, 0, 0)]
+cover (2, 0, 0) orient (2, 0, 0) proof (2, 0, 0) exceptions [(2, 0, 3), (2, 1, 2)]
+cover (0, -2, 1) orient (0, -2, 1) proof (0, -2, 1) exceptions [(2, 1, 2), (3, 1, 1), (3, 2, 2), (5, 1, 1), (7, 1, 1)]
+cover (3, 0, 0) orient (3, 0, 0) proof (3, 0, 0) exceptions [(2, 0, 3), (3, 0, 3), (3, 1, 1), (3, 1, 3), (3, 2, 2)]
+cover (0, -3, 1) orient (0, -3, 1) proof (0, -3, 1) exceptions [(2, 0, 3), (2, 1, 2), (3, 1, 3), (4, 1, 2), (5, 1, 1), (7, 2, 1)]
+cover (3, 1, 1) orient (3, 1, 1) proof (3, 1, 1) exceptions []
+cover (2, 1, 2) orient (2, 1, 2) proof (2, 1, 2) exceptions []
+cover (5, 1, 1) orient (5, 1, 1) proof (5, 1, 1) exceptions []
+cover (2, 0, 3) orient (2, 0, 3) proof (2, 0, 3) exceptions []
+cover (3, 2, 2) orient (3, 2, 2) proof (3, 2, 2) exceptions [(3, 1, 1)]
+cover (7, 1, 1) orient (7, 1, 1) proof (7, 1, 1) exceptions []
+cover (7, 2, 1) orient (7, 2, 1) proof (7, 2, 1) exceptions []
+cover (4, 1, 2) orient (4, 1, 2) proof (4, 1, 2) exceptions [(2, 1, 2)]
+cover (3, 0, 3) orient (3, 0, 3) proof (3, 0, 3) exceptions [(3, 1, 1)]
+cover (3, 1, 3) orient (3, 1, 3) proof (3, 1, 3) exceptions []
+PASS 15 relation lattices cyclic
+PASS direct kernel check 1122 valid lattices of index at most 40

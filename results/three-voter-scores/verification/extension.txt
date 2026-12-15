@@ -1,0 +1,12 @@
+PASS m=25, X-ray premise through 22, {'opposed': 18980, 'heads': 78, 'endpoint pairs': 2281, 'cuts': 3827, 'stars': 13011, 'residuals': 0}
+PASS m=26, X-ray premise through 23, {'opposed': 18980, 'heads': 78, 'endpoint pairs': 2842, 'cuts': 4588, 'stars': 16548, 'residuals': 0}
+PASS m=27, X-ray premise through 23, {'opposed': 18980, 'heads': 454, 'endpoint pairs': 69436, 'cuts': 44544, 'stars': 163673, 'residuals': 0}
+EXPORTED m=28, X-ray premise through 23, {'opposed': 18980, 'heads': 2242, 'endpoint pairs': 1294042, 'cuts': 372392, 'stars': 1397249, 'one recipient': 1864, 'short prefixes': 949, 'uncovered short prefixes': 626, 'residuals': 2383696}
+SHA256 9b5fd4ada30f81a78335a790612597e26dcaefdb3f6c8fcbc51c05ddf8b158ee
+PASS batch m=28 profiles=2383696 nodes=176696449 max=43029 digest=7876e221a6f02fe9
+EXPORTED m=29, X-ray premise through 24, {'opposed': 65370, 'heads': 2487, 'endpoint pairs': 1714141, 'cuts': 497812, 'stars': 1969851, 'one recipient': 2232, 'short prefixes': 2980, 'uncovered short prefixes': 2498, 'residuals': 10808582}
+SHA256 21362765addafa3c817c07f989b98283019fecc60ebe6f0124c14e21b3021d67
+PASS batch m=29 profiles=10808582 nodes=864161114 max=1431369 digest=461fd1925493bbc1
+EXPORTED m=30, X-ray premise through 25, {'opposed': 65370, 'heads': 2897, 'endpoint pairs': 2264921, 'cuts': 655738, 'stars': 2730426, 'one recipient': 2583, 'short prefixes': 2936, 'uncovered short prefixes': 2067, 'residuals': 47650221}
+SHA256 3e45b6a6e6bdc54c3390f4a7b25979d35559af8c65212eb9eee9ece215eaec46
+PASS batch m=30 profiles=47650221 nodes=4583364801 max=1549492 digest=bd9910839977b474

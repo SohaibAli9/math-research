@@ -1,0 +1,23 @@
+PASS Lean certificate input correspondence, seven exceptions and prism
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Homogeneous.two_iff' depends on axioms: [propext]
+'Homogeneous.sound' depends on axioms: [propext, Quot.sound]
+'Homogeneous.certified_robust' depends on axioms: [propext, Quot.sound]
+'Homogeneous.noF0' depends on axioms: [propext, Quot.sound]
+'Homogeneous.graphF0' depends on axioms: [propext, Quot.sound]
+'Homogeneous.noF1' depends on axioms: [propext, Quot.sound]
+'Homogeneous.graphF1' depends on axioms: [propext, Quot.sound]
+'Homogeneous.noF2' depends on axioms: [propext, Quot.sound]
+'Homogeneous.graphF2' depends on axioms: [propext, Quot.sound]
+'Homogeneous.noF3' depends on axioms: [propext, Quot.sound]
+'Homogeneous.graphF3' depends on axioms: [propext, Quot.sound]
+'Homogeneous.noA' depends on axioms: [propext, Quot.sound]
+'Homogeneous.graphA' depends on axioms: [propext, Quot.sound]
+'Homogeneous.noB' depends on axioms: [propext, Quot.sound]
+'Homogeneous.graphB' depends on axioms: [propext, Quot.sound]
+'Homogeneous.noJ' depends on axioms: [propext, Quot.sound]
+'Homogeneous.graphJ' depends on axioms: [propext, Quot.sound]
+'Homogeneous.noprism' depends on axioms: [propext, Quot.sound]
+'Homogeneous.bound_at_least_22' depends on axioms: [propext, Quot.sound]
+replaying Examples with --fresh
+PASS fresh kernel replay and axiom check

@@ -1,0 +1,8 @@
+version = 1
+revision = 3
+requires-python = "==3.13.5"
+
+[[package]]
+name = "three-voter-scores"
+version = "0.1.0"
+source = { virtual = "." }

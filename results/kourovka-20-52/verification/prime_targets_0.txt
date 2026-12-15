@@ -1,0 +1,26 @@
+class 0 targets 82023 covered 82023 sparse 0 max 509 example 372769
+class 1 targets 85790316 covered 85790316 sparse 182173 max 1409 example 17933204101
+class 13 targets 85787059 covered 85787059 sparse 182547 max 859 example 85335784813
+class 19 targets 85789877 covered 85789877 sparse 180917 max 1993 example 80623559119
+class 29 targets 85789155 covered 85789155 sparse 197882 max 1129 example 21160641629
+class 37 targets 85794806 covered 85794806 sparse 189813 max 1409 example 90863004577
+class 43 targets 85794250 covered 85794250 sparse 182802 max 853 example 23444324443
+class 53 targets 85788322 covered 85788322 sparse 181808 max 883 example 70461818753
+class 61 targets 85794335 covered 85794335 sparse 197515 max 2027 example 60030019831
+class 71 targets 85788624 covered 85788624 sparse 182615 max 1321 example 72016439111
+class 79 targets 85789083 covered 85789083 sparse 190068 max 2213 example 75145438699
+class 89 targets 85792070 covered 85792070 sparse 180323 max 1741 example 85060450949
+class 101 targets 85791775 covered 85791775 sparse 182431 max 1129 example 52216797251
+class 107 targets 85788939 covered 85788939 sparse 189798 max 1429 example 82361693927
+class 113 targets 85792252 covered 85792252 sparse 182728 max 991 example 57442351583
+class 127 targets 85789114 covered 85789114 sparse 182981 max 983 example 67193668417
+class 137 targets 85791272 covered 85791272 sparse 182232 max 1013 example 94240375247
+class 143 targets 85790299 covered 85790299 sparse 183562 max 1217 example 85445204813
+class 151 targets 85789279 covered 85789279 sparse 182682 max 1399 example 87351206821
+class 163 targets 85791678 covered 85791678 sparse 190362 max 1583 example 99655102843
+class 169 targets 85789449 covered 85789449 sparse 198011 max 1201 example 73642812979
+class 179 targets 85794450 covered 85794450 sparse 173327 max 1181 example 58529164649
+class 187 targets 85792219 covered 85792219 sparse 181185 max 1321 example 17945039677
+class 193 targets 85790251 covered 85790251 sparse 183114 max 809 example 66253117963
+class 199 targets 85789263 covered 85789263 sparse 197515 max 1171 example 70859400979
+PASS prime targets through 100000000000 shard 0 of 2 total 2059060160
