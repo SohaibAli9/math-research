@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A 22-vertex graph with quantum chromatic number 3 and chromatic number 4"
+  description: >-
+    A Lean 4 formalization of Proposition 6.1 of J. Zeiss (Hexagon 2612.00421v1): the graph
+    F22 on 22 vertices and 42 edges has quantum chromatic number exactly 3 and chromatic
+    number 4, so N_3(4,1) <= 22. The quantum 3-coloring is the Mermin-Peres magic-square
+    strategy in local dimension 4 with real two-qubit Pauli projectors; every projector
+    identity is checked by the kernel on integer matrices 4P and transferred to complex
+    matrices through the ring hom Int -> C. Classical 4-chromaticity is proved by a
+    kernel-decided parity argument over Fin 3; quantum 2-colorability is excluded by a
+    general triangle lemma, and monotonicity in the number of colors pins chi_q = 3 exactly.
+  authors:
+    - "Sohaib Ali"
+  license: "MIT"
+  responsible_maintainers:
+    - "Sohaib Ali"
+
+classification:
+  arxiv: ["math.CO", "quant-ph"]
+  msc2020: ["05C15", "81P13", "05C50"]
+
+sources:
+  - title: "Explicit graphs with quantum chromatic number three and large chromatic number"
+    authors:
+      - "Julius Zeiss"
+    id: "Hexagon 2612.00421v1"
+    type: paper
+    location: "Proposition 6.1 (Section 6); quantum chromatic number as in Section 2"
+    relationship: formalizes
+    note: >-
+      The Hexagon page labels the paper as primarily AI-generated; this formalization
+      checks Proposition 6.1 independently. The dimension statement (every quantum
+      3-coloring of F22 has local dimension divisible by 4, Appendix C) is not formalized.
+    author_endorsement: "not-contacted"
+  - title: "Quantum chromatic number of graphs"
+    authors:
+      - "Peter J. Cameron"
+      - "Ashley Montanaro"
+      - "Michael W. Newman"
+      - "Simone Severini"
+      - "Andreas Winter"
+    id: "arXiv:quant-ph/0608016"
+    type: paper
+    relationship: other
+    note: "Definition of quantum colorings used in the challenge statement."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Existence of a graph on Fin 22 with (forall c, QColorable G c <-> 3 <= c) and
+    chromaticNumber = 4. Zero sorry, zero native_decide, standard axioms only. No
+    minimality claim is made (the best known lower bound is 15, Lalonde 2025).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "QChrom.exists_qchrom3_chrom4_on_22"
+      file: "SolutionQChrom22.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-qchrom-22.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "T3 Code"
+      tool_setup: >-
+        Independent audit of F22 (exact Q(i) arithmetic, DRAT-certified UNSAT, mechanized
+        parity argument) and a generated Lean 4 proof on leanprover/lean4:v4.36.0 with
+        Mathlib v4.36.0, checked in about 40 seconds.
+      cost:
+        wall_time: "one working session on 2026-12-15"
+        spend_usd: "not tracked"
+        hardware: "8 vCPU Linux VPS"
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    Quantum colorings use complex matrices indexed by Fin d with d > 0, Hermitian
+    idempotents summing to the identity per vertex and orthogonal same-color projectors on
+    adjacent vertices, which is the standard definition. The quantum chromatic number is
+    expressed as the characterization (forall c, QColorable G c <-> 3 <= c) rather than as
+    an infimum.
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+
+alignment:
+  namespace: "QChrom"
+  statements:
+    - source: "Zeiss, Hexagon 2612.00421v1, Proposition 6.1"
+      lean: "QChrom.exists_qchrom3_chrom4_on_22"
+      module: "ChallengeQChrom22"
+      status: "full"
+
+acknowledgements: "Mathlib4 contributors and the Lean 4 team."

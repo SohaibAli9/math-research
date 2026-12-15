@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeQChrom22",
+  "solution_module": "SolutionQChrom22",
+  "theorem_names": [
+    "QChrom.exists_qchrom3_chrom4_on_22"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

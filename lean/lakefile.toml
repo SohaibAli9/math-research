@@ -33,3 +33,15 @@ roots = ["ChallengeKourovka2052"]
 [[lean_lib]]
 name = "SolutionKourovka2052"
 roots = ["SolutionKourovka2052"]
+
+[[lean_lib]]
+name = "QChromF22"
+roots = ["QChromF22"]
+
+[[lean_lib]]
+name = "ChallengeQChrom22"
+roots = ["ChallengeQChrom22"]
+
+[[lean_lib]]
+name = "SolutionQChrom22"
+roots = ["SolutionQChrom22"]
