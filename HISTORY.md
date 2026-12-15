@@ -35,3 +35,5 @@
 2026-12-15. Proved Kourovka Notebook Problem 20.51 (D. MacHale) for every odd t > 3 (supersolvable and metabelian odd-order groups). Passed independent cross-provider audit (20/20 checks, OPUS_AUDIT_20_51.md, with multi-hour C++ sweeps checked by code audit and sampling). Promoted to main.
 
 2026-12-15. Archived partial results on research for Lillo-Rosas Conjectures 6.13 and 6.8, Diwan's weighted-cycle conjecture (arXiv:2407.01198, uniform 2k-3 bound and sharp k+1 for abelian groups of order <= 6), Karpov-Karabekyan Conjecture 1 (arXiv:2612.15764), Luzar-Sotak Problems 5.1 and 5.2 (arXiv:2511.02892), and initial screening for arXiv:2612.03141.
+
+2026-12-15. Formally verified the disproof of Lillo and Rosas Conjecture 6.9 in Lean 4 (leanprover/lean4:v4.34.1, Mathlib v4.34.1) in lean/Bonsai69/ (3,211 lines, zero sorry, zero native_decide, standard axioms only), covering the 134-vertex adjacent-rooting witness and both infinite families (134 + 18k and all n >= 164 with n = 2 mod 6). Upgraded tier to formal-complete and promoted to main.

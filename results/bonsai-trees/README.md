@@ -4,7 +4,7 @@
 
 This refutes [Conjecture 6.9, p. 20](https://arxiv.org/pdf/2612.18870v1#page=20) of Adrián Lillo and Mercedes Rosas, [*Record partitions determine rooted forests: a Hopf-algebraic approach*](https://arxiv.org/abs/2612.18870v1), submitted 11 December 2026. A bounded search found no prior resolution. See [the source and screening notes](SCREENING.md). The authors report checking all rooted trees through order 26.
 
-**Verification tier.** `written-audited` (with `computational-audited` witness checks). The proof and witness were produced by `gpt-6.3-astra` and passed an independent cross-provider fresh-context audit by Claude Opus 5.5 ([OPUS_AUDIT.md](OPUS_AUDIT.md), 74/74 checks passing in [opus_independent_audit.py](verification/opus_independent_audit.py)). No human referee or proof assistant has certified it.
+**Verification tier.** `formal-complete` (Lean 4 kernel-verified, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only; see [FORMALIZATION.md](FORMALIZATION.md) and [`lean/Bonsai69/`](../../lean/Bonsai69/)). Also independently audited by Claude Opus 5.5 ([OPUS_AUDIT.md](OPUS_AUDIT.md), 74/74 checks passing in [opus_independent_audit.py](verification/opus_independent_audit.py)). No external human referee has reviewed it yet.
 
 Read the [three-page proof with a diagram](PROOF.pdf) or the [Markdown proof](PROOF.md).
 
