@@ -1,0 +1,567 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem*{compthm}{Theorem B}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\title[Three consecutive integers never have a powerful product]{The product of three consecutive integers is never powerful\\ (conditional on the Erd\H{o}s-Mollin-Walsh preprint)}
+\author{Sohaib Ali}
+\date{December 15, 2026. Draft for review; not yet submitted.}
+
+\begin{document}
+
+\begin{abstract}
+A positive integer is powerful if every prime divisor occurs at least twice. Erd\H{o}s and Selfridge asked
+whether the product of $k\ge3$ consecutive positive integers can ever be powerful (Erd\H{o}s Problem~137).
+We settle the case $k=3$ conditionally on two theorems of the recent preprint of OpenAI on the
+Erd\H{o}s-Mollin-Walsh conjecture: for every integer $N\ge2$ the product $(N-1)N(N+1)$ is not powerful.
+For even $N$ this is the Erd\H{o}s-Mollin-Walsh conjecture itself. For odd $N$ the three factors are not
+coprime, and the prime $2$ splits the problem into three $2$-adic types. A weighted height bound from the
+preprint gives $Nb^3<2^{131.28}$, where $b$ is the product of the primes of odd exponent in $N$. We adapt
+the preprint's search in pairs of ideal lattices in imaginary quadratic fields to the three types, enumerate
+every powerful $N$ with $(N+1)/\kappa$ powerful ($\kappa\in\{2,4,8\}$) and $Nb^3\le2^{132}$, and find
+$54$ candidates, for each of which $N-1$ has a prime factor of exponent one. The computational statement
+(Theorem~B) does not depend on the preprint and implies in particular that no odd $N\le2^{66}$ works.
+The deduction of the theorem from the three inputs is checked in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A positive integer $n$ is \emph{powerful} if $p^2\mid n$ for every prime $p\mid n$ (the term is due to Golomb \cite{G70}); we count $1$ as
+powerful. Erd\H{o}s and Selfridge, who proved that a product of $k\ge2$ consecutive integers is never a
+perfect power \cite{ES75}, conjectured that for $k\ge3$ such a product is never powerful either
+\cite{EP137}. In the Formal Conjectures project the problem reads
+\[
+ \texttt{erdos\_137}:\qquad \exists\,k\ge3,\ \exists\,n,\ \ \mathrm{Powerful}\Big(\prod_{x\in(n,\,n+k]}x\Big),
+\]
+with the expected answer \emph{no} \cite{FC}. For $k=3$ and even centre $N$, the three factors
+$N-1,N,N+1$ are pairwise coprime, so the question is exactly the Erd\H{o}s-Mollin-Walsh conjecture that no
+three consecutive integers are powerful \cite{MW86}. That conjecture is the case $d=1$ of Theorem~1.1 of
+the preprint \cite{EMW} (below: EMW). For odd $N$ the prime $2$ is shared by $N\pm1$, so the product can be
+powerful without $N\pm1$ being powerful, and EMW does not address this case.
+
+\begin{mainthm}[conditional]
+Assume Theorems~1.1 and~15.3 of \cite{EMW}. Then for every integer $N\ge2$ the product $(N-1)N(N+1)$ is
+not powerful. Equivalently, $\forall n\in\mathbb N:\ \neg\,\mathrm{Powerful}\big((n+1)(n+2)(n+3)\big)$, the
+case $k=3$ of the negation of \texttt{erdos\_137}.
+\end{mainthm}
+
+\begin{compthm}[unconditional]
+Let $N\ge3$ be odd and powerful, and let $b$ be the product of the primes dividing $N$ to an odd power.
+If $Nb^3\le2^{132}$, then $(N-1)N(N+1)$ is not powerful. In particular this holds for every odd
+$N\le2^{66}$.
+\end{compthm}
+
+Theorem~B is a finite computation. The final clause follows because $b^3\mid N$ for powerful $N$ (Lemma~\ref{lem:shape}),
+so $Nb^3\le N^2$. Theorem~A follows from Theorem~B and the two EMW theorems: even $N$ by EMW
+Theorem~1.1 with step $d=1$, odd $N$ by EMW Theorem~15.3 with $D=1$, which gives $Nb^3<2^{131.28}$
+(Proposition~\ref{prop:height}).
+
+\subsection*{What is and is not claimed}
+\begin{itemize}
+\item EMW \cite{EMW} is an unrefereed preprint (December 14, 2026). Theorem~A is conditional on two of its
+  theorems, used as stated. We have checked the statements, the constant we use and its derivation in
+  EMW, but not EMW's analytic proof.
+\item Theorem~B is unconditional, but it rests on a computer search (about $9.5$ CPU hours) whose
+  correctness is argued in Sections~\ref{sec:lattices}-\ref{sec:enum} and tested in
+  Section~\ref{sec:verify}. It is not formally verified.
+\item Only $k=3$ is treated. The problem for $k\ge4$ remains open.
+\end{itemize}
+
+\subsection*{Notation}
+$v_p$ is the $p$-adic valuation, $\odd(m)=m/2^{v_2(m)}$, and $P(m)=\prod_{p\,\|\,m}p$ is the product of
+the primes dividing $m$ exactly once, as in EMW; thus $P(m)=1$ if and only if $m$ is powerful. For a
+powerful odd $N$ we write $b=b(N)$ for the product of the primes of odd exponent in $N$. In an imaginary
+quadratic field, $\Nm$ and $\Tr$ are the norm and trace to $\Q$.
+
+\section{Elementary reductions}
+
+\begin{lemma}\label{lem:split}
+Let $N\ge2$.
+\begin{enumerate}
+\item If $N$ is even, $(N-1)N(N+1)$ is powerful if and only if $N-1$, $N$, $N+1$ are all powerful.
+\item If $N$ is odd, $(N-1)N(N+1)$ is powerful if and only if $N$, $\odd(N-1)$ and $\odd(N+1)$ are
+  powerful. In that case $N^2-1$ is powerful.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\gcd(N,N\pm1)=1$ and $\gcd(N-1,N+1)\mid2$, so an odd prime divides at most one factor, with the same
+exponent as in the product. For even $N$ the factors are pairwise coprime. For odd $N$ one of $N\pm1$ is
+$2\bmod4$ and the other is $0\bmod4$, so $v_2((N-1)(N+1))\ge3$ and $2$ never obstructs; and every odd
+prime factor of $N^2-1$ divides exactly one of $N\pm1$.
+\end{proof}
+
+\begin{lemma}\label{lem:shape}
+An odd integer $N\ge1$ is powerful if and only if $N=bh^2$ with $b$ odd squarefree, $h$ odd and $b\mid h$.
+Then $b=b(N)$ and $b^3\mid N$. Moreover $h^2\equiv1\pmod8$, so $N\equiv b\pmod 8$ and
+\[
+\begin{array}{c|cc}
+b\bmod 8 & v_2(N+1) & v_2(N-1)\\\hline
+1,5 & =1 & \ge2\\
+3 & =2 & =1\\
+7 & \ge3 & =1
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Write $N=bh^2$ with $b$ the squarefree part. For $p\mid b$, $v_p(N)=1+2v_p(h)\ge3$ if and only if $p\mid h$.
+The table follows from $N\equiv b\pmod8$.
+\end{proof}
+
+\begin{definition}\label{def:types}
+Let $N\ge3$ be odd and powerful, $b=b(N)$. Then $N$ is
+\begin{itemize}
+\item an \emph{S1 pair} if $b\equiv1\pmod4$ and $M=(N+1)/2$ is powerful ($M$ is odd);
+\item an \emph{S2a pair} if $b\equiv3\pmod4$ and $M=(N+1)/4$ is powerful ($M$ may be even);
+\item an \emph{S2b pair} if $b\equiv7\pmod8$, $v_2(N+1)=3$ and $M=(N+1)/8$ is powerful ($M$ is odd).
+\end{itemize}
+Put $\kappa=2,4,8$ respectively, so that $N+1=\kappa M$.
+\end{definition}
+
+\begin{lemma}\label{lem:types}
+If $N\ge3$ is odd and $(N-1)N(N+1)$ is powerful, then $N$ is an S1, S2a or S2b pair and $\odd(N-1)$ is
+powerful.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:split}, $N$ and $\odd(N\pm1)$ are powerful. If $b\equiv1\pmod4$, then
+$(N+1)/2=\odd(N+1)$. If $b\equiv3\pmod 4$, let $e=v_2(N+1)\ge2$. For $e=2$ or $e\ge4$,
+$(N+1)/4=2^{e-2}\odd(N+1)$ is powerful. For $e=3$, $(N+1)/8=\odd(N+1)$ and $b\equiv7\pmod8$.
+\end{proof}
+
+\section{The height bound}\label{sec:height}
+
+We quote the two inputs from \cite{EMW} verbatim in content. Theorem numbers are those of the compiled
+preprint (TeX labels \texttt{I:main}, \texttt{def:weight}, \texttt{A:progression}).
+
+\begin{theorem}[EMW Theorem~1.1]\label{thm:emw-main}
+Let $n>d>0$ be integers. If $n-d$, $n$, $n+d$ are powerful, then $d\ge3$.
+\end{theorem}
+
+\begin{definition}[EMW Definition~15.2]
+For a positive integer $j$ put $T(j)=\prod_{p^3\mid j}p$, $E_+(j)=\prod_{p^m\|j,\ m\ge4}p^{m-3}$ and
+$W_*(j)=j\,T(j)^{3.09}E_+(j)^{1.801}$. For $p^m\|j$ the exponent of $p$ in $W_*(j)/j$ is $0$ if $m\le2$ and
+$3.09+1.801(m-3)$ if $m\ge3$.
+\end{definition}
+
+For the quadratic interval with parameter $\beta=\sqrt3$ of EMW (called $b$ there; we rename it to avoid a
+clash), EMW put $R=8\beta/3-1/\beta=7/\sqrt3$, $Y=2-2/\beta$, $A=Y-R/6$ and $A_0=A|_{\beta=\sqrt3}$,
+so that $A=A_0=2-19\sqrt3/18$ on this interval.
+
+\begin{theorem}[EMW Theorem~15.3, interval $\beta=\sqrt3$]\label{thm:emw-prog}
+For coprime integers $N>D>0$,
+\[
+ A\log N+A_0\log\frac{W_*(N)}{N}<C_2(N,D)+Y\log P(N)+\frac R2\log P(N^2-D^2)+\frac{5R}{6}\log D,
+\]
+where, for $D$ odd and $v_2(N)=0$, $C_2(N,D)=15.625$.
+\end{theorem}
+
+(The full table of $C_2$ has five entries per interval; we use only this one.)
+
+\begin{proposition}\label{prop:height}
+If $N\ge3$ is odd and $(N-1)N(N+1)$ is powerful, then
+\[
+ N\,b(N)^3\le W_*(N)<\exp(15.625/A_0)<2^{131.28}.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Theorem~\ref{thm:emw-prog} with $D=1$: $N>1>0$ are coprime, $D$ is odd and $v_2(N)=0$, so
+$C_2=15.625$. Here $P(N)=1$ since $N$ is powerful, $P(N^2-1)=1$ by Lemma~\ref{lem:split} (in particular
+$v_2(N^2-1)\ge3$, so $2$ is not a simple factor), and $\log D=0$. Since $A=A_0$, the left side is
+$A_0\log W_*(N)$, so $A_0\log W_*(N)<15.625$. Now $0.17172414756<A_0<0.17172414757$, and
+$15.625/(A_0\log2)=131.2693\ldots$; both facts are checked in exact rational arithmetic. Finally each
+$p\mid b$ has odd exponent $m\ge3$ in $N$, so its exponent in $W_*(N)/N$ is at least $3.09>3$; all other
+exponents are $\ge0$. Hence $Nb^3\le W_*(N)$.
+\end{proof}
+
+\begin{remark}
+EMW use the same column of the table ($D$ odd, $N$ odd) in their deduction of their Theorem~1.2(ii) at
+$D=1$, so this application is within the theorem's stated scope. Re-evaluating EMW's own formula
+$C(\delta)+\lambda_2(0)\log2$ for this entry at 60 digits gives $15.62496\ldots<15.625$. The margin of our
+search height is generous on the scale that matters: $K=132$ suffices for any constant
+$C_2<132A_0\log2=15.71197\ldots$.
+\end{remark}
+
+\begin{remark}
+EMW Theorem~1.2(ii) alone gives $N<2^{130.9}$ for a solution, which leaves $b$ up to about $2^{43.6}$.
+The weighted bound $Nb^3<2^{131.28}$ forces $b^6\le Nb^3$, hence $b\le2^{22}$, which is what makes the
+search feasible.
+\end{remark}
+
+Put $H=2^{132}$. By Lemma~\ref{lem:types} and Proposition~\ref{prop:height}, Theorem~A for odd $N$ follows
+from Theorem~B, which in turn follows from:
+
+\begin{proposition}\label{prop:finite}
+Every S1, S2a or S2b pair $N$ with $Nb^3\le H$ has $\odd(N-1)$ not powerful.
+\end{proposition}
+
+\section{From a pair to two lattices}\label{sec:lattices}
+
+This section adapts EMW Section~16.1 to the three types. Fix an odd squarefree $b$, let
+$\omega=\sqrt{-b}$ and let $\cO$ be the maximal order of $\Q(\omega)$. For a nonzero ideal
+$\Lambda\subseteq\cO$ of index $e$, the \emph{normalized norm} $q(u)=\Nm(u)/e$ is a positive definite
+integral binary quadratic form on $\Lambda$.
+
+\subsection{The three cases}
+Let $N=bh^2$ be a pair with $M=(N+1)/\kappa$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & S1 & S2a & S2b\\\midrule
+$b$ & $\equiv1\bmod4$ & $\equiv3\bmod4$ & $\equiv7\bmod8$\\
+$\cO$ & $\Z[\omega]$ & $\Z[\theta]$, $\theta=\tfrac{1+\omega}2$ & $\Z[\theta]$\\
+element $\eta$ & $\alpha=1+h\omega$ & $\gamma=\tfrac{1+h\omega}2$ & $\gamma=\tfrac{1+h\omega}2$, $h\equiv1\bmod4$\\
+$\Nm\eta$, $\Tr\eta$ & $2M$, $2$ & $M$, $1$ & $2M$, $1$\\
+ideal at $2$ & $I=(2,1+\omega)$, $I^2=2\cO$ & none & $\fq=(2,\theta)$, $\fq\bar\fq=2\cO$, $\gamma\in\fq$\\\bottomrule
+\end{tabular}
+\end{center}
+In S1, $-b\equiv3\pmod4$ makes $\Z[\omega]$ maximal; $I=\Z2+\Z(1+\omega)$ is an ideal of index $2$
+because $1+b\equiv2\pmod4$, $I=\bar I$, and $I^2=2\cO$ because $I^2/2$ contains $2$ and the odd integer
+$(1+b)/2$; $\alpha\in I$ as $h$ is odd. In S2, $\theta^2=\theta-(1+b)/4$ and
+$\gamma=\tfrac{1-h}2+h\theta\in\cO$. In S2b, $(1+b)/4$ is even, so $\fq=\Z2+\Z\theta$ is an ideal of index
+$2$, $\bar\fq=\Z2+\Z(1-\theta)$, and $\gamma\equiv(1-h)/2\pmod\fq$; replacing $h$ by $-h$ (which does not
+change $N$) we may assume $h\equiv1\pmod4$, so $\gamma\in\fq$.
+
+\subsection{Divisor ideals}
+For a positive divisor $u$ of $M$ put $K_u=(u,\eta)$.
+
+\begin{lemma}\label{lem:Ku}
+For $uv\mid M$: (i) $K_u\bar K_u=u\cO$; (ii) $K_uK_v=K_{uv}$; (iii) $IK_M=\alpha\cO$ in S1, $K_M=\gamma\cO$
+in S2a, $\fq K_M=\gamma\cO$ in S2b.
+\end{lemma}
+
+\begin{proof}
+(i) The generators $u^2,u\eta,u\bar\eta,\Nm\eta$ lie in $u\cO$ since $u\mid M\mid\Nm\eta$, and the ideal
+contains $u^2$ and $u\Tr\eta$; in S1 $\Tr\eta=2$ and $u$ is odd, in S2 $\Tr\eta=1$, so it contains $u$.
+(ii) The product lies in $K_{uv}$ and contains $uv$, $uv\eta$ and
+$\eta^2=\Tr(\eta)\eta-\Nm\eta$, hence $\Tr(\eta)\eta$, hence $\eta$ (as $\gcd(2,uv)=1$ in S1).
+(iii) In S1, $IK_M\ni2\alpha,M\alpha$ with $M$ odd, so $IK_M\supseteq\alpha\cO$, and both have norm $2M$.
+In S2a, $M=\gamma\bar\gamma\in\gamma\cO$. In S2b, $\fq K_M\ni2\gamma,M\gamma$, and both sides have norm $2M$.
+\end{proof}
+
+\subsection{Two lattices}
+
+\begin{lemma}[EMW, two-lattice lemma]\label{lem:two}
+Let $X,Y\subseteq\cO$ be nonzero ideals and $\beta\in\cO\setminus\{0\}$ with $X^2Y^3=\beta\cO$. Put $L=XY$,
+$w=\Nm L$, let $z\in L$ be nonzero of least norm, $J=z\bar L/w$ and $a=\Nm(z)/w$. Then $a\in\Z_{>0}$,
+$J\subseteq\cO$, $J\bar J=a\cO$, $J\not\subseteq k\cO$ for integers $k>1$, $\Nm g\ge a^2$ for $0\ne g\in J$,
+and $t=z^3/\beta$, $s=\bar z^2\beta/w^2$ satisfy $XJ^3=t\cO$, $Y\bar J^2=s\cO$, $t^2s^3=a^6\beta$.
+\end{lemma}
+
+\begin{proof}
+$z\bar L\subseteq L\bar L=w\cO$, so $J\subseteq\cO$; $LJ=z\cO$ and $J\bar J=a\cO$. If $J\subseteq k\cO$
+then $z/k\in L$, contradicting minimality. For $g=z\bar u/w$ with $u\in L$, $\Nm g=\Nm(z)\Nm(u)/w^2\ge a^2$.
+Finally $L^3=\beta X$ and $YL^2=\beta\cO$ give the last three identities.
+\end{proof}
+
+Since $M$ is powerful, $M=D^2E^3$ with $D,E\ge1$. Lemma~\ref{lem:Ku} gives
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $X$ & $Y$ & $\beta$\\\midrule
+S1 & $K_D$ & $IK_E$ & $2\alpha$\\
+S2a & $K_D$ & $K_E$ & $\gamma$\\
+S2b & $\bar\fq K_D$ & $\fq K_E$ & $4\gamma$\\\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $\Lambda_t\ni t$ & $e_t$ & $\Lambda_s\ni s$ & $e_s$\\\midrule
+S1 & $J^3$ & $a^3$ & $I\bar J^2$ & $2a^2$\\
+S2a & $J^3$ & $a^3$ & $\bar J^2$ & $a^2$\\
+S2b & $\bar\fq J^3$ & $2a^3$ & $\fq\bar J^2$ & $2a^2$\\\bottomrule
+\end{tabular}
+\end{center}
+(for example in S2b, $X^2Y^3=\bar\fq^2\fq^3K_M=4\fq K_M=4\gamma\cO$). Taking norms,
+$q(t)=D$, $q(s)=E$ and
+\begin{equation}\label{eq:norms}
+ q(t)^2q(s)^3=M=(N+1)/\kappa.
+\end{equation}
+
+\subsection{Normal form of $J$}
+Since $[\cO:J]=a$ and $J\not\subseteq k\cO$, the Hermite normal form is $J=\Z a+\Z g$ with $g=x+\omega$
+(S1) or $g=x+\theta$ (S2). With $c=\Nm(g)/a\ge a$ and $\gcd(a,\Tr g,c)=1$ (because $J\bar J/a=\cO$), after
+reducing $x$ modulo $a$ and possibly conjugating the whole configuration:
+\begin{align*}
+\text{(S1)}&\quad 1\le a\le c,\quad 0\le2x\le a,\quad b=ac-x^2,\quad \gcd(a,2x,c)=1;\\
+\text{(S2)}&\quad 1\le a\le c,\quad B\text{ odd},\ |B|\le a,\quad b=4ac-B^2,\quad \gcd(a,B,c)=1,
+\end{align*}
+where $B=\Tr g=2x+1$. Conjugation fixes $I$ in S1 and maps $B\mapsto-B$ in S2a, so $x\ge0$ resp.\ $B>0$
+may be assumed; in S2b conjugation would swap $\fq$ and $\bar\fq$, so both signs of $B$ are searched.
+In particular $3a^2\le4b$ (S1) and $3a^2\le b$ (S2). Conversely every such parameter set defines an ideal
+$J$ with $J\bar J=a\cO$.
+
+\subsection{The search equation}
+For $t_1,t_2\in\Lambda_t$, $s_1,s_2,s_3\in\Lambda_s$ put
+$F=\Tr(t_1t_2s_1s_2s_3)/\delta$ with $\delta=4a^6$ (S1), $a^6$ (S2a), $4a^6$ (S2b). The product lies in
+$2a^6I$, $a^6\cO$, $4a^6\fq$ respectively, and $\Tr(I)\subseteq2\Z$, so $F$ is an integer-valued form,
+symmetric multilinear in the $t$'s and in the $s$'s. For the vectors of Lemma~\ref{lem:two} we have
+$t^2s^3=a^6\beta$, and $\Tr(2a^6\alpha)=4a^6$, $\Tr(a^6\gamma)=a^6$, $\Tr(4a^6\gamma)=4a^6$, so
+\begin{equation}\label{eq:search}
+ F(t,t;s,s,s)=1,\qquad q(t)^2q(s)^3\le L_b:=\Big\lfloor\frac{\lfloor H/b^3\rfloor+1}{\kappa}\Big\rfloor .
+\end{equation}
+As $F$ is integral, $t$ and $s$ are primitive in their lattices.
+
+\begin{lemma}[converse]\label{lem:converse}
+If $t\in\Lambda_t$, $s\in\Lambda_s$ satisfy $F(t,t;s,s,s)=\pm1$, then
+$N'=\kappa q(t)^2q(s)^3-1=bh'^2$ with $h'$ odd, and $(N'+1)/\kappa$ is powerful. If also $N'\ge3$ and
+$b^3\mid N'$, then $N'$ is an odd powerful number with $b(N')=b$.
+\end{lemma}
+
+\begin{proof}
+$y=t^2s^3/(\delta/2)$ (S1) or $t^2s^3/\delta$ (S2) lies in $\cO$ with trace $\pm2$ resp.\ $\pm1$, so
+$y=\pm1+h'\omega$ resp.\ $(\pm1+h'\omega)/2$ with $h'$ odd; comparing norms gives
+$1+bh'^2=\kappa q(t)^2q(s)^3$.
+\end{proof}
+
+Thus the solutions of \eqref{eq:search} that pass the tests $N'\ge3$, $b^3\mid N'$, $N'b^3\le H$ are
+exactly the pairs, up to repetition. (An S2b solution with $q(t)q(s)$ even has $v_2(N'+1)\ge4$ and is a
+genuine S2a pair.)
+
+\section{Enumeration}\label{sec:enum}
+
+For each $b$ and each parameter set, both lattices are Gauss reduced, $q(u)\le q(v)$ and
+$-q(u)/2\le q(u,v)\le0$. The rays $u$, $u+v$, $v$, $-u$ cut a closed half-plane into three unimodular cones
+whose consecutive generators have $q(\cdot,\cdot)\ge0$, so $q$ is nondecreasing in each coordinate on each
+cone. Since $F$ has degree $2$ in $t$ and $3$ in $s$ and both signs are allowed, one half-plane suffices for
+each vector.
+
+\emph{Short vector.} By \eqref{eq:search}, $\min(q(t),q(s))\le L_b^{1/5}$. For each lattice in turn we
+enumerate all primitive $ju+kv$ ($j\ge1$, $k\ge0$, $\gcd(j,k)=1$) in each cone with
+$m=q(ju+kv)\le\lfloor L_b^{1/5}\rfloor$, discarding $m$ with $\gcd(m,2b)>1$ (S1, S2b) or $\gcd(m,b)>1$ (S2a);
+this is valid since $m\mid M$, and $M$ is coprime to $b$, and odd in S1 and S2b.
+
+\emph{Long vector.} With the short vector fixed, $F=\pm1$ becomes a binary form $f$ of degree
+$r\in\{2,3\}$ in the other vector $w$, with integer multilinear coefficients $f_0,\dots,f_r$ on each cone,
+and $q(w)\le\mathrm{stop}:=\lfloor(L_b/m^{5-r})^{1/r}\rfloor$. Writing $f(w)=(2/\delta)\operatorname{Re}(z_0w^r)$
+with $z_0\ne0$ shows that $f$ vanishes on $r$ distinct lines, so it is not a power of a linear form. Hence a
+cone whose coefficients are all $\ge0$ (or all $\le0$) has no interior point with $f=\pm1$, because the
+mixed binomial coefficients are at least $2$. A cone is also discarded if $q(u+v)>\mathrm{stop}$, since
+$q(u+v)$ is the least norm at interior points. Otherwise $u+v$ is tested and the cones $(u,u+v)$, $(u+v,v)$
+are treated recursively (Stern-Brocot), which reaches every primitive interior point.
+
+\emph{Final tests.} A point with $f=\pm1$ yields $N'=\kappa m^{5-r}q^r-1$, kept if and only if
+$m^{5-r}q^r\le L_b$ (checked exactly), $N'\ge3$ and $b^3\mid N'$.
+
+\section{The computation}\label{sec:comp}
+
+The program (C++, about 500 lines) runs over odd squarefree $b\le2^{22}=\lfloor H^{1/6}\rfloor$, family~A
+($b\equiv1\bmod4$, type S1) and family~B ($b\equiv3\bmod4$, types S2a and, for $b\equiv7\bmod8$, S2b), and
+all parameter sets above. Every addition and multiplication on the search path is overflow checked; the hot
+path runs in 64-bit integers and a short vector is redone in 128 bits on any 64-bit overflow; a 128-bit
+overflow aborts. For $b=1$ the bound $L_b\approx2^{131}$ is handled by a 256-bit type. Floating point is
+used only for upper bounds (with a relative safety margin of $2^{-40}$), and every hit is re-tested exactly.
+Divisions by $\delta$ and lattice indices are exact divisions that abort on a nonzero remainder, and every
+constructed lattice is checked to have the expected index.
+
+The search was split into 1415 jobs (815 in family~A, 600 in family~B) covering consecutive $b$-intervals,
+all $a$ and all short-vector residues. It used 34\,251 CPU seconds. It found 96\,052 lattice points with
+$f=\pm1$, of which 261 rows pass all final tests; they give $54$ distinct $N$ ($35$ of type S1, $12$ S2a and
+$7$ S2b; one $N$ is found by both the S2a and the S2b search). The values of $b$ occurring are $1$ ($29$
+times), $3$ ($7$), $5$ ($5$), $7$, $23$ ($4$ each) and $11,15,17,19,79$ (once each). The largest candidate is
+\[
+ N=767367059973695908389028616715231006249\approx2^{129.17},
+\]
+a square $h^2$ with $(N+1)/2=5^3y^2$, and $379\,\|\,N-1$.
+
+\emph{The third term.} For each candidate, $\odd(N-1)$ has a prime factor of exponent exactly one
+(Appendix~\ref{app:table}). For $45$ of them such a prime $p\le54\,121$ is found by trial division; the
+remaining $9$ have $N<2^{54}$ and are settled by EMW's fifth-root test (after removing all primes $p$ with
+$p^5$ at most the cofactor, a powerful cofactor must be a square or a cube) and, independently, by complete
+factorization. This proves Proposition~\ref{prop:finite}, hence Theorem~B, and with
+Section~\ref{sec:height} Theorem~A.
+
+\section{Verification}\label{sec:verify}
+
+\subsection{Checks by the original computation}
+\begin{enumerate}
+\item A brute force over $N=bh^2$ with exact powerfulness tests gives the same S1, S2a, S2b sets as the
+  lattice search at heights $2^{40},2^{48},2^{52},2^{56},2^{60}$ (up to 20 pairs), and every pair with
+  $Nb^3\le2^{60}$ is among the $K=132$ hits.
+\item $49$ pairs planted from orbits of the generalized Pell equations $\kappa z^3y^2-bh^2=1$
+  ($b\le23$, up to $N\approx2^{129.2}$) are all among the hits.
+\item Every odd powerful $N\le10^{11}$ is checked directly: none works.
+\item For $2^{18}\le b\le2^{22}$ at full height, a direct enumeration of $N=b^3k^2$ (about $10^8$
+  candidates) finds no pair, in agreement with the search.
+\end{enumerate}
+
+\subsection{Independent audit}\label{sec:audit}
+A separate audit (fresh context, code written independently of the original programs) tried to break the
+argument and the computation. Its main tools are two referees that share no code or method with the
+lattice search, applied to the \emph{relaxed} problem in which $b\mid h$ is not required. The relaxed
+problem has many solutions for every range of $b$, whereas the strict one has none for $b>79$. The search
+program with the single test $b^3\mid N'$ removed (all other code identical) must find every relaxed
+solution, because Sections~\ref{sec:lattices}-\ref{sec:enum} never use $b\mid h$ except in that test.
+\begin{enumerate}
+\item \emph{Sieve brute force.} For fixed $b$ and height $2^K$, a segmented sieve over odd $h$ with all
+  primes $p\le P$ and the Hensel lifts of the roots of $bh^2+1\equiv0\pmod{p^2}$ finds every relaxed
+  solution; after removing the recorded square factors, the cofactor has only prime factors $>P$ and is
+  $<P^5$, so it is powerful if and only if it is $1$, a square or a cube.
+\item \emph{Continued fractions.} Writing $M=v^3X^2$ with $v$ squarefree turns the relaxed equation into
+  $\kappa v^3X^2-bh^2=1$. Since $X/h-\sqrt{b/(\kappa v^3)}<1/(2h^2)$, Legendre's theorem makes $X/h$ a
+  convergent, so for each $(b,v)$ the continued fraction of $\sqrt{b/(\kappa v^3)}$ lists every solution
+  exactly. The strict equation is the same with $b^3k^2$ in place of $bh^2$.
+\end{enumerate}
+The outcomes, all at the full height $H=2^{132}$ unless stated:
+\begin{enumerate}\setcounter{enumi}{2}
+\item The relaxed search was run over every odd squarefree $b\in[1025,2^{18}]$. It produced
+  $14\,392$ distinct relaxed solutions, reaching $Nb^3=2^{131.996}$ ($1\,456$ rows above $2^{128}$, $7\,529$
+  with $N>2^{64}$, both degrees $r=2,3$ of the long vector). Every row was recomputed exactly, and none
+  is strict, in agreement with the original run.
+\item The continued-fraction referee, applied to all $105\,822$ such $b$ with $v\le40$ and to $1\,500$
+  sampled $b$ with $v\le2500$, produced $12\,129$ distinct solutions. All of them were found by the
+  lattice search, and conversely every lattice solution with cube part $v$ in range was found by the
+  referee.
+\item The sieve referee agrees exactly with the lattice search, type by type, for $360$ random
+  $b\in[1025,2^{18}]$ at reduced heights ($98$ solutions) and for $40$ values of $b$ between $2^{16}$ and
+  $2^{18}$ at full height ($15$ solutions, up to $1.7\cdot10^{10}$ values of $h$ each).
+\item On the strict problem, the continued-fraction referee returns exactly the $54$ candidates for every
+  $b\le2^{18}$ with $v\le60$, and nothing outside them for every $b\le2^{22}$ with $v\le30$.
+\item The original and relaxed programs give identical counts of points with $f=\pm1$ on test jobs,
+  and the strict hits are exactly the relaxed hits with $b^3\mid N'$. Ten jobs of the original run were
+  re-run from source and their logs reproduced byte for byte. The partition of the $1415$ jobs, all
+  $261$ hit rows and all $54$ certificates were re-verified from scratch.
+\end{enumerate}
+The audit found no defect in the mathematics, the constants or the code.
+
+\section{Formal verification of the deduction}
+The file \texttt{Erdos137K3.lean} (Lean~4.36, Mathlib) proves
+\[
+ \texttt{EMW\_main}\ \to\ \texttt{EMW\_progression\_sqrt3}\ \to\ \texttt{TheoremB}\ \to\
+ \forall n,\ \neg\,(\textstyle\prod_{x\in\texttt{Ioc}\,n\,(n+3)}x).\texttt{Powerful},
+\]
+where the three hypotheses transcribe Theorem~\ref{thm:emw-main}, Theorem~\ref{thm:emw-prog} (all five
+entries of the $C_2$ row, with $P$, $T$, $E_+$, $W_*$ as defined in EMW) and Theorem~B, and
+\texttt{Powerful} is the predicate of Formal Conjectures. It has no \texttt{sorry}, and
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+It does not formalize EMW or the search.
+
+\section{Trust base}
+Theorem~A depends on EMW Theorems~1.1 and~15.3, used as black boxes; EMW Theorem~1.1 for $d=1$ itself
+rests on Theorem~15.3 and EMW's own computer search. If EMW is withdrawn or corrected, Theorem~B still
+stands, and only the height bound needs replacing: any valid constant $C_2<15.71197$ in the column used here
+suffices. Theorem~B depends on the correctness of the reduction in Sections~\ref{sec:lattices}-\ref{sec:enum}
+and of our program, tested as described in Section~\ref{sec:verify}; compiler or hardware faults are not
+excluded by these tests beyond the agreement of independent methods.
+
+\subsection*{Acknowledgements and use of AI}
+The reduction, the search programs, the Lean file and this manuscript were developed with substantial
+assistance from AI systems (Anthropic's Claude models). The independent audit of
+Section~\ref{sec:audit} was carried out by a separate fresh-context instance of Claude Opus~5.5. The author
+has [to be confirmed by the author] checked the mathematics and is responsible for all errors.
+
+\subsection*{Code and data}
+Search and verification programs, job logs, candidate certificates and the Lean file: [repository URL to be
+inserted].
+
+\begin{thebibliography}{9}
+\bibitem{EMW} OpenAI, \emph{The Erd\H{o}s-Mollin-Walsh conjecture and gaps in powerful progressions},
+  preprint, December 14, 2026, \url{https://github.com/openai/math}.
+\bibitem{EP137} T.~F.~Bloom, \emph{Erd\H{o}s Problem \#137}, \url{https://www.erdosproblems.com/137}.
+\bibitem{ES75} P.~Erd\H{o}s and J.~L.~Selfridge, \emph{The product of consecutive integers is never a power},
+  Illinois J. Math. \textbf{19} (1975), 292-301.
+\bibitem{FC} Google DeepMind, \emph{Formal Conjectures},
+  \url{https://github.com/google-deepmind/formal-conjectures}, file
+  \texttt{FormalConjectures/ErdosProblems/137.lean}.
+\bibitem{G70} S.~W.~Golomb, \emph{Powerful numbers}, Amer. Math. Monthly \textbf{77} (1970), 848-852.
+\bibitem{MW86} R.~A.~Mollin and P.~G.~Walsh, \emph{A note on powerful numbers, quadratic fields and the
+  Pellian}, C. R. Math. Rep. Acad. Sci. Canada \textbf{8} (1986), 109-114.
+\end{thebibliography}
+
+\appendix
+\section{The 54 candidates}\label{app:table}
+Each row lists a candidate $N$ (an odd powerful $N$ with $(N+1)/\kappa$ powerful and $Nb^3\le2^{132}$),
+$\log_2N$, $b=b(N)$, its type, and a prime $p$ with $p\,\|\,\odd(N-1)$, so $(N-1)N(N+1)$ is not powerful.
+Every entry was re-verified with an independent implementation.
+
+{\footnotesize
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{2.95in}rrlr@{}}
+\toprule
+ & $N$ & $\log_2N$ & $b$ & type & $p$\\\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & \texttt{49} & 5.61 & 1 & S1 & 3 \\
+2 & \texttt{675} & 9.40 & 3 & S2a & 337 \\
+3 & \texttt{1681} & 10.72 & 1 & S1 & 3 \\
+4 & \texttt{12167} & 13.57 & 23 & S2b & 7 \\
+5 & \texttt{57121} & 15.80 & 1 & S1 & 3 \\
+6 & \texttt{1431125} & 20.45 & 5 & S1 & 357781 \\
+7 & \texttt{1940449} & 20.89 & 1 & S1 & 3 \\
+8 & \texttt{19740249} & 24.23 & 1 & S1 & 11 \\
+9 & \texttt{65918161} & 25.97 & 1 & S1 & 5 \\
+10 & \texttt{2239277041} & 31.06 & 1 & S1 & 5 \\
+11 & \texttt{4931691075} & 32.20 & 3 & S2a & 383 \\
+12 & \texttt{5425069447} & 32.34 & 7 & S2b & 643 \\
+13 & \texttt{76069501249} & 36.15 & 1 & S1 & 3 \\
+14 & \texttt{2584123765441} & 41.23 & 1 & S1 & 3 \\
+15 & \texttt{11968683934831} & 43.44 & 79 & S2a & 3 \\
+16 & \texttt{28821995554247} & 44.71 & 23 & S2b & 19 \\
+17 & \texttt{48689748233307} & 45.47 & 3 & S2a & 24344874116653 \\
+18 & \texttt{87784138523761} & 46.32 & 1 & S1 & 3 \\
+19 & \texttt{2982076586042449} & 51.41 & 1 & S1 & 3 \\
+20 & \texttt{17050177433963583} & 53.92 & 7 & S2a & 3583 \\
+21 & \texttt{36005300067391875} & 55.00 & 3 & S2a & 23 \\
+22 & \texttt{101302819786919521} & 56.49 & 1 & S1 & 5 \\
+23 & \texttt{2008417352949756125} & 60.80 & 5 & S1 & 19 \\
+24 & \texttt{3441313796169221281} & 61.58 & 1 & S1 & 5 \\
+25 & \texttt{33172543728943101125} & 64.85 & 5 & S1 & 251 \\
+26 & \texttt{46897872650144505125} & 65.35 & 5 & S1 & 19 \\
+27 & \texttt{116903366249966604049} & 66.66 & 1 & S1 & 3 \\
+28 & \texttt{3887785221910670811499} & 71.72 & 19 & S2a & 3 \\
+29 & \texttt{3971273138702695316401} & 71.75 & 1 & S1 & 3 \\
+30 & \texttt{68272646647195749782087} & 75.85 & 23 & S2b & 7 \\
+31 & \texttt{123077281502161146162249} & 76.70 & 1 & S1 & 79 \\
+32 & \texttt{134906383349641674153601} & 76.84 & 1 & S1 & 3 \\
+33 & \texttt{262867566742609807743075} & 77.80 & 3 & S2a & 47 \\
+34 & \texttt{4582845760749114225906049} & 81.92 & 1 & S1 & 3 \\
+35 & \texttt{32299775512096947759169225} & 84.74 & 1 & S1 & 3 \\
+36 & \texttt{155681849482120242006652081} & 87.01 & 1 & S1 & 5 \\
+37 & \texttt{191478489107270936785743375} & 87.31 & 15 & S2a & 18119 \\
+38 & \texttt{5288600036631339114000264721} & 92.09 & 1 & S1 & 5 \\
+39 & \texttt{9922557919251935832255612099} & 93.00 & 11 & S2a & 7 \\
+40 & \texttt{179656719395983409634002348449} & 97.18 & 1 & S1 & 3 \\
+41 & \texttt{1919144057009543164290193704675} & 100.60 & 3 & S2a & 577 \\
+42 & \texttt{2554676357655727907786187326407} & 101.01 & 7 & S2b & 3 \\
+43 & \texttt{5795614515903483168248122457297} & 102.19 & 17 & S1 & 13 \\
+44 & \texttt{6103039859426804588442079582561} & 102.27 & 1 & S1 & 3 \\
+45 & \texttt{63546770978485202245472331026967} & 105.65 & 7 & S2b & 54121 \\
+46 & \texttt{161722121962021270972777151960327} & 107.00 & 23 & S2b & 7 \\
+47 & \texttt{207323698501115372597396703458641} & 107.35 & 1 & S1 & 3 \\
+48 & \texttt{1536839682550020319802427382653125} & 110.24 & 5 & S1 & 179 \\
+49 & \texttt{7042902709178495863723045838011249} & 112.44 & 1 & S1 & 3 \\
+50 & \texttt{239251368413567743993986161788923841} & 117.53 & 1 & S1 & 5 \\
+51 & \texttt{8127503623352124799931806454985399361} & 122.61 & 1 & S1 & 5 \\
+52 & \texttt{14011290769703123885369432169674556675} & 123.40 & 3 & S2a & 191 \\
+53 & \texttt{276095871825558675453687433307714654449} & 127.70 & 1 & S1 & 3 \\
+54 & \texttt{767367059973695908389028616715231006249} & 129.17 & 1 & S1 & 379 \\
+\end{longtable}}
+
+\end{document}
