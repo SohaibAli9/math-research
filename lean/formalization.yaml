@@ -41,7 +41,7 @@ sources:
     author_endorsement: "not-contacted"
   - title: "Two rootings with identical expected bonsai counts"
     type: original-proof
-    relationship: formalizes
+    relationship: other
     note: >-
       Informal proof in results/bonsai-trees/PROOF.md and PROOF.pdf of
       SohaibAli9/math-research, independently checked computationally in
@@ -90,8 +90,8 @@ automation:
       tool_setup: >-
         Initial counterexample discovery and informal proof by GPT-6.3 Astra;
         independent informal and computational audit (74/74 checks) by Claude Opus 5.5;
-        complete Lean 4 formalization (3,211 lines) on leanprover/lean4:v4.34.1 with
-        Mathlib v4.34.1 written and verified by Gemini 4 Neon subagents.
+        complete Lean 4 formalization (3,211 lines) on leanprover/lean4:v4.36.0 with
+        Mathlib v4.36.0 written and verified by Gemini 4 Neon subagents.
       cost:
         wall_time: "under 20 minutes for Lean 4 formalization on 2026-12-15"
         spend_usd: "not tracked"
