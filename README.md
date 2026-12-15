@@ -2,7 +2,7 @@
 
 Unrefereed proofs, counterexamples, and reproducible verification suites for open mathematical conjectures, curated by Sohaib Ali.
 
-Every result on `main` comes with its primary source, exact proof or counterexample, standalone verification code, and an independent fresh-context adversarial audit. None of these results have external human peer review or Lean 4 formalization yet.
+Every result on `main` comes with its primary source, exact proof or counterexample, standalone verification code, and an independent fresh-context adversarial audit. Lillo and Rosas Conjecture 6.9 is formally verified in Lean 4 (zero `sorry`, standard axioms only); Kourovka 20.52 and 20.51 are not yet Lean-formalized. None of these results have external human peer review yet.
 
 ## Solved conjectures
 
@@ -10,14 +10,18 @@ Every result on `main` comes with its primary source, exact proof or counterexam
 | :--- | :--- | :--- | :--- | :--- |
 | **Kourovka Notebook Problem 20.52** (D. MacHale) | [Kourovka v51](https://arxiv.org/abs/1401.0300v51) · [FormalConjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Kourovka/20_52.lean) | **Disproved** (`m = 16,384` impossible; all other powers of two realized, including `2^34` and `2^64`) | Cross-provider + GAP audit PASS (24/24) · Lean: not yet | [Overview](results/kourovka-20-52/README.md) · [Proof](results/kourovka-20-52/PROOF.md) · [PDF](results/kourovka-20-52/Kourovka.pdf) · [Audit](results/kourovka-20-52/OPUS_AUDIT_20_52.md) |
 | **Kourovka Notebook Problem 20.51** (D. MacHale) | [Kourovka v51](https://arxiv.org/abs/1401.0300v51) · [FormalConjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Kourovka/20_51.lean) | **Proved** (every odd `t > 3` is `k(G)` for a finite non-abelian odd-order group; even supersolvable & metabelian) | Cross-provider audit PASS (20/20, see replay note below) · Lean: not yet | [Overview](results/kourovka-20-52/README.md) · [Proof](results/kourovka-20-52/CLASS_THEOREM.md) · [PDF](results/kourovka-20-52/Kourovka.pdf) · [Audit](results/kourovka-20-52/OPUS_AUDIT_20_51.md) |
-| **Lillo and Rosas Conjecture 6.9** | [arXiv:2612.18870v1](https://arxiv.org/abs/2612.18870v1) (Dec 11, 2026) | **Disproved** (134-vertex tree with two adjacent rootings having identical expected bonsai counts at every order, plus infinite family for all `n >= 164`, `n = 2 mod 6`) | Cross-provider audit PASS (74/74) · Lean: not yet | [Overview](results/bonsai-trees/README.md) · [Proof](results/bonsai-trees/PROOF.md) · [PDF](results/bonsai-trees/PROOF.pdf) · [Audit](results/bonsai-trees/OPUS_AUDIT.md) |
+| **Lillo and Rosas Conjecture 6.9** | [arXiv:2612.18870v1](https://arxiv.org/abs/2612.18870v1) (Dec 11, 2026) | **Disproved** (134-vertex tree with two adjacent rootings having identical expected bonsai counts at every order, plus infinite family for all `n >= 164`, `n = 2 mod 6`) | **Lean 4 verified** (`formal-complete`, zero `sorry`, standard axioms) · Cross-provider audit PASS (74/74) | [Overview](results/bonsai-trees/README.md) · [Proof](results/bonsai-trees/PROOF.md) · [PDF](results/bonsai-trees/PROOF.pdf) · [Lean 4](results/bonsai-trees/FORMALIZATION.md) · [Audit](results/bonsai-trees/OPUS_AUDIT.md) |
 
 ### Quick reproduction
 
-**Lillo and Rosas Conjecture 6.9 (runs in ~2 seconds with standard Python):**
+**Lillo and Rosas Conjecture 6.9 (Lean 4 kernel-verified + ~2-second Python check):**
 
 ```bash
-cd results/bonsai-trees
+# Lean 4 formal verification (zero sorry, standard axioms only)
+cd lean && lake exe cache get && lake build Bonsai69
+
+# Standalone Python check
+cd ../results/bonsai-trees
 python3 verification/verify.py
 python3 verification/audit.py
 python3 verification/identity.py
