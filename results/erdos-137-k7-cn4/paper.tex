@@ -1,0 +1,553 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\hyph}{-}
+\input{results_macros}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+\renewcommand{\thehypothesis}{H\arabic{hypothesis}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Oc}{\mathcal{O}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Wst}{W_{*}}
+\newcommand{\bw}{b_{w}}
+
+\begin{document}
+
+\title[Powerful consecutive products and powerful $\binom n4$]{Powerful products of at most seven consecutive integers and the powerful binomial coefficients $\binom{n}{4}$}
+
+\author{Sohaib Ali}
+\address{Independent researcher, Lahore, Pakistan}
+\email{sohaibali999@gmail.com}
+\urladdr{https://orcid.org/0009-0008-1829-9027}
+\date{Draft of 17 December 2026. Computational data: \ResultsGenerated.}
+
+\begin{abstract}
+A positive integer is powerful if every prime divisor occurs to at least the second power.
+Erd\H{o}s and Selfridge asked whether a product of $k\ge 3$ consecutive positive integers can ever be powerful
+(Erd\H{o}s Problem \#137). Granville asked for the powerful binomial coefficients $\binom nk$ with $3\le k\le n/2$.
+Assuming two explicit theorems of the recent preprint of OpenAI on the Erd\H{o}s-Mollin-Walsh conjecture
+(Theorems~1.1 and~15.3 there), we prove that no product of $k$ consecutive positive integers is powerful for
+$k\in\{3,4,5,6,7\}$, and that $\binom n4$ is powerful only for $n=4$. The second result uses only Theorem~15.3.
+The proofs combine a residue-class reduction, which settles $k=5$ and $k=7$ with no search, with explicit height
+bounds from Theorem~15.3 and a complete enumeration, in the style of the preprint, of lattice points in pairs of
+ideal lattices of imaginary quadratic fields $\Q(\sqrt{-B})$. The worst cases for $k=6$ and for $\binom n4$
+coincide: an odd centre exactly divisible by $3$, with field $\Q(\sqrt{-3\bw})$ and height bound $2^{139.0711691}$.
+All candidates found by the enumeration are certified individually.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A positive integer $N$ is \emph{powerful} if $p^2\mid N$ for every prime $p\mid N$ \cite{Go70}. We count $1$ as
+powerful, as in \cite{EMW,Go70}. Erd\H{o}s and Selfridge proved that a product of $k\ge2$ consecutive positive
+integers is never a perfect power \cite{ES75}, and conjectured that for $k\ge3$ it is never powerful either
+\cite{EP137}. Write
+\[
+ A(k):\qquad m(m+1)\cdots(m+k-1)\ \text{is not powerful for every integer } m\ge1 .
+\]
+In the formulation of Formal Conjectures \cite{FC} the product is over $(n,n+k]$ with $n\ge0$; the extra case
+$n=0$ is $k!$, which is never powerful for $k\ge2$ by Bertrand's postulate.
+
+Our inputs are two theorems of the preprint \cite{EMW} (below: EMW), quoted exactly in Section~\ref{sec:emw}.
+
+\begin{hypothesis}\label{hyp:main}
+EMW Theorem~1.1: if $n>d>0$ are integers and $n-d$, $n$, $n+d$ are powerful, then $d\ge3$.
+\end{hypothesis}
+\begin{hypothesis}\label{hyp:prog}
+EMW Theorem~15.3 with the constants $C_2(N,D)$ of its table, used on the interval $b=\sqrt3$ with $D=1$.
+\end{hypothesis}
+
+\begin{theorem}[Erd\H{o}s Problem \#137 for $k\le7$]\label{thm:main1}
+Assume Hypotheses~\ref{hyp:main} and~\ref{hyp:prog}, and the correctness of the computations C3, C4 and C6
+of Section~\ref{sec:comp}. Then $A(k)$ holds for $k=3,4,5,6,7$.
+\end{theorem}
+
+\begin{theorem}[Powerful $\binom n4$]\label{thm:main2}
+Assume Hypothesis~\ref{hyp:prog} and the correctness of the computations C3, C4 and C6 of
+Section~\ref{sec:comp}. For $n\ge4$, $\binom n4$ is powerful if and only if $n=4$. In particular no $\binom nk$ with
+$k=4\le n/2$ is powerful.
+\end{theorem}
+
+\noindent\textbf{Status of the computations.} C3 is complete and independently audited \cite{K3}.
+C4 and C6: \CertStatus.
+
+Theorem~\ref{thm:main1} for $k=3$ is the case treated in \cite{K3}; it is restated so that all cases rest on
+the same inputs. Theorem~\ref{thm:main2} does not use Hypothesis~\ref{hyp:main}: its residue-class reduction
+never invokes $A(3)$ or $A(4)$, only the outputs of the searches, whose completeness does not depend on EMW.
+
+\begin{remark}[What is and is not new]\label{rem:abc}
+Under the abc conjecture, for each fixed $k\ge3$ only finitely many products of $k$ consecutive integers are
+powerful, and Granville \cite{Gr99} showed that only finitely many $\binom nk$ with $3\le k\le n/2$ are powerful;
+the only known example is $\binom{50}{3}=140^2$. A proof of abc with computable constants has been announced
+\cite{OAabc}, but its constants are far too large for a search. The contribution here is \emph{effective}: the
+complete answer, ``never'', for $3\le k\le7$, and the complete list for $\binom n4$. The statement of
+\cite{EP137} quoting a formalised proof of the stronger conjecture of [Er82c] concerns block lengths beyond an
+ineffective threshold and does not settle any fixed small $k$.
+\end{remark}
+
+\noindent\textbf{Plan.} Section~\ref{sec:emw} quotes the inputs. Section~\ref{sec:local} gives the local
+reduction, which proves $A(5)$ and $A(7)$ from the smaller cases with no search and reduces $k=4$, $k=6$ and
+$\binom n4$ to finitely many residue classes. Section~\ref{sec:height} applies EMW Theorem~15.3 at a designated
+centre of each class. Section~\ref{sec:shapes} assigns each class to a search family. Section~\ref{sec:lattice}
+reduces each family to an enumeration of lattice points, following EMW Section~16. Section~\ref{sec:comp}
+describes the computations and certificates, Section~\ref{sec:proofs} completes the proofs, and
+Section~\ref{sec:trust} lists the trust base.
+
+\section{Notation and the inputs from EMW}\label{sec:emw}
+
+For a prime $p$, $v_p$ is the $p$-adic valuation. $P(m)=\prod_{p\,\|\,m}p$ is the product of the primes dividing
+$m$ exactly once, so $P(m)=1$ if and only if $m$ is powerful.
+
+\begin{definition}[EMW Definition 15.2]\label{def:weight}
+For a positive integer $j$ put $T(j)=\prod_{p^3\mid j}p$, $E_+(j)=\prod_{p^m\|j,\ m\ge4}p^{m-3}$ and
+$\Wst(j)=j\,T(j)^{3.09}E_+(j)^{1.801}$. For $p^m\| j$ the exponent of $p$ in $\Wst(j)/j$ is $0$ if $m\le2$
+and $3.09+1.801(m-3)\ge3$ if $m\ge3$.
+\end{definition}
+
+\begin{theorem}[EMW Theorem 15.3, interval $b=\sqrt3$]\label{thm:emw153}
+Put $Y=2-2/\sqrt3$, $R=7/\sqrt3$ and $A_0=2-19/(6\sqrt3)$. For coprime integers $N>D>0$,
+\[
+ A_0\log\Wst(N)< C_2(N,D)+Y\log P(N)+\frac R2\log P(N^2-D^2)+\frac{5R}{6}\log D,
+\]
+where for odd $D$ the constant $C_2(N,D)$ is $15.625$, $14.22431$, $13.1952$, $13.3491$ according as $v_2(N)=0$,
+$1$, $2$, $\ge3$ (and $12.823642$ for even $D$).
+\end{theorem}
+
+EMW states the theorem for two intervals with $A\log N+A_0\log(\Wst(N)/N)$ on the left; at $b=\sqrt3$ one has
+$A=A_0$. EMW states that the table entries are rounded up. Theorem numbers are those of the compiled preprint;
+we verified them against its source (Section~15 is the fifteenth section, and Definitions~15.1, 15.2 precede
+Theorem~15.3). We use only $D=1$, so the last term vanishes. Throughout,
+\[
+ \beta(\mathrm{col},P,P')=\frac{C_2(\mathrm{col})+Y\log P+\frac R2\log P'}{A_0\log2},
+\]
+so that Theorem~\ref{thm:emw153} with $D=1$ reads $\log_2\Wst(N)<\beta(\min(v_2(N),3),P(N),P(N^2-1))$.
+Here $A_0\in(0.17172414756,\,0.17172414757)$. The values of $\beta$ that occur are listed in
+Table~\ref{tab:beta}; each was evaluated in exact rational interval arithmetic and, independently, in
+60-digit decimal arithmetic.
+
+\begin{table}[ht]
+\centering\small
+\caption{Bounds $\log_2\Wst(c)<\beta$ from Theorem~\ref{thm:emw153} with $D=1$.}\label{tab:beta}
+\begin{tabular}{cccl}
+\toprule
+$(\mathrm{col},P(c),P(c^2-1))$ & $\beta$ (upper) & search height $K$ & used by\\
+\midrule
+$(1,2,3)$ & $143.0749033$ & $143.074904$ & $k=4$, worst classes\\
+$(0,3,1)$ & $139.0711691$ & $139.071170$ & $k=6$ and $\binom n4$, worst classes\\
+$(1,6,1)$ & $132.2260686$ & $132.226069$ & $k=6$ and $\binom n4$\\
+$(0,1,1)$ & $131.2693080$ & $132$ & $k=3$; $\binom n4$\\
+$(3,1,3)$ & $130.7996315$ & $130.799632$ & $k=4,6$; $\binom n4$\\
+$(2,1,3)$ & $129.5066813$ & $130.799632$ & $k=4,6$; $\binom n4$\\
+$(1,2,1)$ & $124.4242075$ & $124.424208$ & $k=4$; $\binom n4$\\
+$(3,3,1)$ & $119.9507968$ & $119.950797$ & $k=6$; $\binom n4$\\
+$(2,3,1)$ & $118.6578466$ & $119.950797$ & $k=6$; $\binom n4$\\
+$(3,1,1)$ & $112.1489357$ & $112.148936$ & $\binom n4$\\
+$(2,1,1)$ & $110.8559855$ & $112.148936$ & $\binom n4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The local reduction}\label{sec:local}
+
+\begin{lemma}\label{lem:local}
+Let $k\ge3$, $m\ge1$, and suppose $\Pi=\prod_{i<k}(m+i)$ is powerful.
+\begin{enumerate}
+\item[(a)] For every prime $p\ge k$ and every $i$, $v_p(m+i)\ne1$.
+\item[(b)] For every prime $p<k$, $\sum_i v_p(m+i)\ne1$.
+\item[(c)] If $S$ is a set of consecutive indices with $\sum_{i\in S}v_p(m+i)\ne1$ for every prime $p<k$, then
+$\prod_{i\in S}(m+i)$ is powerful.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A prime $p\ge k$ divides at most one of $k$ consecutive integers, so $v_p(\Pi)=v_p(m+i)$ for that $i$; this
+gives (a), and (b) is $v_p(\Pi)\ne1$. In (c), for $p\ge k$ the exponent of $p$ in the sub-product is $0$ or the
+exponent in the single multiple of $p$, which is not $1$ by (a); for $p<k$ use the hypothesis.
+\end{proof}
+
+A block is \emph{locally powerful} if it satisfies (b) for the primes $p<k$. The condition
+$\sum_{i\in S}v_p(m+i)=1$ holds if and only if exactly one term has $v_p=1$ and the others have $v_p=0$, so it
+depends only on $\min(v_p(m+i),2)$, hence only on $m\bmod p^2$.
+
+\begin{theorem}\label{thm:nosearch}
+$A(3)\wedge A(4)\Rightarrow A(5)$, and $A(3)\wedge A(4)\wedge A(5)\wedge A(6)\Rightarrow A(7)$.
+\end{theorem}
+
+\begin{proof}
+Let the $5$-block at $m$ be powerful. It is locally powerful at $2$ and $3$, a property of $m\bmod 36$. For each of
+the $36$ residues, either the block is not locally powerful or it has a locally powerful sub-block of length $3$
+or $4$; this is a finite check (of the $28$ locally powerful residues, $18$ have such a sub-block of length $3$
+and $10$ one of length $4$). By Lemma~\ref{lem:local}(c) that sub-block has powerful product and starts at an
+integer $\ge1$, contradicting $A(3)$ or $A(4)$. For $k=7$ the same argument runs over $m\bmod 900$ with the primes
+$2,3,5$ and sub-blocks of lengths $3$ to $6$; all $468$ locally powerful residues have such a sub-block.
+\end{proof}
+
+The same enumeration, applied to $k=4$ (using $A(3)$) and $k=6$ (using $A(3)$, $A(4)$, $A(5)$), leaves the
+\emph{residual classes}: locally powerful blocks with no locally powerful sub-block of length $3$ to $k-1$.
+For $\binom n4$ we put $m=n-3$, so that $\binom n4=m(m+1)(m+2)(m+3)/24$.
+
+\begin{lemma}\label{lem:binom-local}
+Let $n\ge5$ and $m=n-3$. If $\binom n4$ is powerful then $v_p(m+i)\ne1$ for every prime $p\ge5$ and every $i$,
+$\sum_iv_2(m+i)\ne4$ and $\sum_iv_3(m+i)\ne2$.
+\end{lemma}
+
+\begin{proof}
+A prime $p\ge5$ divides at most one term and does not divide $24$. Also $v_2\binom n4=\sum_iv_2(m+i)-3$ and
+$v_3\binom n4=\sum_iv_3(m+i)-1$, and neither may equal $1$.
+\end{proof}
+
+Among four consecutive integers, the multiple of $4$ carries $v_2=\sum_iv_2(m+i)-1$, so the $2$-adic condition
+says that its valuation is not $3$. At $3$, either a single term is divisible by $3$ and its valuation is not $2$,
+or $3\mid m$ and $3\mid m+3$, one of them has $v_3=1$, and the other must have $v_3\ge2$. These conditions
+depend on $m\bmod 2^4\cdot3^3=432$.
+
+\begin{proposition}\label{prop:classes}
+The residual classes are:
+\begin{enumerate}
+\item for $k=4$: $m\bmod36\in\{3,9,12,21,24,30\}$, that is, $12$ classes modulo $72$ (Appendix~\ref{app:k4});
+\item for $k=6$: $256$ classes modulo $3600$ (the data used are $\min(v_2,4)$, $\min(v_3,2)$, $\min(v_5,2)$);
+\item for $\binom n4$: $240$ classes of $m$ modulo $432$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Finite enumeration over a full period. It was carried out by two independent programs, written without shared
+code, which agree class by class (Section~\ref{sec:comp}).
+\end{proof}
+
+\section{The height bound at a designated centre}\label{sec:height}
+
+Let $B$ be a powerful $k$-block ($k\in\{4,6\}$) or the four terms of a powerful $\binom n4$, $n\ge8$. An
+\emph{interior centre} is a term $c=m+i$ with $1\le i\le k-2$, so that $c\pm1$ also lie in the block.
+
+\begin{proposition}\label{prop:height}
+Let $c$ be an interior centre and let $L$ be the set of local primes ($\{2,3\}$ for $k=4$ and for $\binom n4$,
+$\{2,3,5\}$ for $k=6$). Then
+\[
+ P(c)=\prod_{p\in L,\ v_p(c)=1}p,\qquad
+ P(c^2-1)=\prod_{p\in L\setminus\{2\},\ v_p(c-1)+v_p(c+1)=1}p,
+\]
+and $\log_2\Wst(c)<\beta(\min(v_2(c),3),P(c),P(c^2-1))$.
+\end{proposition}
+
+\begin{proof}
+A prime outside $L$ is at least $k$ (resp.\ at least $5$ and prime to $24$) and so is never simple in $c$, $c-1$ or
+$c+1$ by Lemma~\ref{lem:local}(a) or Lemma~\ref{lem:binom-local}. An odd prime divides at most one of $c\pm1$.
+The prime $2$ is never simple in $c^2-1$, which is odd or divisible by $8$. Now apply Theorem~\ref{thm:emw153}
+with $N=c\ge2$ and $D=1$.
+\end{proof}
+
+All quantities in Proposition~\ref{prop:height} are fixed by the residual class. The \emph{designated centre}
+of a class is the interior centre with the smallest bound; there are no ties with different data.
+
+\begin{table}[ht]
+\centering\small
+\caption{Number of residual classes at each bound of Table~\ref{tab:beta}, at the designated centre.}\label{tab:hist}
+\begin{tabular}{cccc}
+\toprule
+$(\mathrm{col},P(c),P(c^2-1))$ & $k=4$ (mod $72$) & $k=6$ (mod $3600$) & $\binom n4$ (mod $432$)\\
+\midrule
+$(1,2,3)$ & 4 & 0 & 0\\
+$(0,3,1)$ & 0 & 48 & 36\\
+$(1,6,1)$ & 0 & 64 & 36\\
+$(0,1,1)$ & 0 & 0 & 18\\
+$(3,1,3)$ & 2 & 40 & 18\\
+$(2,1,3)$ & 2 & 40 & 36\\
+$(1,2,1)$ & 4 & 0 & 30\\
+$(3,3,1)$ & 0 & 32 & 12\\
+$(2,3,1)$ & 0 & 32 & 24\\
+$(3,1,1)$ & 0 & 0 & 10\\
+$(2,1,1)$ & 0 & 0 & 20\\
+\midrule
+total & 12 & 256 & 240\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Shapes of the centre and the covering searches}\label{sec:shapes}
+
+Write the designated centre as $c=Bh^2$ with $B$ squarefree, and put $\bw=B/\gcd(B,6)$.
+
+\begin{lemma}\label{lem:bw}
+$\bw\mid h$. Hence $\bw^3\mid c$ and $c\,\bw^3\le\Wst(c)$.
+\end{lemma}
+
+\begin{proof}
+Let $p\mid\bw$, so $p\ge5$ and $v_p(c)=1+2v_p(h)$ is odd. For $p\ge7$, and for $p=5$ when $k=4$ or in the
+binomial case, Lemma~\ref{lem:local}(a) or Lemma~\ref{lem:binom-local} gives $v_p(c)\ne1$; for $p=5$ and $k=6$
+the residual class itself has $v_5(c)\ne1$ (checked class by class). So $v_p(c)\ge3$ and $p\mid h$. Each such
+$p$ contributes at least $p^3$ to $\Wst(c)/c$ (Definition~\ref{def:weight}).
+\end{proof}
+
+\begin{lemma}\label{lem:neighbour}
+\begin{enumerate}
+\item[(a)] If $c$ is even, then $c+1=\kappa M$ with $M$ odd and powerful, where $\kappa=3$ if $v_3(c+1)=1$ (and
+then $3\nmid M$) and $\kappa=1$ otherwise.
+\item[(b)] If $c$ is odd, then $h$ is odd, $c\equiv B\pmod 8$, and with $e=v_2(c+1)$ the number $c$ is of type
+S1 ($e=1$, $B\equiv1\bmod4$, $M=(c+1)/2$ odd), S2a ($e=2$ or $e\ge4$, $B\equiv3\bmod 4$, $M=(c+1)/4$) or S2b
+($e=3$, $B\equiv7\bmod8$, $M=(c+1)/8$ odd), and in each case $M$ is powerful.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The odd part of $c+1$ has no simple prime $p\ge5$ (Lemma~\ref{lem:local}(a), Lemma~\ref{lem:binom-local}, and for
+$p=5$, $k=6$, a check on the class), and $v_3(c+1)\ne1$ unless $c$ is even and $\kappa=3$ (a check on the class;
+if $3\mid c$ it is automatic). Part (b) is the $2$-adic analysis of \cite{K3}: for odd $h$, $h^2\equiv1\pmod8$.
+In type S2a with $e\ge4$, $M=2^{e-2}\cdot\mathrm{odd}(c+1)$ is powerful since $e-2\ge2$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\caption{Search families. Each searches all squarefree $B$ in the given class with $g\,\bw^6\le H$, where
+$H=\lceil2^K\rceil$ and $c\ge g\,\bw^3$; ``fields'' is the number of fields $\Q(\sqrt{-B})$ in range.}\label{tab:fam}
+\begin{tabular}{llllrr}
+\toprule
+family & centre & $B$ & neighbour & $K$ & fields\\
+\midrule
+k3 (S1, S2a, S2b) \cite{K3} & odd, $3\nmid c$ & odd & S-type & $132$ & 1699889\\
+k4 E & even & $\equiv2\bmod4$, $3\nmid B$ & $\kappa\in\{1,3\}$ & $143.07$, $124.42$ & 4082764\\
+k4 P, Q & even & $\equiv1,3\bmod4$, $3\nmid B$ & $\kappa\in\{1,3\}$ & $130.80$ & 880862\\
+TA & odd, $3\,\|\,c$ & $\equiv9\bmod12$ & S1 & $139.07$ & 1201476\\
+TB & odd, $3\,\|\,c$ & $\equiv3\bmod12$ & S2a, S2b & $139.07$ & 1201397\\
+UE & even, $3\mid B$ & $\equiv6\bmod12$ & $\kappa=1$ & $132.23$ & 970802\\
+UP, UQ & even, $3\mid B$ & $\equiv9,3\bmod12$ & $\kappa=1$ & $119.95$ & 209456\\
+VP, VQ & even & $\equiv5,11\bmod12$ & $\kappa=1$ & $112.15$ & 51078\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each family $F$ let $S_F$ be the set of integers $c\ge2$ with $c=Bh^2$, $B$ in the class of $F$, $\bw\mid h$,
+$c$ and $c+1$ of the shape of $F$, and $c\,\bw^3<H_F$. The k4 families carry in addition a key
+$(B\bmod3,\kappa)\in\{(1,1),(2,3),(2,1)\}$, with $K=143.074904$ for E$(1,1)$, E$(2,3)$, $K=124.424208$ for
+E$(2,1)$, and $K=130.799632$ for P and Q with keys $(1,1)$, $(2,3)$.
+
+\begin{proposition}[Covering]\label{prop:cover}
+Let $c$ be the designated centre of a residual class of Proposition~\ref{prop:classes}, arising from a powerful
+block or binomial coefficient. Then $c$ lies in some $S_F$ whose height satisfies $\beta<K_F$; specifically:
+for $k=4$, in a k4 set; for $k=6$, in TA, TB, UE, UP, UQ or a k4 set; for $\binom n4$, in any family of
+Table~\ref{tab:fam}, the k3 sets being used only in types S1 and S2a.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:bw} and~\ref{lem:neighbour} the shape of $c$ and $c+1$ is determined by the $2$- and
+$3$-adic data of the class, except for $B\bmod 4$ when $v_2(c)\ge4$ and $B\bmod3$ when $9\mid c$; in those
+cases every possibility is assigned. Since the prime-to-$6$ parts satisfy $B'\equiv c'\pmod{24}$, the class of $B$
+modulo $12$ is read off from $c$. The assignment and the inequality $\beta<K_F$ were verified for every residual
+class by two independent programs; the second lifted each class through $2592$ residues $c+Qt$ and assigned each
+lift from its own factorisation at $2$ and $3$. No lift is uncovered. Finally $c\,\bw^3\le\Wst(c)<2^\beta<H_F$.
+\end{proof}
+
+\section{Reduction to an enumeration of lattice points}\label{sec:lattice}
+
+This section follows EMW Section~16 and \cite{K3}; we state the version needed for all families at once.
+Fix a squarefree $B\ge1$, $\omega=\sqrt{-B}$, and the maximal order $\Oc$ of $\Q(\omega)$: $\Oc=\Z[\omega]$ if
+$B\equiv1,2\pmod4$, and $\Oc=\Z[\theta]$, $\theta=(1+\omega)/2$, if $B\equiv3\pmod 4$. For an ideal $\Lambda$ of
+index $e$, the \emph{normalized norm} $q(u)=\Nm(u)/e$ is a positive definite integral binary quadratic form.
+
+For $c=Bh^2$ put $\eta=1+h\omega$ (even $c$, and type S1) or $\eta=(1+h\omega)/2$ (types S2a, S2b), so that
+$\Nm(\eta)=1+Bh^2=c+1$ resp.\ $(c+1)/4$, and $\Tr\eta\in\{2,1\}$.
+
+\begin{lemma}[Divisor ideals]\label{lem:div}
+For a divisor $u$ of $M$ (odd where $\Tr\eta=2$) put $K_u=(u,\eta)$. Then $K_u\bar K_u=u\Oc$ and $K_uK_v=K_{uv}$
+for $uv\mid M$. Moreover $K_M=\eta\Oc$ for $\kappa=1$ and for S2a; $\mathfrak pK_M=\eta\Oc$ for $\kappa=3$, with
+$\mathfrak p=(3,1+\omega)$ after replacing $h$ by $-h$ if necessary; $IK_M=\eta\Oc$ in S1 with $I=(2,1+\omega)$;
+and $\mathfrak qK_M=\eta\Oc$ in S2b with $\mathfrak q=(2,\theta)$, $h\equiv1\pmod4$.
+\end{lemma}
+
+\begin{proof}
+$K_u\bar K_u$ is generated by multiples of $u$ and contains $u^2$ and $u\Tr\eta$, hence $u$. The product
+formula follows similarly from $\eta^2=\Tr(\eta)\eta-\Nm(\eta)$. For $\kappa=3$: $3\nmid h$ (else
+$c+1\equiv1\bmod 3$), so $B\equiv2\pmod3$, the prime $3$ splits, $\mathfrak p\bar{\mathfrak p}=3\Oc$, and
+$\eta\equiv1-h\pmod{\mathfrak p}$. The remaining cases are \cite[Lemma~6.1]{K3}. In each case both sides have the
+same norm and one contains the other.
+\end{proof}
+
+\begin{lemma}[Two lattices; EMW Lemma \emph{V:two}]\label{lem:two}
+Let $X,Y\subseteq\Oc$ be ideals with $X^2Y^3=\beta\Oc$. There are an ideal $J$ with $J\bar J=a\Oc$, contained in
+no $k\Oc$ with $k>1$, such that $\Nm(g)\ge a^2$ for $0\ne g\in J$, and elements $t,s$ with $XJ^3=t\Oc$,
+$Y\bar J^2=s\Oc$ and $t^2s^3=a^6\beta$.
+\end{lemma}
+
+Write $M=D^2E^3$ and apply Lemma~\ref{lem:two} with $X=K_D$, $Y=K_E$, adjoining the ideal above $2$ or $3$ of
+Lemma~\ref{lem:div} to $X$ and $Y$ as in \cite[Section~6.3]{K3} and EMW. Then $t$ and $s$ lie in explicit ideals
+$\Lambda_t,\Lambda_s$ built from $J$ (and $\mathfrak p$, $I$ or $\mathfrak q$), and in every case
+\[
+ q(t)^2q(s)^3=M .
+\]
+By reduction theory $J=\Z a+\Z(x+\omega)$ with $ac=x^2+B$, $|2x|\le a\le c$, or $J=\Z a+\Z(x+\theta)$ with
+$4ac=(2x+1)^2+B$, $|2x+1|\le a\le c$; hence $3a^2\le4B$ resp.\ $3a^2\le B$. Conjugation fixes the data when
+$\kappa=1$ and in S1 and S2a, so one sign of $x$ suffices there; for $\kappa=3$ and S2b both signs are searched.
+
+\begin{proposition}[Search equation and its converse]\label{prop:search}
+Let $F(t_1,t_2;s_1,s_2,s_3)=\Tr(t_1t_2s_1s_2s_3)/\delta$ with $\delta=\delta_0a^6$, where $\delta_0$ and a target
+$\tau\in\{1,2\}$ are fixed by the family ($\delta_0=2,18$ in $\Z[\omega]$ and $1,9$ in $\Z[\theta]$ for
+$\kappa=1,3$; $\delta_0=4,1,4$ for S1, S2a, S2b). Then $F$ is integer valued on $\Lambda_t^2\times\Lambda_s^3$,
+the vectors of Lemma~\ref{lem:two} satisfy $F(t,t;s,s,s)=\pm\tau$ and $q(t)^2q(s)^3\le L$, where
+$L=\lfloor(\lfloor H/\bw^3\rfloor+1)/\kappa\rfloor$, and conversely every solution gives
+$\kappa\,q(t)^2q(s)^3-1=Bh'^2$ for an integer $h'$.
+\end{proposition}
+
+\begin{proof}
+Let $\varepsilon=a^6,\,9a^6,\,2a^6,\,a^6,\,4a^6$ in the cases $\kappa=1$, $\kappa=3$, S1, S2a, S2b, so that
+$\Lambda_t^2\Lambda_s^3\subseteq\varepsilon\Oc$ and $t^2s^3=\varepsilon\eta$ for the vectors of
+Lemma~\ref{lem:two}. Integrality follows since $\Tr(\varepsilon\Oc)\subseteq\delta\Z$, and the value is
+$\Tr(\varepsilon\eta)/\delta=\tau$. Conversely $y=t^2s^3/\varepsilon$ lies in $\Oc$ with $\Tr y=\pm\Tr\eta$,
+which forces $y=\pm1+h'\omega$ (resp.\ $(\pm1+h'\omega)/2$); comparing norms gives the claim. Details are as in
+\cite[Lemmas~6.4, 6.5]{K3} and EMW Section~16.
+\end{proof}
+
+\noindent\textbf{Enumeration.} Since $q(t)^2q(s)^3\le L$, one of $q(t),q(s)$ is at most $L^{1/5}$. For each
+lattice pair we take a Gauss-reduced basis and three unimodular cones on which $q$ is monotone, enumerate all
+primitive short vectors with $q\le\lfloor L^{1/5}\rfloor$ (discarding norms not prime to $2B$, resp.\ $6B$, which
+cannot divide $M$), and for each find all long vectors $w$ with $f(w)=F=\pm\tau$ and $q(w)$ bounded, by a
+Stern-Brocot recursion with two exact pruning tests: a norm test, and a sign test (if all coefficients of the
+binary form $f$ on a cone have one sign then $|f|\ge|f(u+v)|$ on its interior, so the cone is discarded when
+$|f(u+v)|>\tau$). Every solution is re-tested exactly: $c'\ge2$, parity, $\bw^3\mid c'$ and $c'\bw^3\le H$.
+
+\begin{theorem}[Completeness]\label{thm:complete}
+For each family $F$, the output of the enumeration over all $B$ and $a$ in range contains $S_F$.
+\end{theorem}
+
+\begin{proof}
+Lemmas~\ref{lem:div}, \ref{lem:two} and Proposition~\ref{prop:search} attach to each $c\in S_F$ a pair $(t,s)$
+satisfying the search conditions in lattices with parameters $(B,a,x)$ in range, and the enumeration finds every
+such pair.
+\end{proof}
+
+\section{Computations and certificates}\label{sec:comp}
+
+All search programs use exact, overflow-checked integer arithmetic (64, 128 and 256 bits), abort on any failed
+exact division or index check, and print every solution. The job lists partition the parameter ranges, and a
+verifier re-derives the partition from the log names.
+
+\begin{description}
+\item[C3] The $k=3$ search \cite{K3}: odd $N$ with $Nb^3\le2^{132}$, $1415$ jobs, about $9.5$ CPU hours,
+$54$ distinct candidates, each with a witness. Independently audited.
+\item[C4] The $k=4$ search, families E, P, Q: $2729$ jobs. Jobs completed: \KfourJobsDone. CPU time:
+\KfourCPUh\ hours (wall \KfourWallh). Hit rows: \KfourHitRows; distinct candidates: \KfourCands; largest:
+$2^{\KfourMaxBits}$. Verifier: \KfourVerify. Items certified by the fallback of Lemma~\ref{lem:witness}:
+\KfourFallback.
+\item[C6] The shared $k=6$ and $\binom n4$ search, families TA, TB, UE, UP, UQ, VP, VQ: $4758$ jobs. Jobs
+completed: \KsixJobsDone. CPU time: \KsixCPUh\ hours (wall \KsixWallh). Hit rows: \KsixHitRows; distinct new
+candidates: \KsixCands; largest: $2^{\KsixMaxBits}$. Candidates re-examined from C4: \KsixKfourCands; from C3:
+\KsixKthreeCands. Planted solutions recovered: \KsixPlanted. Verifier: \KsixVerify. Items certified by the
+fallback: \KsixFallback.
+\end{description}
+
+\noindent Total distinct candidates examined: \TotalCands. Total CPU time of C3, C4, C6: \TotalCPUh\ hours.
+Candidates for which a block or binomial coefficient is powerful: \FinalHitList.
+
+\noindent SHA-256 of the C4 logs: \texttt{\small\KfourShaA}\\ \hspace*{8.6em}\texttt{\small\KfourShaB}\\
+SHA-256 of the C6 logs: \texttt{\small\KsixShaA}\\ \hspace*{8.6em}\texttt{\small\KsixShaB}
+
+\medskip\noindent\textbf{Validation.} Before the production runs, each solver was compared with an independent
+brute force (no shared code) on exact solution sets at uniform heights $2^{20}$ to $2^{52}$, in strict mode and
+with the $\bw^3\mid c$ filter removed; all $119$ family comparisons for C6 and all comparisons for C4 agree, and
+every sub-search path is exercised. Solutions planted from orbits of the Pell equations $\kappa z^3y^2-Bh^2=1$
+were all recovered at heights up to $2^{139}$. A direct search for $m,n\le10^6$ finds no powerful block of
+length $3$ to $7$ and no powerful $\binom n4$ with $n\ge5$.
+
+\begin{lemma}[Witnesses]\label{lem:witness}
+A $k$-block, $k\in\{4,6\}$, is not powerful if a local prime ($2,3$, and $5$ for $k=6$) has total exponent $1$,
+or if some term has a prime $q\ge k+1$ with $v_q=1$. $\binom n4$ is not powerful if
+$\sum v_2(n-3+i)=4$, or $\sum v_3(n-3+i)=2$, or some term has a prime $q\ge5$ with $v_q=1$.
+\end{lemma}
+
+The primary verifier finds such $q$ by trial division to $2\cdot10^6$, followed by a cofactor test: a cofactor
+$z<p^5$ with all prime factors $\ge p$ is powerful only if it is $1$, a square or a cube. When this fails (for
+instance when a term is a large prime), the fallback factors the term and proves the primality of $q$ by
+deterministic Miller-Rabin to the first $13$ prime bases for $q<3.3\cdot10^{24}$, and by a recursive Pocklington
+certificate otherwise; each certificate is re-checked independently of the factoring code. For example, one
+planted member of UQ ($B=3$, $c\approx2^{120}$) gives $n=1005965416935259005706408914025525250$, where
+$n-3$ is prime with a Pocklington certificate, so $v_{n-3}\binom n4=1$.
+
+\section{Proofs of the main theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main1}]
+$A(3)$ is \cite{K3}. Suppose a $4$-block is powerful. By $A(3)$ and Lemma~\ref{lem:local} its class is residual
+(Proposition~\ref{prop:classes}), so its designated centre $c$ lies in a k4 set $S_F$
+(Proposition~\ref{prop:cover}), hence in the output of C4 (Theorem~\ref{thm:complete}). But each candidate of C4
+has a witness for both $4$-blocks through it (Lemma~\ref{lem:witness}), a contradiction. So $A(4)$ holds, and
+$A(5)$ follows from Theorem~\ref{thm:nosearch}. For $k=6$ the same argument, using $A(3)$, $A(4)$, $A(5)$ and
+the outputs of C4 and C6, shows that the designated centre of a powerful $6$-block is a candidate of C4 or C6;
+every candidate has a witness for each $6$-block in which it is an interior term. So $A(6)$ holds, and $A(7)$
+follows from Theorem~\ref{thm:nosearch}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main2}]
+For $n=4,5,6,7$, $\binom n4=1,5,15,35$. Let $n\ge8$ and suppose $\binom n4$ powerful. By
+Lemma~\ref{lem:binom-local} the class of $m=n-3$ is residual, so its designated centre $c\in\{n-2,n-1\}$ lies
+in a set of C3, C4 or C6 (Propositions~\ref{prop:height}, \ref{prop:cover}; Theorem~\ref{thm:complete} and
+\cite{K3}). Every candidate of the three computations has a witness for $\binom{c+1}4$ and $\binom{c+2}4$, a
+contradiction. Hypothesis~\ref{hyp:main} was not used.
+\end{proof}
+
+\section{Trust base and caveats}\label{sec:trust}
+
+\begin{enumerate}
+\item \emph{EMW.} The preprint \cite{EMW} appeared on 14 December 2026, is unrefereed, and its analytic part is
+not formalised. Theorem~\ref{thm:main1} uses Theorems~1.1 and~15.3; Theorem~1.1 with $d=1$ rests in turn on
+Theorem~15.3 and EMW's own computer search. Theorem~\ref{thm:main2} uses only Theorem~15.3.
+\item \emph{Margins.} Each search height exceeds the corresponding bound $\beta$ by less than $10^{-6}$ bits
+(Table~\ref{tab:beta}), which corresponds to a tolerance of about $10^{-7}$ in $C_2$. The results therefore depend
+on the printed constants of Theorem~\ref{thm:emw153} exactly; EMW states that they are rounded up, and we checked
+that its four odd-$D$ entries are consistent with its formula for the dependence on $v_2(N)$. For $k=3$ the
+margin is $0.72$ bits.
+\item \emph{Programs.} Correctness of the enumeration rests on Sections~\ref{sec:lattice} and~\ref{sec:comp}
+and on the validation described there; the programs are not formally verified.
+\item \emph{Certificates.} Each non-powerfulness witness is a short certificate that can be re-checked by
+integer arithmetic alone.
+\end{enumerate}
+
+\appendix
+\section{The twelve residual classes for \texorpdfstring{$k=4$}{k = 4}}\label{app:k4}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{cccccc}
+\toprule
+$m\bmod72$ & centre & $v_2(c)$ & $(\mathrm{col},P(c),P(c^2-1))$ & $\beta$ & $c\bmod3$\\
+\midrule
+3 & $m+1$ & 2 & $(2,1,3)$ & 129.5066813 & 1\\
+9, 45 & $m+1$ & 1 & $(1,2,1)$ & 124.4242075 & 1\\
+12, 48 & $m+2$ & 1 & $(1,2,3)$ & 143.0749033 & 2\\
+21, 57 & $m+1$ & 1 & $(1,2,3)$ & 143.0749033 & 1\\
+24, 60 & $m+2$ & 1 & $(1,2,1)$ & 124.4242075 & 2\\
+30 & $m+2$ & $\ge3$ & $(3,1,3)$ & 130.7996315 & 2\\
+39 & $m+1$ & $\ge3$ & $(3,1,3)$ & 130.7996315 & 1\\
+66 & $m+2$ & 2 & $(2,1,3)$ & 129.5066813 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Statement on methodology}
+This work was carried out with extensive use of AI systems, which were used to explore the reductions, write the C++ lattice solvers and Python verification scripts, conduct independent fresh-context theory and C++ solver audits, and prepare this manuscript. Every residue-class table, height bound, and covering family was re-derived from scratch by independent audit code, and the C++ solvers were checked against an independent exact Python enumerator ($35/35$ runs identical, $69/69$ boundary checks). At the time of writing, the arguments and computations have not been reviewed by independent human experts, and the main theorems remain conditional on the unrefereed preprint~\cite{EMW}. The author takes accountability for the content and any errors.
+
+\section*{Data availability}
+{\sloppy Programs, verification suites, witness certificates, and the independent theory and C++ solver audits are archived in the public repository \url{https://github.com/SohaibAli9/math-research} under \texttt{results/erdos-137-k7-cn4} (companion $k=3$ archive in \texttt{results/erdos-137-k3}, \href{https://doi.org/10.5281/zenodo.25304086}{doi:10.5281/zenodo.25304086}). The values in Section~\ref{sec:comp} are generated from the job logs by \texttt{populate\_results.py}.\par}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

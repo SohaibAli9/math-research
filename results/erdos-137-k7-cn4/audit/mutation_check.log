@@ -1,0 +1,298 @@
+PASS k4 E strict  {"ref": 11, "solver": 11, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "72", "retry": "0", "wide": "0"}}
+FAIL boundary k4 E/k1b strict c=384199200 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k1b strict c=228167522 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k3 strict c=2 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k1b strict c=8 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 P strict  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "31", "retry": "0", "wide": "0"}}
+FAIL boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 Q strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "16", "retry": "0", "wide": "0"}}
+PASS k4 E relax  {"ref": 22, "solver": 22, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "101", "retry": "0", "wide": "0"}}
+FAIL boundary k4 E/k1b relax c=11309768 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k3 relax c=2328482 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k3 relax c=2 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k1b relax c=8 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 P relax  {"ref": 4, "solver": 4, "extra_documented": 1, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "45", "retry": "0", "wide": "0"}}
+FAIL boundary k4 P/k1 relax c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1b relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1b relax c=80 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1b relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 Q relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "38", "retry": "0", "wide": "0"}}
+FAIL boundary k4 Q/k1b relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 Q/k1 relax c=124 B=31  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 TA strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "18"}}
+PASS k6 TB strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "44", "retry": "0", "wide": "0", "pairs": "18"}}
+FAIL boundary k6 TB/S2a strict c=25421763 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a strict c=131043 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a strict c=3 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a strict c=675 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UE strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "48", "retry": "0", "wide": "0", "pairs": "36"}}
+FAIL boundary k6 UE/UE strict c=23049600 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=235224 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=24 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=2400 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UP strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "14", "retry": "0", "wide": "0", "pairs": "18"}}
+PASS k6 UQ strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "48", "retry": "0", "wide": "0", "pairs": "8"}}
+FAIL boundary k6 UQ/UQ strict c=354079488 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ strict c=1825200 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ strict c=48 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ strict c=9408 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 VP strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "14", "retry": "0", "wide": "0", "pairs": "9"}}
+PASS k6 VQ strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "6", "retry": "0", "wide": "0", "pairs": "3"}}
+PASS k6 TA relax  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "70"}}
+PASS k6 TB relax  {"ref": 10, "solver": 10, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "49", "retry": "0", "wide": "0", "pairs": "87"}}
+FAIL boundary k6 TB/S2a relax c=25421763 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a relax c=131043 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a relax c=3 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a relax c=15 B=15  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UE relax  {"ref": 13, "solver": 13, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "70", "retry": "0", "wide": "0", "pairs": "122"}}
+FAIL boundary k6 UE/UE relax c=23049600 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=235224 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=24 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=120 B=30  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UP relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "30", "retry": "0", "wide": "0", "pairs": "70"}}
+FAIL boundary k6 UP/UP relax c=3024 B=21  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=528 B=33  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UQ relax  {"ref": 5, "solver": 5, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "54", "retry": "0", "wide": "0", "pairs": "37"}}
+FAIL boundary k6 UQ/UQ relax c=1825200 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ relax c=9408 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ relax c=48 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ relax c=624 B=39  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 VP relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "24", "retry": "0", "wide": "0", "pairs": "37"}}
+FAIL boundary k6 VP/VP relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=80 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 VQ relax  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "18", "retry": "0", "wide": "0", "pairs": "21"}}
+FAIL boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+MUTANT M1 height boundary > -> >=: CAUGHT (52 failing tests; first: boundary k4 E/k1b strict c=384199200 B=2)
+PASS k4 E strict  {"ref": 11, "solver": 11, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "72", "retry": "0", "wide": "0"}}
+FAIL boundary k4 E/k1b strict c=384199200 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k1b strict c=228167522 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k3 strict c=2 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k1b strict c=8 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 P strict  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "31", "retry": "0", "wide": "0"}}
+FAIL boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 Q strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "16", "retry": "0", "wide": "0"}}
+PASS k4 E relax  {"ref": 22, "solver": 22, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "101", "retry": "0", "wide": "0"}}
+FAIL boundary k4 E/k1b relax c=11309768 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k3 relax c=2328482 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k3 relax c=2 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 E/k1b relax c=8 B=2  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 P relax  {"ref": 4, "solver": 4, "extra_documented": 1, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "45", "retry": "0", "wide": "0"}}
+FAIL boundary k4 P/k1 relax c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1b relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1b relax c=80 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1b relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 Q relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "38", "retry": "0", "wide": "0"}}
+FAIL boundary k4 Q/k1b relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 Q/k1 relax c=124 B=31  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 TA strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "18"}}
+PASS k6 TB strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "44", "retry": "0", "wide": "0", "pairs": "18"}}
+FAIL boundary k6 TB/S2a strict c=25421763 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a strict c=131043 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a strict c=3 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a strict c=675 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UE strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "48", "retry": "0", "wide": "0", "pairs": "36"}}
+FAIL boundary k6 UE/UE strict c=23049600 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=235224 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=24 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=2400 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UP strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "14", "retry": "0", "wide": "0", "pairs": "18"}}
+PASS k6 UQ strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "48", "retry": "0", "wide": "0", "pairs": "8"}}
+FAIL boundary k6 UQ/UQ strict c=354079488 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ strict c=1825200 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ strict c=48 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ strict c=9408 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 VP strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "14", "retry": "0", "wide": "0", "pairs": "9"}}
+PASS k6 VQ strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "6", "retry": "0", "wide": "0", "pairs": "3"}}
+PASS k6 TA relax  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "70"}}
+PASS k6 TB relax  {"ref": 10, "solver": 10, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "49", "retry": "0", "wide": "0", "pairs": "87"}}
+FAIL boundary k6 TB/S2a relax c=25421763 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a relax c=131043 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a relax c=3 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 TB/S2a relax c=15 B=15  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UE relax  {"ref": 13, "solver": 13, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "70", "retry": "0", "wide": "0", "pairs": "122"}}
+FAIL boundary k6 UE/UE relax c=23049600 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=235224 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=24 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=120 B=30  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UP relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "30", "retry": "0", "wide": "0", "pairs": "70"}}
+FAIL boundary k6 UP/UP relax c=3024 B=21  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=528 B=33  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UQ relax  {"ref": 5, "solver": 5, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "54", "retry": "0", "wide": "0", "pairs": "37"}}
+FAIL boundary k6 UQ/UQ relax c=1825200 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ relax c=9408 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ relax c=48 B=3  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UQ/UQ relax c=624 B=39  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 VP relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "24", "retry": "0", "wide": "0", "pairs": "37"}}
+FAIL boundary k6 VP/VP relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=80 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 VQ relax  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "18", "retry": "0", "wide": "0", "pairs": "21"}}
+FAIL boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+MUTANT M2 Lb drops the +1 (floor(floor(H/bw^3)/kappa)): CAUGHT (52 failing tests; first: boundary k4 E/k1b strict c=384199200 B=2)
+PASS k4 E strict  {"ref": 11, "solver": 11, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "72", "retry": "0", "wide": "0"}}
+PASS boundary k4 E/k1b strict c=384199200 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b strict c=228167522 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k3 strict c=2 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b strict c=8 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k4 P strict  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "31", "retry": "0", "wide": "0"}}
+PASS boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k4 Q strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "16", "retry": "0", "wide": "0"}}
+PASS k4 E relax  {"ref": 22, "solver": 22, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "101", "retry": "0", "wide": "0"}}
+PASS boundary k4 E/k1b relax c=11309768 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k3 relax c=2328482 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k3 relax c=2 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b relax c=8 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k4 P relax  {"ref": 4, "solver": 4, "extra_documented": 1, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "45", "retry": "0", "wide": "0"}}
+PASS boundary k4 P/k1 relax c=465124 B=1  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1b relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1b relax c=80 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1b relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k4 Q relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "38", "retry": "0", "wide": "0"}}
+PASS boundary k4 Q/k1b relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=124 B=31  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 TA strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "18"}}
+PASS k6 TB strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "44", "retry": "0", "wide": "0", "pairs": "18"}}
+PASS boundary k6 TB/S2a strict c=25421763 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=131043 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=3 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=675 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 UE strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "48", "retry": "0", "wide": "0", "pairs": "36"}}
+PASS boundary k6 UE/UE strict c=23049600 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE strict c=235224 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE strict c=24 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE strict c=2400 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 UP strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "14", "retry": "0", "wide": "0", "pairs": "18"}}
+PASS k6 UQ strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "48", "retry": "0", "wide": "0", "pairs": "8"}}
+PASS boundary k6 UQ/UQ strict c=354079488 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=1825200 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=48 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=9408 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 VP strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "14", "retry": "0", "wide": "0", "pairs": "9"}}
+PASS k6 VQ strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "6", "retry": "0", "wide": "0", "pairs": "3"}}
+PASS k6 TA relax  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "70"}}
+PASS k6 TB relax  {"ref": 10, "solver": 10, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "49", "retry": "0", "wide": "0", "pairs": "87"}}
+PASS boundary k6 TB/S2a relax c=25421763 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=131043 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=3 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=15 B=15  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 UE relax  {"ref": 13, "solver": 13, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "70", "retry": "0", "wide": "0", "pairs": "122"}}
+PASS boundary k6 UE/UE relax c=23049600 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE relax c=235224 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE relax c=24 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE relax c=120 B=30  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 UP relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "30", "retry": "0", "wide": "0", "pairs": "70"}}
+PASS boundary k6 UP/UP relax c=3024 B=21  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UP/UP relax c=528 B=33  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 UQ relax  {"ref": 5, "solver": 5, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "54", "retry": "0", "wide": "0", "pairs": "37"}}
+PASS boundary k6 UQ/UQ relax c=1825200 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=9408 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=48 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=624 B=39  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 VP relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "24", "retry": "0", "wide": "0", "pairs": "37"}}
+PASS boundary k6 VP/VP relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VP/VP relax c=80 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 VQ relax  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "18", "retry": "0", "wide": "0", "pairs": "21"}}
+PASS boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+MUTANT M3 target-2 cone prune > -> >=: NOT CAUGHT (0 failing tests; first: -)
+PASS k4 E strict  {"ref": 11, "solver": 11, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "54", "retry": "0", "wide": "0"}}
+PASS boundary k4 E/k1b strict c=384199200 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b strict c=228167522 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k3 strict c=2 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b strict c=8 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+FAIL k4 P strict  {"ref": 1, "solver": 0, "extra_documented": 0, "missing": [[465124, "k1"]], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "15", "retry": "0", "wide": "0"}}
+FAIL boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k4 Q strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 56, "stats": {"f1": "16", "retry": "0", "wide": "0"}}
+FAIL k4 E relax  {"ref": 22, "solver": 18, "extra_documented": 3, "missing": [[360, "k1"], [1224, "k1"], [38808, "k1"], [519840, "k1"]], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "65", "retry": "0", "wide": "0"}}
+PASS boundary k4 E/k1b relax c=11309768 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k3 relax c=2328482 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k3 relax c=2 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b relax c=8 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+FAIL k4 P relax  {"ref": 4, "solver": 3, "extra_documented": 1, "missing": [[465124, "k1"]], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "25", "retry": "0", "wide": "0"}}
+FAIL boundary k4 P/k1 relax c=465124 B=1  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS boundary k4 P/k1b relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1b relax c=80 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1b relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k4 Q relax  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 168, "stats": {"f1": "38", "retry": "0", "wide": "0"}}
+PASS boundary k4 Q/k1b relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=124 B=31  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+MUTANT M4 conjugate symmetry x >= 0 -> x > 0: CAUGHT (6 failing tests; first: k4 P strict)
+PASS k6 TA strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "10"}}
+PASS k6 TB strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "44", "retry": "0", "wide": "0", "pairs": "18"}}
+PASS boundary k6 TB/S2a strict c=25421763 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=131043 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=3 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=675 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+FAIL k6 UE strict  {"ref": 4, "solver": 0, "extra_documented": 0, "missing": [[24, "UE"], [2400, "UE"], [235224, "UE"], [23049600, "UE"]], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "6"}}
+FAIL boundary k6 UE/UE strict c=23049600 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=235224 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=24 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE strict c=2400 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UP strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "10"}}
+PASS k6 UQ strict  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "48", "retry": "0", "wide": "0", "pairs": "8"}}
+PASS boundary k6 UQ/UQ strict c=354079488 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=1825200 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=48 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=9408 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS k6 VP strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "6"}}
+PASS k6 VQ strict  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 138, "stats": {"f1": "6", "retry": "0", "wide": "0", "pairs": "3"}}
+PASS k6 TA relax  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "42"}}
+PASS k6 TB relax  {"ref": 10, "solver": 10, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "49", "retry": "0", "wide": "0", "pairs": "87"}}
+PASS boundary k6 TB/S2a relax c=25421763 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=131043 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=3 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=15 B=15  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+FAIL k6 UE relax  {"ref": 13, "solver": 0, "extra_documented": 0, "missing": [[24, "UE"], [120, "UE"], [168, "UE"], [840, "UE"], [2208, "UE"]], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "40"}}
+FAIL boundary k6 UE/UE relax c=23049600 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=235224 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=24 B=6  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UE/UE relax c=120 B=30  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL k6 UP relax  {"ref": 3, "solver": 0, "extra_documented": 0, "missing": [[528, "UP"], [1680, "UP"], [3024, "UP"]], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "42"}}
+FAIL boundary k6 UP/UP relax c=3024 B=21  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=528 B=33  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 UQ relax  {"ref": 5, "solver": 5, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "54", "retry": "0", "wide": "0", "pairs": "37"}}
+PASS boundary k6 UQ/UQ relax c=1825200 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=9408 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=48 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=624 B=39  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+FAIL k6 VP relax  {"ref": 3, "solver": 0, "extra_documented": 0, "missing": [[80, "VP"], [1088, "VP"], [25920, "VP"]], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "27"}}
+FAIL boundary k6 VP/VP relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=80 B=5  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+FAIL boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": false, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": false, "B=[B,B+3]": false}
+PASS k6 VQ relax  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 378, "stats": {"f1": "18", "retry": "0", "wide": "0", "pairs": "21"}}
+PASS boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+MUTANT M5 conjugate symmetry x >= 0 -> x > 0: CAUGHT (20 failing tests; first: k6 UE strict)
+MUTATION-CHECK: FAIL
+
+real	2m22.101s
+user	1m12.888s
+sys	0m3.102s

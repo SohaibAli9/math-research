@@ -1,0 +1,1733 @@
+{
+ "summary": {
+  "pass": 111,
+  "fail": 0,
+  "wall_s": 123.2,
+  "cpu_children_s": 87.4,
+  "cpu_self_s": 1.9,
+  "maxrss_children_MB": 153.5,
+  "maxrss_self_MB": 40.6
+ },
+ "results": [
+  {
+   "test": "production H = ceil(2^K) (Decimal, 150 digits) matches run.py table",
+   "ok": true
+  },
+  {
+   "test": "diff k4 E strict H=1000000007",
+   "ok": true,
+   "ref": 11,
+   "solver": 11,
+   "extra_documented": 3,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 56,
+   "stats": {
+    "f1": "72",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 E relax H=100000037",
+   "ok": true,
+   "ref": 22,
+   "solver": 22,
+   "extra_documented": 3,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 168,
+   "stats": {
+    "f1": "101",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 E only k1 H=333333335",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 46,
+   "stats": {
+    "f1": "18",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 E only k3 H=200000001",
+   "ok": true,
+   "ref": 3,
+   "solver": 3,
+   "extra_documented": 2,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 42,
+   "stats": {
+    "f1": "7",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 E only k1b H=142857143",
+   "ok": true,
+   "ref": 6,
+   "solver": 6,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 40,
+   "stats": {
+    "f1": "38",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 P strict H=1000000007",
+   "ok": true,
+   "ref": 1,
+   "solver": 1,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 56,
+   "stats": {
+    "f1": "31",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 P relax H=100000037",
+   "ok": true,
+   "ref": 4,
+   "solver": 4,
+   "extra_documented": 1,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 168,
+   "stats": {
+    "f1": "45",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 P only k1 H=333333335",
+   "ok": true,
+   "ref": 1,
+   "solver": 1,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 46,
+   "stats": {
+    "f1": "10",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 P only k3 H=200000001",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 42,
+   "stats": {
+    "f1": "1",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 P only k1b H=142857143",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 40,
+   "stats": {
+    "f1": "12",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 Q strict H=1000000007",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 56,
+   "stats": {
+    "f1": "16",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 Q relax H=100000037",
+   "ok": true,
+   "ref": 3,
+   "solver": 3,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 168,
+   "stats": {
+    "f1": "38",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 Q only k1 H=333333335",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 46,
+   "stats": {
+    "f1": "6",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 Q only k3 H=200000001",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 42,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 Q only k1b H=142857143",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 40,
+   "stats": {
+    "f1": "4",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k6 TA strict H=1000000007",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 138,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "18"
+   }
+  },
+  {
+   "test": "diff k6 TA relax H=100000037",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 378,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "70"
+   }
+  },
+  {
+   "test": "diff k6 TB strict H=1000000007",
+   "ok": true,
+   "ref": 4,
+   "solver": 4,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 138,
+   "stats": {
+    "f1": "44",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "18"
+   }
+  },
+  {
+   "test": "diff k6 TB relax H=100000037",
+   "ok": true,
+   "ref": 10,
+   "solver": 10,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 378,
+   "stats": {
+    "f1": "49",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "87"
+   }
+  },
+  {
+   "test": "diff k6 UE strict H=1000000007",
+   "ok": true,
+   "ref": 4,
+   "solver": 4,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 138,
+   "stats": {
+    "f1": "48",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "36"
+   }
+  },
+  {
+   "test": "diff k6 UE relax H=100000037",
+   "ok": true,
+   "ref": 13,
+   "solver": 13,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 378,
+   "stats": {
+    "f1": "70",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "122"
+   }
+  },
+  {
+   "test": "diff k6 UP strict H=1000000007",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 138,
+   "stats": {
+    "f1": "14",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "18"
+   }
+  },
+  {
+   "test": "diff k6 UP relax H=100000037",
+   "ok": true,
+   "ref": 3,
+   "solver": 3,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 378,
+   "stats": {
+    "f1": "30",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "70"
+   }
+  },
+  {
+   "test": "diff k6 UQ strict H=1000000007",
+   "ok": true,
+   "ref": 4,
+   "solver": 4,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 138,
+   "stats": {
+    "f1": "48",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "8"
+   }
+  },
+  {
+   "test": "diff k6 UQ relax H=100000037",
+   "ok": true,
+   "ref": 5,
+   "solver": 5,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 378,
+   "stats": {
+    "f1": "54",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "37"
+   }
+  },
+  {
+   "test": "diff k6 VP strict H=1000000007",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 138,
+   "stats": {
+    "f1": "14",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "9"
+   }
+  },
+  {
+   "test": "diff k6 VP relax H=100000037",
+   "ok": true,
+   "ref": 3,
+   "solver": 3,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 378,
+   "stats": {
+    "f1": "24",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "37"
+   }
+  },
+  {
+   "test": "diff k6 VQ strict H=1000000007",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 138,
+   "stats": {
+    "f1": "6",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "3"
+   }
+  },
+  {
+   "test": "diff k6 VQ relax H=100000037",
+   "ok": true,
+   "ref": 1,
+   "solver": 1,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 378,
+   "stats": {
+    "f1": "18",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "21"
+   }
+  },
+  {
+   "test": "diff k4 E relax B in [1500,1800] H=10000000003",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 1800,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k4 Q relax B in [1500,1800] H=10000000003",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 1800,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0"
+   }
+  },
+  {
+   "test": "diff k6 TB relax B in [1500,1800] H=10000000003",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 1800,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "0"
+   }
+  },
+  {
+   "test": "diff k6 UE relax B in [1500,1800] H=10000000003",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 1800,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "0"
+   }
+  },
+  {
+   "test": "diff k6 VQ relax B in [1500,1800] H=10000000003",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 1800,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "0"
+   }
+  },
+  {
+   "test": "diff k6 TA relax B in [1500,1800] H=10000000003",
+   "ok": true,
+   "ref": 0,
+   "solver": 0,
+   "extra_documented": 0,
+   "missing": [],
+   "spurious": [],
+   "bad": [],
+   "Bh": 1800,
+   "stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "0"
+   }
+  },
+  {
+   "test": "boundary k4 E/k1b strict c=384199200 B=2",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 E/k1b strict c=228167522 B=2",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 E/k3 strict c=2 B=2",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 E/k1b strict c=8 B=2",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 E/k1b relax c=11309768 B=2",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 E/k3 relax c=2328482 B=2",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 E/k3 relax c=2 B=2",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 E/k1b relax c=8 B=2",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 P/k1 strict c=465124 B=1",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": "n/a (B = 1)",
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 P/k1 strict c=465124 B=1",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": "n/a (B = 1)",
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 P/k1 relax c=465124 B=1",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": "n/a (B = 1)",
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 P/k1b relax c=25920 B=5",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 P/k1b relax c=80 B=5",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 P/k1b relax c=1088 B=17",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 Q/k1b relax c=39600 B=11",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 Q/k1 relax c=16128 B=7",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 Q/k1 relax c=124 B=31",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k4 Q/k1 relax c=16128 B=7",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 TB/S2a strict c=25421763 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 TB/S2a strict c=131043 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 TB/S2a strict c=3 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 TB/S2a strict c=675 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 TB/S2a relax c=25421763 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 TB/S2a relax c=131043 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 TB/S2a relax c=3 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 TB/S2a relax c=15 B=15",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UE/UE strict c=23049600 B=6",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UE/UE strict c=235224 B=6",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UE/UE strict c=24 B=6",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UE/UE strict c=2400 B=6",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UE/UE relax c=23049600 B=6",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UE/UE relax c=235224 B=6",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UE/UE relax c=24 B=6",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UE/UE relax c=120 B=30",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UP/UP relax c=3024 B=21",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UP/UP relax c=1680 B=105",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UP/UP relax c=528 B=33",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UP/UP relax c=1680 B=105",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UQ/UQ strict c=354079488 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UQ/UQ strict c=1825200 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UQ/UQ strict c=48 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UQ/UQ strict c=9408 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UQ/UQ relax c=1825200 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UQ/UQ relax c=9408 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UQ/UQ relax c=48 B=3",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 UQ/UQ relax c=624 B=39",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 VP/VP relax c=25920 B=5",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 VP/VP relax c=1088 B=17",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 VP/VP relax c=80 B=5",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 VP/VP relax c=1088 B=17",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 VQ/VQ relax c=39600 B=11",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "boundary k6 VQ/VQ relax c=39600 B=11",
+   "ok": true,
+   "H=c*bw^3,B=[B,B]": true,
+   "H=c*bw^3-1": false,
+   "Bl=B+1": false,
+   "Bh=B-1": false,
+   "B=[B-3,B]": true,
+   "B=[B,B+3]": true
+  },
+  {
+   "test": "partition k4 E relax: j-slices / a-blocks / B-intervals reunite",
+   "ok": true,
+   "whole": 22,
+   "jslices": 22,
+   "ablocks": 22,
+   "bints": 22
+  },
+  {
+   "test": "partition k4 Q relax: j-slices / a-blocks / B-intervals reunite",
+   "ok": true,
+   "whole": 2,
+   "jslices": 2,
+   "ablocks": 2,
+   "bints": 2
+  },
+  {
+   "test": "partition k6 TB relax: j-slices / a-blocks / B-intervals reunite",
+   "ok": true,
+   "whole": 10,
+   "jslices": 10,
+   "ablocks": 10,
+   "bints": 10
+  },
+  {
+   "test": "partition k6 UQ relax: j-slices / a-blocks / B-intervals reunite",
+   "ok": true,
+   "whole": 5,
+   "jslices": 5,
+   "ablocks": 5,
+   "bints": 5
+  },
+  {
+   "test": "forced paths k4 E relax: wide S256 + i128-only + exact max_root == normal",
+   "ok": true,
+   "normal": 22,
+   "forced": 22,
+   "normal_stats": {
+    "f1": "101",
+    "retry": "0",
+    "wide": "0"
+   },
+   "forced_stats": {
+    "f1": "101",
+    "retry": "0",
+    "wide": "1071"
+   }
+  },
+  {
+   "test": "forced paths k4 Q relax: wide S256 + i128-only + exact max_root == normal",
+   "ok": true,
+   "normal": 2,
+   "forced": 2,
+   "normal_stats": {
+    "f1": "20",
+    "retry": "0",
+    "wide": "0"
+   },
+   "forced_stats": {
+    "f1": "20",
+    "retry": "0",
+    "wide": "348"
+   }
+  },
+  {
+   "test": "forced paths k6 TA relax: wide S256 + i128-only + exact max_root == normal",
+   "ok": true,
+   "normal": 0,
+   "forced": 0,
+   "normal_stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "70"
+   },
+   "forced_stats": {
+    "f1": "0",
+    "retry": "0",
+    "wide": "76",
+    "pairs": "70"
+   }
+  },
+  {
+   "test": "forced paths k6 TB relax: wide S256 + i128-only + exact max_root == normal",
+   "ok": true,
+   "normal": 10,
+   "forced": 10,
+   "normal_stats": {
+    "f1": "49",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "87"
+   },
+   "forced_stats": {
+    "f1": "49",
+    "retry": "0",
+    "wide": "907",
+    "pairs": "87"
+   }
+  },
+  {
+   "test": "forced paths k6 UQ relax: wide S256 + i128-only + exact max_root == normal",
+   "ok": true,
+   "normal": 5,
+   "forced": 5,
+   "normal_stats": {
+    "f1": "54",
+    "retry": "0",
+    "wide": "0",
+    "pairs": "37"
+   },
+   "forced_stats": {
+    "f1": "54",
+    "retry": "0",
+    "wide": "877",
+    "pairs": "37"
+   }
+  },
+  {
+   "test": "planted k4 E/k1 B=10 strict: c*bw^3 = 2^109+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 9718304978537581699085289156000,
+   "log2_c_bw3": 109.9043,
+   "log2_Hprod": 143.0749,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "32",
+      "retry": "8",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "25",
+      "retry": "0",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k4 E/k3 B=2 strict: c*bw^3 = 2^140+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 1615579190484992856945524871661558857002642,
+   "log2_c_bw3": 140.213,
+   "log2_Hprod": 143.0749,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "26",
+      "retry": "6",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "26",
+      "retry": "4",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k4 E/k1b B=2 strict: c*bw^3 = 2^120+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 1394459165294282090654298769462387200,
+   "log2_c_bw3": 120.0691,
+   "log2_Hprod": 124.4242,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "72",
+      "retry": "1",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "71",
+      "retry": "0",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k4 P/k1 B=1 strict: c*bw^3 = 2^102+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 5572961543154964861345352253124,
+   "log2_c_bw3": 102.1363,
+   "log2_Hprod": 130.7996,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "14",
+      "retry": "5",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "13",
+      "retry": "0",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k4 Q/k1 B=7 strict: c*bw^3 = 2^118+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 1162834202118564035131803216645888,
+   "log2_c_bw3": 118.2633,
+   "log2_Hprod": 130.7996,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "17",
+      "retry": "1",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "16",
+      "retry": "0",
+      "wide": "0"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k6 TA/S1 B=249 relax: c*bw^3 = 2^126+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 244551970433000750391679447530249,
+   "log2_c_bw3": 126.717,
+   "log2_Hprod": 139.0712,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "8",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "8"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "8",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "8"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "8"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k6 TB/S2b B=111 relax: c*bw^3 = 2^121+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 65241640401225357974173840080999,
+   "log2_c_bw3": 121.3139,
+   "log2_Hprod": 139.0712,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "7",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "15"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "7",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "15"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "15"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k6 TB/S2a B=3 strict: c*bw^3 = 2^138+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 527300916454703310000141642936125477902563,
+   "log2_c_bw3": 138.5977,
+   "log2_Hprod": 139.0712,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "126",
+      "retry": "12",
+      "wide": "0",
+      "pairs": "1"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "126",
+      "retry": "9",
+      "wide": "0",
+      "pairs": "1"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "1"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k6 UE/UE B=6 strict: c*bw^3 = 2^130+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 1665547327366925928309926455560768240000,
+   "log2_c_bw3": 130.2912,
+   "log2_Hprod": 132.2261,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "49",
+      "retry": "6",
+      "wide": "0",
+      "pairs": "2"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "52",
+      "retry": "4",
+      "wide": "0",
+      "pairs": "2"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "2"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k6 UP/UP B=21 strict: c*bw^3 = 2^101+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 9482766332091483269809558224,
+   "log2_c_bw3": 101.3594,
+   "log2_Hprod": 119.9508,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "19",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "4"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "17",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "4"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "4"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k6 UQ/UQ B=3 strict: c*bw^3 = 2^119+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 1005965416935259005706408914025525248,
+   "log2_c_bw3": 119.598,
+   "log2_Hprod": 119.9508,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "108",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "1"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "108",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "1"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "3",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "1"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k6 VP/VP B=5 strict: c*bw^3 = 2^88+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 2995413885506232668808000,
+   "log2_c_bw3": 88.2748,
+   "log2_Hprod": 112.1489,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "32",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "2"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "28",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "2"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "2"
+     }
+    }
+   }
+  },
+  {
+   "test": "planted k6 VQ/VQ B=11 relax: c*bw^3 = 2^112+, at H_prod, at c*bw^3, absent at c*bw^3-1",
+   "ok": true,
+   "c": 3949153120654831084063940625600,
+   "log2_c_bw3": 112.0177,
+   "log2_Hprod": 112.1489,
+   "res": {
+    "H_prod": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "16",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "1"
+     }
+    },
+    "H=c*bw^3": {
+     "found": true,
+     "jj": 0,
+     "stats": {
+      "f1": "16",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "1"
+     }
+    },
+    "H=c*bw^3-1": {
+     "found": false,
+     "jj": null,
+     "stats": {
+      "f1": "0",
+      "retry": "0",
+      "wide": "0",
+      "pairs": "1"
+     }
+    }
+   }
+  },
+  {
+   "test": "package sources unchanged during the audit",
+   "ok": true,
+   "sha": [
+    "f65d0ebe369e04c4784d3d9a385116e5d418081061fd32b9ec34ce775e8140d2",
+    "117cffca0680eadeb8d8b413d1ac8355de6eeff83299d4d7250307ab3e48bacb"
+   ]
+  }
+ ]
+}

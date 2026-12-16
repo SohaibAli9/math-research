@@ -1,0 +1,12 @@
+k4 Q strict H=2e11 -> SCEQ 0 0 | passed 0 f1=36 retry=0 wide=0
+k6 UQ strict H=2e11 -> SCEQ 0 0 | passed 42 f1=84 retry=0 wide=0 pairs=30
+k6 VQ strict H=2e11 -> SCEQ 0 0 | passed 0 f1=18 retry=0 wide=0 pairs=14
+k4 Q relax H=1e12 -> SCEQ 0 0 | passed 24 f1=336 retry=0 wide=0
+k6 UQ relax H=1e12 -> SCEQ 0 0 | passed 72 f1=224 retry=0 wide=0 pairs=566
+k6 VQ relax H=1e12 -> SCEQ 0 0 | passed 14 f1=172 retry=0 wide=0 pairs=605
+k6 UQ B in [3,400] H_prod jj=0/1024 -> SCEQ 0 0 | passed 104 f1=292 retry=0 wide=0 pairs=85
+k4 Q B in [7,400] H_prod jj=0/1024 -> SCEQ 0 0 | passed 2 f1=186 retry=1 wide=0
+
+real	0m27.551s
+user	0m18.529s
+sys	0m0.600s

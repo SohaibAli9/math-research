@@ -1,0 +1,63 @@
+{
+ "stamp": "16 Dec 2026 17:17",
+ "k4": {
+  "jobs_expected": 2729,
+  "jobs_done": 2729,
+  "jobs_missing": 0,
+  "unfinished_logs": [],
+  "unknown_logs": [],
+  "hit_rows": 187,
+  "max_bits": 140.2,
+  "logs_digest": "25f0231867403a7cc13b82a587279daf27563b1149e9b5e8f8fb94f3a1446923",
+  "verify": {
+   "rc": 0,
+   "passed": true,
+   "fallback": 0,
+   "uncertified": [],
+   "verified_rows": 187
+  },
+  "cpu_h": 139.7921388888889,
+  "wall_h": 18.407
+ },
+ "k6": {
+  "jobs_expected": 4758,
+  "jobs_done": 4758,
+  "jobs_missing": 0,
+  "unfinished_logs": [],
+  "unknown_logs": [],
+  "hit_rows": 415,
+  "max_bits": 138.6,
+  "logs_digest": "bc3bc68173503bc2c0d080e45f650f2d28d0d673f991a65e14e55dad8635961c",
+  "verify": {
+   "rc": 1,
+   "passed": true,
+   "fallback": 1,
+   "uncertified": [],
+   "new_rows": 415,
+   "k4_cands": 71,
+   "k3_cands": 54,
+   "checked": 190,
+   "planted": "61/61"
+  },
+  "cpu_h": 75.45572222222222,
+  "wall_h": 3.401527777777778
+ },
+ "gates": [
+  [
+   "k4 all jobs finished",
+   true
+  ],
+  [
+   "k4 verify.py all (+ fallback certificates)",
+   true
+  ],
+  [
+   "k6 all jobs finished",
+   true
+  ],
+  [
+   "k6 verify.py all with K4 and K3 lists (+ fallback) and planted check",
+   true
+  ]
+ ]
+}

@@ -1,0 +1,105 @@
+\begin{thebibliography}{10}
+
+\bibitem{GC1999}
+D.~Gottesman and I.~L. Chuang.
+\newblock ``Demonstrating the viability of universal quantum computation using
+  teleportation and single-qubit operations''.
+\newblock \href{https://dx.doi.org/10.1038/46503}{Nature {\bf 402},
+  390}~(1999).
+
+\bibitem{ZCC2008}
+B.~Zeng, X.~Chen, and I.~L. Chuang.
+\newblock ``Semi-{Clifford} operations, structure of {$\mathcal{C}_k$}
+  hierarchy, and gate complexity for fault-tolerant quantum computation''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.77.042313}{Phys. Rev. A
+  {\bf 77}, 042313}~(2008).
+
+\bibitem{WZ2026}
+Rongbiao~Thomas Wang and Bobby~Zixuan Zhang.
+\newblock ``When is the {Clifford} hierarchy generalized
+  semi-{Clifford}?''~(2026).
+\newblock  \href{http://arxiv.org/abs/2610.06402}{arXiv:2610.06402}.
+
+\bibitem{BS2010}
+S.~Beigi and P.~W. Shor.
+\newblock ``{$\mathcal{C}_3$}, semi-{Clifford} and generalized semi-{Clifford}
+  operations''.
+\newblock \href{https://dx.doi.org/10.26421/QIC10.1-2-4}{Quantum Inf. Comput.
+  {\bf 10}, 41}~(2010).
+\newblock  \href{http://arxiv.org/abs/0810.5108}{arXiv:0810.5108}.
+
+\bibitem{PRTC2020}
+T.~Pllaha, N.~Rengaswamy, O.~Tirkkonen, and R.~Calderbank.
+\newblock ``Un-{Weyl}-ing the {Clifford} hierarchy''.
+\newblock \href{https://dx.doi.org/10.22331/q-2020-12-11-370}{Quantum {\bf 4},
+  370}~(2020).
+
+\bibitem{Anderson2024}
+J.~T. Anderson.
+\newblock ``On groups in the qubit {Clifford} hierarchy''.
+\newblock \href{https://dx.doi.org/10.22331/q-2024-06-13-1370}{Quantum {\bf 8},
+  1370}~(2024).
+
+\bibitem{AC2025}
+J.~T. Anderson and A.~Connelly.
+\newblock ``Affine equivalence in the {Clifford} hierarchy''~(2025).
+\newblock  \href{http://arxiv.org/abs/2507.14370}{arXiv:2507.14370}.
+
+\bibitem{HRT2025}
+Z.~He, L.~Robitaille, and X.~Tan.
+\newblock ``Characterization of permutation gates in the third level of the
+  {Clifford} hierarchy''~(2025).
+\newblock  \href{http://arxiv.org/abs/2510.04993}{arXiv:2510.04993}.
+
+\bibitem{dSL2026}
+N.~de~Silva and O.~Lautsch.
+\newblock ``The generalised semi-{Clifford} conjecture is false''~(2026).
+\newblock  \href{http://arxiv.org/abs/2609.11903}{arXiv:2609.11903}.
+
+\bibitem{MSD2026}
+M.~Marcus, S.~Subramanian, and M.~Dall'Agnol.
+\newblock ``The generalized semi-{Clifford} conjecture holds at level
+  4''~(2026).
+\newblock  \href{http://arxiv.org/abs/2609.38751}{arXiv:2609.38751}.
+
+\bibitem{CGK2017}
+S.~X. Cui, D.~Gottesman, and A.~Krishna.
+\newblock ``Diagonal gates in the {Clifford} hierarchy''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.95.012329}{Phys. Rev. A
+  {\bf 95}, 012329}~(2017).
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock ``The {Lean} 4 theorem prover and programming language''.
+\newblock In Automated Deduction, {CADE} 28.
+\newblock \href{https://dx.doi.org/10.1007/978-3-030-79876-5_37}{Volume 12699
+  of Lecture Notes in Computer Science, pages 625--635}.
+\newblock Springer~(2021).
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock ``The {Lean} mathematical library''.
+\newblock In Proceedings of the 9th {ACM} {SIGPLAN} International Conference on
+  Certified Programs and Proofs ({CPP} 2020).
+\newblock \href{https://dx.doi.org/10.1145/3372885.3373824}{Pages 367--381}.
+\newblock ACM~(2020).
+
+\bibitem{DeCanniere2007}
+Christophe De~Canni{\`e}re.
+\newblock ``Analysis and design of symmetric encryption algorithms''.
+\newblock PhD thesis.
+\newblock Katholieke Universiteit Leuven.
+\newblock ~(2007).
+
+\bibitem{Repo}
+Sohaib Ali.
+\newblock ``Four-qubit {Clifford} hierarchy at level five: reports,
+  verification scripts and {Lean} 4 sources (release \texttt{v2026.12.1},
+  commit \texttt{f3742a7})''.
+\newblock Zenodo archive
+  \href{https://doi.org/10.5281/zenodo.25304086}{doi:10.5281/zenodo.25304086}
+  and GitHub repository \url{https://github.com/SohaibAli9/math-research},
+  directories \texttt{results/quantum-semiclifford-4q} and
+  \texttt{lean}~(2026).
+
+\end{thebibliography}

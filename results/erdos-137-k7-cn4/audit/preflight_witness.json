@@ -1,0 +1,24 @@
+{
+ "k6cn4": {
+  "checked": 362,
+  "weak": [
+   {
+    "what": "cn4",
+    "fam": "UQ",
+    "B": 3,
+    "bits": 120,
+    "n": "1005965416935259005706408914025525250",
+    "fallback_ok": true
+   }
+  ],
+  "certified": 1
+ },
+ "k4": {
+  "checked": 81,
+  "weak": [],
+  "certified": 0,
+  "candidates": 41,
+  "largest_bits": 141
+ },
+ "cpu_s": 4.9
+}

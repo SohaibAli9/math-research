@@ -1,0 +1,134 @@
+PASS production H = ceil(2^K) (Decimal, 150 digits) matches run.py table  {}
+PASS diff k4 E strict H=200000000003  {"ref": 14, "solver": 14, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 136, "stats": {"f1": "135", "retry": "0", "wide": "0"}}
+PASS diff k4 E relax H=3000000019  {"ref": 31, "solver": 31, "extra_documented": 6, "missing": [], "spurious": [], "bad": [], "Bh": 392, "stats": {"f1": "191", "retry": "0", "wide": "0"}}
+PASS diff k4 E only k1 H=66666666667  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 112, "stats": {"f1": "34", "retry": "0", "wide": "0"}}
+PASS diff k4 E only k3 H=40000000000  {"ref": 4, "solver": 4, "extra_documented": 3, "missing": [], "spurious": [], "bad": [], "Bh": 104, "stats": {"f1": "14", "retry": "0", "wide": "0"}}
+PASS diff k4 E only k1b H=28571428571  {"ref": 9, "solver": 9, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 98, "stats": {"f1": "57", "retry": "0", "wide": "0"}}
+PASS diff k4 P strict H=200000000003  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 136, "stats": {"f1": "57", "retry": "0", "wide": "0"}}
+PASS diff k4 P relax H=3000000019  {"ref": 8, "solver": 8, "extra_documented": 1, "missing": [], "spurious": [], "bad": [], "Bh": 392, "stats": {"f1": "98", "retry": "0", "wide": "0"}}
+PASS diff k4 P only k1 H=66666666667  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 112, "stats": {"f1": "24", "retry": "0", "wide": "0"}}
+PASS diff k4 P only k3 H=40000000000  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 104, "stats": {"f1": "1", "retry": "0", "wide": "0"}}
+PASS diff k4 P only k1b H=28571428571  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 98, "stats": {"f1": "24", "retry": "0", "wide": "0"}}
+PASS diff k4 Q strict H=200000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 136, "stats": {"f1": "36", "retry": "0", "wide": "0"}}
+PASS diff k4 Q relax H=3000000019  {"ref": 6, "solver": 6, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 392, "stats": {"f1": "86", "retry": "0", "wide": "0"}}
+PASS diff k4 Q only k1 H=66666666667  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 112, "stats": {"f1": "16", "retry": "0", "wide": "0"}}
+PASS diff k4 Q only k3 H=40000000000  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 104, "stats": {"f1": "0", "retry": "0", "wide": "0"}}
+PASS diff k4 Q only k1b H=28571428571  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 98, "stats": {"f1": "14", "retry": "0", "wide": "0"}}
+PASS diff k6 TA strict H=200000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 336, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "56"}}
+PASS diff k6 TA relax H=3000000019  {"ref": 1, "solver": 1, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 894, "stats": {"f1": "2", "retry": "0", "wide": "0", "pairs": "224"}}
+PASS diff k6 TB strict H=200000000003  {"ref": 6, "solver": 6, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 336, "stats": {"f1": "64", "retry": "0", "wide": "0", "pairs": "80"}}
+PASS diff k6 TB relax H=3000000019  {"ref": 16, "solver": 16, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 894, "stats": {"f1": "64", "retry": "0", "wide": "0", "pairs": "306"}}
+PASS diff k6 UE strict H=200000000003  {"ref": 6, "solver": 6, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 336, "stats": {"f1": "94", "retry": "0", "wide": "0", "pairs": "104"}}
+PASS diff k6 UE relax H=3000000019  {"ref": 20, "solver": 20, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 894, "stats": {"f1": "140", "retry": "0", "wide": "0", "pairs": "426"}}
+PASS diff k6 UP strict H=200000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 336, "stats": {"f1": "40", "retry": "0", "wide": "0", "pairs": "56"}}
+PASS diff k6 UP relax H=3000000019  {"ref": 6, "solver": 6, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 894, "stats": {"f1": "68", "retry": "0", "wide": "0", "pairs": "224"}}
+PASS diff k6 UQ strict H=200000000003  {"ref": 5, "solver": 5, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 336, "stats": {"f1": "84", "retry": "0", "wide": "0", "pairs": "30"}}
+PASS diff k6 UQ relax H=3000000019  {"ref": 7, "solver": 7, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 894, "stats": {"f1": "90", "retry": "0", "wide": "0", "pairs": "124"}}
+PASS diff k6 VP strict H=200000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 336, "stats": {"f1": "30", "retry": "0", "wide": "0", "pairs": "24"}}
+PASS diff k6 VP relax H=3000000019  {"ref": 4, "solver": 4, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 894, "stats": {"f1": "50", "retry": "0", "wide": "0", "pairs": "126"}}
+PASS diff k6 VQ strict H=200000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 336, "stats": {"f1": "18", "retry": "0", "wide": "0", "pairs": "14"}}
+PASS diff k6 VQ relax H=3000000019  {"ref": 3, "solver": 3, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 894, "stats": {"f1": "44", "retry": "0", "wide": "0", "pairs": "71"}}
+PASS diff k4 E relax B in [1500,1800] H=100000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 1800, "stats": {"f1": "0", "retry": "0", "wide": "0"}}
+PASS diff k4 Q relax B in [1500,1800] H=100000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 1800, "stats": {"f1": "0", "retry": "0", "wide": "0"}}
+PASS diff k6 TB relax B in [1500,1800] H=100000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 1800, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "0"}}
+PASS diff k6 UE relax B in [1500,1800] H=100000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 1800, "stats": {"f1": "30", "retry": "0", "wide": "0", "pairs": "234"}}
+PASS diff k6 VQ relax B in [1500,1800] H=100000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 1800, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "0"}}
+PASS diff k6 TA relax B in [1500,1800] H=100000000003  {"ref": 0, "solver": 0, "extra_documented": 0, "missing": [], "spurious": [], "bad": [], "Bh": 1800, "stats": {"f1": "0", "retry": "0", "wide": "0", "pairs": "0"}}
+PASS boundary k4 E/k3 strict c=22358088722 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b strict c=13051463048 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b strict c=384199200 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k3 strict c=2 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b strict c=8 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b relax c=384199200 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b relax c=228167522 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b relax c=11309768 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k3 relax c=2 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 E/k1b relax c=8 B=2  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1 strict c=465124 B=1  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1b relax c=8346320 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1 relax c=465124 B=1  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": "n/a (B = 1)", "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1 relax c=421200 B=13  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1b relax c=80 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 P/k1b relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1b relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=16128 B=7  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=7920 B=55  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1 relax c=124 B=31  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k4 Q/k1b relax c=1520 B=95  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TA/S1 relax c=249 B=249  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TA/S1 relax c=249 B=249  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=4931691075 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=228735375 B=15  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=25421763 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=3 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a strict c=675 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=25421763 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=131043 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=59535 B=15  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=3 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 TB/S2a relax c=15 B=15  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE strict c=2258625624 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE strict c=1987221606 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE strict c=23049600 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE strict c=24 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE strict c=2400 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE relax c=2258625624 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE relax c=1987221606 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE relax c=23049600 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE relax c=24 B=6  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UE/UE relax c=120 B=30  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UP/UP relax c=1117248 B=33  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UP/UP relax c=22800 B=57  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UP/UP relax c=9024 B=141  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UP/UP relax c=528 B=33  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UP/UP relax c=1680 B=105  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=68689595568 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=354079488 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=1825200 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=48 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ strict c=9408 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=354079488 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=3690240 B=15  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=1825200 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=48 B=3  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 UQ/UQ relax c=624 B=39  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VP/VP relax c=8346320 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VP/VP relax c=25920 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VP/VP relax c=80 B=5  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VP/VP relax c=1088 B=17  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VQ/VQ relax c=39600 B=11  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VQ/VQ relax c=5040 B=35  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VQ/VQ relax c=1520 B=95  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VQ/VQ relax c=1520 B=95  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS boundary k6 VQ/VQ relax c=5040 B=35  {"H=c*bw^3,B=[B,B]": true, "H=c*bw^3-1": false, "Bl=B+1": false, "Bh=B-1": false, "B=[B-3,B]": true, "B=[B,B+3]": true}
+PASS partition k4 E relax: j-slices / a-blocks / B-intervals reunite  {"whole": 31, "jslices": 31, "ablocks": 31, "bints": 31}
+PASS partition k4 Q relax: j-slices / a-blocks / B-intervals reunite  {"whole": 3, "jslices": 3, "ablocks": 3, "bints": 3}
+PASS partition k6 TB relax: j-slices / a-blocks / B-intervals reunite  {"whole": 16, "jslices": 16, "ablocks": 16, "bints": 16}
+PASS partition k6 UQ relax: j-slices / a-blocks / B-intervals reunite  {"whole": 7, "jslices": 7, "ablocks": 7, "bints": 7}
+PASS forced paths k4 E relax: wide S256 + i128-only + exact max_root == normal  {"normal": 31, "forced": 31, "normal_stats": {"f1": "191", "retry": "0", "wide": "0"}, "forced_stats": {"f1": "191", "retry": "0", "wide": "2678"}}
+PASS forced paths k4 Q relax: wide S256 + i128-only + exact max_root == normal  {"normal": 3, "forced": 3, "normal_stats": {"f1": "42", "retry": "0", "wide": "0"}, "forced_stats": {"f1": "42", "retry": "0", "wide": "718"}}
+PASS forced paths k6 TA relax: wide S256 + i128-only + exact max_root == normal  {"normal": 1, "forced": 1, "normal_stats": {"f1": "2", "retry": "0", "wide": "0", "pairs": "224"}, "forced_stats": {"f1": "2", "retry": "0", "wide": "273", "pairs": "224"}}
+PASS forced paths k6 TB relax: wide S256 + i128-only + exact max_root == normal  {"normal": 16, "forced": 16, "normal_stats": {"f1": "64", "retry": "0", "wide": "0", "pairs": "306"}, "forced_stats": {"f1": "64", "retry": "0", "wide": "2212", "pairs": "306"}}
+PASS forced paths k6 UQ relax: wide S256 + i128-only + exact max_root == normal  {"normal": 7, "forced": 7, "normal_stats": {"f1": "90", "retry": "0", "wide": "0", "pairs": "124"}, "forced_stats": {"f1": "90", "retry": "0", "wide": "2136", "pairs": "124"}}
+PASS planted k4 E/k1 B=10 strict: c*bw^3 = 2^109+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 9718304978537581699085289156000, "log2_c_bw3": 109.9043, "log2_Hprod": 143.0749, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "32", "retry": "8", "wide": "0"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "25", "retry": "0", "wide": "0"}}, "H=c*bw^3-1": {"found": false, 
+PASS planted k4 E/k3 B=2 strict: c*bw^3 = 2^140+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 1615579190484992856945524871661558857002642, "log2_c_bw3": 140.213, "log2_Hprod": 143.0749, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "26", "retry": "6", "wide": "0"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "26", "retry": "4", "wide": "0"}}, "H=c*bw^3-1": {"foun
+PASS planted k4 E/k1b B=2 strict: c*bw^3 = 2^120+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 1394459165294282090654298769462387200, "log2_c_bw3": 120.0691, "log2_Hprod": 124.4242, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "72", "retry": "1", "wide": "0"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "71", "retry": "0", "wide": "0"}}, "H=c*bw^3-1": {"found": f
+PASS planted k4 P/k1 B=1 strict: c*bw^3 = 2^102+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 5572961543154964861345352253124, "log2_c_bw3": 102.1363, "log2_Hprod": 130.7996, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "14", "retry": "5", "wide": "0"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "13", "retry": "0", "wide": "0"}}, "H=c*bw^3-1": {"found": false, 
+PASS planted k4 Q/k1 B=7 strict: c*bw^3 = 2^118+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 1162834202118564035131803216645888, "log2_c_bw3": 118.2633, "log2_Hprod": 130.7996, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "17", "retry": "1", "wide": "0"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "16", "retry": "0", "wide": "0"}}, "H=c*bw^3-1": {"found": fals
+PASS planted k6 TA/S1 B=249 relax: c*bw^3 = 2^126+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 244551970433000750391679447530249, "log2_c_bw3": 126.717, "log2_Hprod": 139.0712, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "8", "retry": "0", "wide": "0", "pairs": "8"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "8", "retry": "0", "wide": "0", "pairs": "8"}}, "H=c
+PASS planted k6 TB/S2b B=111 relax: c*bw^3 = 2^121+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 65241640401225357974173840080999, "log2_c_bw3": 121.3139, "log2_Hprod": 139.0712, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "7", "retry": "0", "wide": "0", "pairs": "15"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "7", "retry": "0", "wide": "0", "pairs": "15"}}, "H
+PASS planted k6 TB/S2a B=3 strict: c*bw^3 = 2^138+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 527300916454703310000141642936125477902563, "log2_c_bw3": 138.5977, "log2_Hprod": 139.0712, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "126", "retry": "12", "wide": "0", "pairs": "1"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "126", "retry": "9", "wide": "0", "pair
+PASS planted k6 UE/UE B=6 strict: c*bw^3 = 2^130+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 1665547327366925928309926455560768240000, "log2_c_bw3": 130.2912, "log2_Hprod": 132.2261, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "49", "retry": "6", "wide": "0", "pairs": "2"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "52", "retry": "4", "wide": "0", "pairs": "
+PASS planted k6 UP/UP B=21 strict: c*bw^3 = 2^101+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 9482766332091483269809558224, "log2_c_bw3": 101.3594, "log2_Hprod": 119.9508, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "19", "retry": "0", "wide": "0", "pairs": "4"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "17", "retry": "0", "wide": "0", "pairs": "4"}}, "H=c*b
+PASS planted k6 UQ/UQ B=3 strict: c*bw^3 = 2^119+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 1005965416935259005706408914025525248, "log2_c_bw3": 119.598, "log2_Hprod": 119.9508, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "108", "retry": "0", "wide": "0", "pairs": "1"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "108", "retry": "0", "wide": "0", "pairs": "1"
+PASS planted k6 VP/VP B=5 strict: c*bw^3 = 2^88+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 2995413885506232668808000, "log2_c_bw3": 88.2748, "log2_Hprod": 112.1489, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "32", "retry": "0", "wide": "0", "pairs": "2"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "28", "retry": "0", "wide": "0", "pairs": "2"}}, "H=c*bw^3-
+PASS planted k6 VQ/VQ B=11 relax: c*bw^3 = 2^112+, at H_prod, at c*bw^3, absent at c*bw^3-1  {"c": 3949153120654831084063940625600, "log2_c_bw3": 112.0177, "log2_Hprod": 112.1489, "res": {"H_prod": {"found": true, "jj": 0, "stats": {"f1": "16", "retry": "0", "wide": "0", "pairs": "1"}}, "H=c*bw^3": {"found": true, "jj": 0, "stats": {"f1": "16", "retry": "0", "wide": "0", "pairs": "1"}}, "H=
+PASS package sources unchanged during the audit  {"sha": ["f65d0ebe369e04c4784d3d9a385116e5d418081061fd32b9ec34ce775e8140d2", "117cffca0680eadeb8d8b413d1ac8355de6eeff83299d4d7250307ab3e48bacb"]}
+SUMMARY {"pass": 128, "fail": 0, "wall_s": 172.7, "cpu_children_s": 90.5, "cpu_self_s": 5.6, "maxrss_children_MB": 154.8, "maxrss_self_MB": 121.1}
+DIFF-TEST-CPP: PASS
+
+real	2m52.984s
+user	1m33.556s
+sys	0m2.559s
